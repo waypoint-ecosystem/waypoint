@@ -9,10 +9,13 @@ import requests
 D, R = 'data/', 'reports/'
 TODAY = datetime.date.today().isoformat()
 UA = {'User-Agent': 'WayPointBot/1.0 (+https://github.com/waypoint-ecosystem/waypoint)'}
-orgs = list(csv.DictReader(open(D + 'orgs.csv', encoding='utf-8-sig')))
-fields = list(orgs[0].keys())
-for f in ('link_status', 'link_checked', 'link_fail_count', 'final_url'):
-    if f not in fields: fields.append(f)
+orgs = list(csv.DictReader(open(D + 'orgs.csv', encoding='utf-8-sig')))   # read only: the monthly update owns orgs.csv
+LS = D + 'link_status.csv'
+LFIELDS = ['id', 'link_status', 'link_checked', 'link_fail_count', 'final_url']
+try: prev = {r['id']: r for r in csv.DictReader(open(LS, encoding='utf-8-sig'))}
+except FileNotFoundError: prev = {}
+for o in orgs:
+    for f in LFIELDS[1:]: o[f] = prev.get(o['id'], {}).get(f, '')
 try: prints = json.load(open(D + 'page_fingerprints.json'))
 except FileNotFoundError: prints = {}
 
@@ -83,8 +86,8 @@ for line in open('pipeline/feeds.txt'):
     except Exception as e:
         feed_status.append((url, 'failed: %s' % type(e).__name__))
 
-with open(D + 'orgs.csv', 'w', newline='', encoding='utf-8-sig') as fh:
-    w = csv.DictWriter(fh, fieldnames=fields, restval=''); w.writeheader(); w.writerows(orgs)
+with open(LS, 'w', newline='', encoding='utf-8-sig') as fh:
+    w = csv.DictWriter(fh, fieldnames=LFIELDS, extrasaction='ignore'); w.writeheader(); w.writerows(orgs)
 json.dump(prints, open(D + 'page_fingerprints.json', 'w'), indent=1, sort_keys=True)
 
 L = ['# WayPoint weekly update · %s' % TODAY, '',

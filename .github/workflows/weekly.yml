@@ -29,6 +29,6 @@ jobs:
           body-path: reports/latest.md
           labels: weekly-update
           add-paths: |
-            data/orgs.csv
+            data/link_status.csv
             data/page_fingerprints.json
             reports/*.md

@@ -37,3 +37,4 @@
 - Suggestion form live on the project Gmail (Google Forms, no sign-in needed); every "Suggest an edit" link now points to it. GitHub issue form stays as a backup.
 - Added `poc_source`, `verified_by`, `review_notes` columns for the monthly research pass.
 - Display names: 119 orgs that showed as acronyms now use their common name (e.g. "Army Research Institute", not "ARI" or the full official title). Stored in `data/display_names.csv`; the full official name still shows on each org card. Search matches the common name, the official name and the acronym.
+- Weekly pull now writes its results to `data/link_status.csv` instead of `data/orgs.csv`, so the weekly and monthly PRs never edit the same file and can't conflict. The old link columns in orgs.csv are no longer used.

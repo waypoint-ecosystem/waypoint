@@ -5,6 +5,9 @@ D, OUT = 'data/', 'site/data/'
 os.makedirs(OUT, exist_ok=True)
 orgs = list(csv.DictReader(open(D + 'orgs.csv', encoding='utf-8-sig')))
 conns = list(csv.DictReader(open(D + 'connections.csv', encoding='utf-8-sig')))
+if os.path.exists(D + 'link_status.csv'):                       # weekly pull results live in their own file
+    LS = {r['id']: r for r in csv.DictReader(open(D + 'link_status.csv', encoding='utf-8-sig'))}
+    for o in orgs: o.update({k: v for k, v in LS.get(o['id'], {}).items() if k != 'id'})
 today = datetime.date.today()
 def freshness(o):
     if o.get('link_status') == 'dead': return 'stale'
