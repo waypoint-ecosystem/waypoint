@@ -9,3 +9,14 @@
 - Result: 350 orgs, 431 connections, 336 logo files. One logo was a third-party image-search link and was skipped.
 - Added Waypoint columns: data_issues, verified, verified_date, poc_name, poc_title, poc_email, poc_phone, logo_file.
 - Every row is unverified until the first link-check and review pass.
+
+## 2026-12-14: Decisions
+- Name: **WayPoint**.
+- Hosting: public GitHub repo `waypoint-ecosystem/waypoint` on GitHub Pages, $0 budget.
+- POC fields: full name, title, email and phone for every org.
+- Branch filter: OSD offices (R&E, A&S, I&S, CDAO, etc.) roll up into "OSD / Joint" at the top level; detail stays on each org card.
+- Relationship types: reports to, funds, runs, partners with, feeds into.
+- POC research order: no branch priority.
+- Weekly pull: Sunday night. Approver: Ray only.
+- Suggestions: Google Form on the project Gmail plus a GitHub issue form.
+- Background: subtle topographic contours on soft grey or soft black (final pick pending).
