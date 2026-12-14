@@ -67,7 +67,9 @@ for line in open('pipeline/feeds.txt'):
     if not url or url.startswith('#'): continue
     try:
         r = requests.get(url, headers=UA, timeout=20); r.raise_for_status()
-        root = ET.fromstring(r.content)
+        body = r.content.lstrip()
+        body = body[body.find(b'<'):] if b'<' in body else body
+        root = ET.fromstring(body)
         items = root.findall('.//item') or root.findall('.//{http://www.w3.org/2005/Atom}entry')
         n = 0
         for it in items:

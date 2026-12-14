@@ -3,5 +3,5 @@ https://www.army.mil/rss/static/1.xml
 https://www.dvidshub.net/rss/news
 https://www.defense.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=945&max=40
 https://www.af.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1&max=40
-https://www.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1&max=40
+https://www.navy.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=1&max=40&isdashboardselected=0
 https://www.marines.mil/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&Site=481&max=40
