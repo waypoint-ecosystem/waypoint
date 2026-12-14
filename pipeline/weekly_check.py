@@ -4,7 +4,7 @@
 2. Change watch: page title and final address. A change usually means a rename, merger or move.
 3. New-org watch: scans news feeds (pipeline/feeds.txt) for innovation-org terms not already on the map.
 Nothing here sets an org as verified: a person does that when reviewing."""
-import csv, json, re, datetime, html, concurrent.futures as cf, xml.etree.ElementTree as ET
+import csv, json, re, datetime, html, os, concurrent.futures as cf, xml.etree.ElementTree as ET
 import requests
 D, R = 'data/', 'reports/'
 TODAY = datetime.date.today().isoformat()
@@ -99,5 +99,6 @@ L += ['- [%s](%s)' % (t.replace('[', '(').replace(']', ')'), u) for t, u in cand
 L += ['', '<details><summary>Feed health</summary>', ''] + ['- %s: %s' % s for s in feed_status] + ['', '</details>']
 L += ['', '<details><summary>Blocked or slow sites (%d)</summary>' % len(blocked), ''] + ['- %s (%s)' % (o['name'], s) for o, s in blocked] + ['', '</details>']
 report = '\n'.join(L) + '\n'
+os.makedirs(R, exist_ok=True)
 open(R + 'latest.md', 'w').write(report); open(R + 'weekly-%s.md' % TODAY, 'w').write(report)
 print(report[:1500])
