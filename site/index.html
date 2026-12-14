@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WayPoint · DoW innovation ecosystem map</title>
+<meta name="description" content="Community-maintained map of the Department of War innovation ecosystem: who the innovation organizations are, what they support, how to engage them, and how they connect.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<main id="map" aria-label="Ecosystem map. Use search or list view to browse organizations by keyboard."></main>
+
+<div class="topleft">
+  <div class="brandbar card">
+    <a class="brand" href="./" aria-label="WayPoint home">
+      <img src="assets/waypoint-logo-small-dark.svg" alt="" class="logo">
+      <span class="wordmark">WayPoint</span>
+    </a>
+    <div class="search">
+      <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"></circle><path d="M11 11 L14.5 14.5"></path></svg>
+      <label for="q" class="sr">Search organizations</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Search organizations, programs, topics" aria-controls="results" aria-expanded="false">
+      <ul id="results" class="results card" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <div class="chips" role="group" aria-label="Filter by branch" id="chips"></div>
+  <div class="row2">
+    <details class="typefilter card" id="typefilter">
+      <summary>Type</summary>
+      <div class="typelist" id="typelist"></div>
+    </details>
+    <button type="button" class="pill" id="listbtn" aria-pressed="false">List view</button>
+  </div>
+</div>
+
+<aside id="drawer" class="drawer" aria-label="Selected organization" hidden>
+  <div class="card orgcard">
+    <div class="orghead">
+      <div>
+        <div class="eyebrow" id="o-eyebrow"></div>
+        <h1 class="orgname" id="o-name"></h1>
+      </div>
+      <button type="button" class="iconbtn" id="closebtn" aria-label="Close organization details">✕</button>
+    </div>
+    <img id="o-logo" class="orglogo" alt="" hidden>
+    <p class="orgdesc" id="o-desc"></p>
+    <dl class="fields" id="o-fields"></dl>
+    <div class="orgfoot">
+      <span class="badge" id="o-fresh"></span>
+      <a id="o-suggest" class="footlink" target="_blank" rel="noopener">Suggest an edit</a>
+    </div>
+  </div>
+  <div class="card conncard">
+    <h2 class="cardtitle">Connections <span class="count" id="o-conncount"></span></h2>
+    <ul class="connlist" id="o-conns"></ul>
+  </div>
+</aside>
+
+<section id="listview" class="listview card" aria-label="All organizations" hidden>
+  <div class="listhead"><h2 class="cardtitle">All organizations <span class="count" id="listcount"></span></h2>
+  <button type="button" class="iconbtn" id="listclose" aria-label="Close list view">✕</button></div>
+  <ul id="listitems" class="listitems"></ul>
+</section>
+
+<div class="bottomleft card">
+  <span class="badge b-verified">✓ Verified</span>
+  <span class="badge b-aging">Aging</span>
+  <span class="badge b-stale">▲ Stale</span>
+  <span class="badge b-unverified">○ Unverified</span>
+  <span class="meta" id="meta"></span>
+</div>
+
+<div class="zoom card">
+  <button type="button" class="iconbtn" id="zin" aria-label="Zoom in">+</button>
+  <button type="button" class="iconbtn" id="zout" aria-label="Zoom out">−</button>
+  <button type="button" class="iconbtn" id="zfit" aria-label="Fit map to screen">⤢</button>
+</div>
+
+<footer class="foot">
+  Community-maintained · Not an official DoW site · Seeded from Zoic Labs' 2023 Kumu map ·
+  <a href="https://github.com/waypoint-ecosystem/waypoint" target="_blank" rel="noopener">Source &amp; data</a> ·
+  <a href="#" id="suggestnew" target="_blank" rel="noopener">Suggest a new org</a>
+</footer>
+
+<noscript><p class="noscript">WayPoint needs JavaScript to draw the map. The full data is on <a href="https://github.com/waypoint-ecosystem/waypoint">GitHub</a>.</p></noscript>
+<script src="vendor/cytoscape.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

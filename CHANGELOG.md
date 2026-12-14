@@ -24,3 +24,10 @@
 ## 2026-12-14: Logo
 - Logo: concept D, "Topo fold": three-panel splayed folded map with contour lines and a waypoint diamond on the right panel's hilltop. Original artwork generated for WayPoint.
 - Files in `brand/`: full logo and simplified small logo (header, icons), each in currentColor, dark (#e9eee9) and light (#29352f) versions, plus PNG renders and favicon.svg.
+
+## 2026-12-14: v1 build
+- Phase 1: added `branch_group` (Army, Navy / USMC, Air Force / Space Force, OSD / Joint, Partners). Connections typed automatically: 320 "reports to" from Kumu's parent field, 111 "partners with" by default (flagged for review in `relationship_source`).
+- Phase 2: static site in `site/` (Cytoscape.js map with a precomputed layout, search, branch and type filters, list view, org card, freshness badges, shareable links like `#/org/<id>`, phone layout).
+- Phase 3: GitHub Actions. `pages.yml` deploys on every merge; `weekly.yml` runs Sunday ~11:17 PM Eastern and opens a review pull request.
+- Phase 4: GitHub issue form for suggestions. Google Form to follow.
+- Known data fix needed: "3rd Infantry Divison" typo from the Kumu source.

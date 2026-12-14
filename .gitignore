@@ -1,0 +1,4 @@
+site/data/
+site/logos/
+__pycache__/
+*.pyc

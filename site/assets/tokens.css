@@ -1,0 +1,200 @@
+/* Applied Systems — generated from tokens.json */
+:root, [data-theme="light"] {
+  --primary-identity-graphite-green: #29352f; /* Primary brand color. Use for major headings, structural emphasis, navigation elements, and important visual anchors. Avoid large-area fills in documents. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --primary-identity-sage-olive: #71866b; /* Secondary identity accent. Use for selected elements, supporting graphics, secondary emphasis, and engineering or innovation-related visual elements. Avoid excessive use. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --primary-identity-technical-blue: #426e91; /* Technical information accent. Use for data visualization, system connections, informational callouts, technical references, and interactive elements. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --neutral-warm-white: #f4f5f2; /* Default light document background. Use for reports, presentations, technical documentation, and primary content surfaces. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --neutral-soft-gray: #e6eae6; /* Secondary surface color. Use for table headers, information panels, subtle section separation, card backgrounds, and supporting content areas. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --neutral-charcoal: #293138; /* Primary dark neutral. Use for body text, headings, strong contrast, dark-mode structural elements, and diagram outlines. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --functional-success: #39845b; /* Indicates successful completion, validated requirements, positive test results, and operational readiness. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --functional-warning: #c28a32; /* Indicates elevated risk, pending validation, limitations, schedule concerns, and conditions requiring attention. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --functional-critical: #b94f4f; /* Indicates critical failures, unacceptable risks, failed tests, blockers, and conditions requiring immediate corrective action. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --functional-information: #426e91; /* Indicates informational content, technical references, explanatory annotations, and neutral system notifications. Palette value: identical in both themes; components read the semantic tokens below, which switch per theme. */
+  --surface-page: var(--neutral-warm-white); /* Page and document ground. Default background behind components. */
+  --surface-raised: #ffffff; /* Component body (cards, panels, tables). Sits on surface-page. */
+  --surface-sunken: var(--neutral-soft-gray); /* Table headers, panel header strips, inset field groups and wells. */
+  --border-subtle: #d3d9d3; /* Hairline dividers and component outlines. Decorative separation only; never the sole carrier of meaning. */
+  --border-strong: #77827b; /* Borders and connector lines that carry meaning (diagram blocks, matrix grid, inputs). At least 3:1 on surface-page, surface-raised and surface-sunken in both themes. */
+  --ink: var(--neutral-charcoal); /* Body text on surface-page, surface-raised and surface-sunken (≥10:1 both themes). */
+  --ink-heading: var(--primary-identity-graphite-green); /* Headings and panel titles on surface-page, surface-raised and surface-sunken (≥10:1 both themes). */
+  --ink-secondary: #4a555b; /* Secondary text: field values in dense lists, descriptions. ≥6:1 on all three surfaces, both themes. */
+  --ink-muted: #5b666c; /* Labels, captions, metadata. ≥4.8:1 on surface-page, surface-raised and surface-sunken, both themes. */
+  --accent: #3d6787; /* Technical accent for links, selected state, system connections and data series 1. Text-safe (≥4.9:1) on all three surfaces in both themes; a darkened step of primary-identity-technical-blue in light. */
+  --accent-soft: #e3ecf3; /* Tinted fill behind accent content: informational callouts, selected rows. */
+  --on-accent: #ffffff; /* Text and glyphs on an accent fill. */
+  --identity: #55694f; /* Text-safe step of primary-identity-sage-olive for identity marks, eyebrow labels and innovation-specific emphasis on all three surfaces. */
+  --identity-soft: #e9eee6; /* Tinted fill for innovation-specific panels (capability gap, proposed solution). */
+  --status-success: #2f7550; /* Pass, complete, met, on track. Text-safe on all surfaces and on status-success-soft. Always paired with a word and glyph: hue alone does not separate it from status-critical. */
+  --status-success-soft: #e3efe7; /* Fill behind success badges and passing cells. */
+  --status-warning: #87601f; /* At risk, partial, pending, limitation. Text-safe darkened step of functional-warning (which is 3.0:1 on white and is kept for fills and marks only). */
+  --status-warning-soft: #f6eddc; /* Fill behind warning badges, moderate-risk cells and limitation panels. */
+  --status-critical: #a63f3f; /* Fail, blocked, critical, off track. Text-safe on all surfaces and on status-critical-soft. Always paired with a word and glyph. */
+  --status-critical-soft: #f6e5e5; /* Fill behind critical badges, failing cells and critical-risk cells. */
+  --status-info: #3d6888; /* Informational and in-progress states. Text-safe on all surfaces and on status-info-soft. */
+  --status-info-soft: #e3ecf3; /* Fill behind informational badges and callouts. */
+  --status-neutral: #5b666c; /* Not started, not tested, unknown, paused. */
+  --status-neutral-soft: #eceeeb; /* Fill behind neutral badges and empty matrix cells. */
+  --risk-high-soft: #f0dcb9; /* Fill for the High (H) level of the Army risk matrix, between status-warning-soft (Medium) and status-critical-soft (Extremely high). Text in ink. */
+  --viz-1: var(--primary-identity-technical-blue); /* Data series 1 and the default single-series color. */
+  --viz-2: var(--primary-identity-sage-olive); /* Data series 2. */
+  --viz-3: #a8741f; /* Data series 3 and power-distribution lines. A darkened step of functional-warning (#c28a32 is 2.5:1 on surface-sunken), so marks hold 3:1 on every surface. */
+  --viz-4: #5b666c; /* Data series 4; also baselines and reference marks. */
+  --viz-5: var(--functional-critical); /* Data series 5. Avoid next to viz-2 when red/green separation matters. */
+  --focus-ring: #3d6787; /* Keyboard focus: a solid 2px ring offset 2px. ≥4.9:1 on every surface in both themes. */
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2); /* Subtle elevation for information cards, lightly separated content panels, and small interface elements. Should provide barely noticeable depth without distracting from content. */
+  --shadow-medium: 0 3px 8px #0000001a; /* Moderate elevation for floating panels, dropdowns, interactive cards, and interface elements requiring clear separation from their background. */
+  --shadow-overlay: 0 8px 24px #00000024; /* High elevation for modal windows, floating overlays, and prominent interface elements. Reserve for components that must visually separate from underlying content. */
+}
+[data-theme="dark"] {
+  --surface-page: #161b1e;
+  --surface-raised: #1e2429;
+  --surface-sunken: #262d33;
+  --border-subtle: #333c42;
+  --border-strong: #6c7a82;
+  --ink: #e6eae7;
+  --ink-heading: #e9eee9;
+  --ink-secondary: #bcc5c0;
+  --ink-muted: #9ba5a1;
+  --accent: #86afd0;
+  --accent-soft: #1d2d3a;
+  --on-accent: #10161a;
+  --identity: #9fb39a;
+  --identity-soft: #232c22;
+  --status-success: #79c49a;
+  --status-success-soft: #1b2e23;
+  --status-warning: #e0b166;
+  --status-warning-soft: #332a19;
+  --status-critical: #ee9a9a;
+  --status-critical-soft: #3a2324;
+  --status-info: #8fb6d6;
+  --status-info-soft: #1d2d3a;
+  --status-neutral: #9ba5a1;
+  --status-neutral-soft: #2a3137;
+  --risk-high-soft: #4a3818;
+  --viz-1: #86afd0;
+  --viz-2: #9fb39a;
+  --viz-3: #e0b166;
+  --viz-4: #aab3ae;
+  --viz-5: #ee9a9a;
+  --focus-ring: #8fb6d6;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-medium: 0 3px 8px rgba(0, 0, 0, 0.45);
+  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+:root {
+  --space-1: 4px; /* Minimal spacing for tightly grouped elements, icon alignment, and small inline separations. */
+  --space-2: 8px; /* Standard spacing between related elements, labels, icons, and compact components. */
+  --space-3: 12px; /* Spacing between closely related content elements, form fields, and compact table components. */
+  --space-4: 16px; /* Standard internal component padding, paragraph separation, and content grouping. */
+  --space-5: 24px; /* Separation between related sections, cards, diagram groups, and content blocks. */
+  --space-6: 32px; /* Standard separation between major sections and distinct information groups. */
+  --space-7: 48px; /* Separation between major document sections, presentation regions, and independent visual groups. */
+  --space-8: 64px; /* Large structural separation, presentation transitions, and major layout divisions. */
+  --radius-small: 4px; /* Subtle rounding for buttons, input fields, tags, compact controls, and small interface elements. */
+  --radius-standard: 8px; /* Default radius for information cards, content panels, tables, and standard UI components. */
+  --radius-medium: 12px; /* Larger cards, dashboard panels, modal windows, and grouped content containers. */
+  --radius-large: 16px; /* Large feature panels and prominent containers. Use sparingly. */
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-ibmplex-mono: 'IBMPlex Mono', ui-monospace, monospace;
+  --text-display: 700 36px/1.15 var(--font-inter); /* Primary display typography for presentation covers, major document titles, and high-level visual statements. Use sparingly. Avoid oversized text in technical documentation. */
+  --text-heading-1: 700 30px/1.2 var(--font-inter); /* Primary document and presentation section headings. */
+  --text-heading-2: 600 24px/1.25 var(--font-inter); /* Major subsections, technical report sections, and content hierarchy. */
+  --text-heading-3: 600 20px/1.3 var(--font-inter); /* Supporting sections, component titles, and subordinate headings. */
+  --text-heading-4: 600 16px/1.3 var(--font-inter); /* Small section headings, table headings, and information panel titles. */
+  --text-body: 400 14px/1.5 var(--font-inter); /* Default paragraphs, explanations, descriptions, and documentation. */
+  --text-body-small: 400 12px/1.45 var(--font-inter); /* Secondary explanations, dense documentation, and supporting information. */
+  --text-caption: 400 11px/1.4 var(--font-inter); /* Figure captions, image descriptions, footnotes, and source references. */
+  --text-technical: 400 13px/1.5 var(--font-ibmplex-mono); /* Engineering specifications, measurements, identifiers, code references, and system parameters. */
+  --text-technical-emphasis: 500 14px/1.4 var(--font-ibmplex-mono); /* Important technical values, component identifiers, key measurements, and highlighted specifications. */
+}
+.display {
+  font-family: var(--font-inter);
+  font-size: 36px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-1 {
+  font-family: var(--font-inter);
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.heading-2 {
+  font-family: var(--font-inter);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.heading-3 {
+  font-family: var(--font-inter);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.heading-4 {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-small {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-inter);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.technical {
+  font-family: var(--font-ibmplex-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.technical-emphasis {
+  font-family: var(--font-ibmplex-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+@font-face {
+  font-family: "IBMPlex Mono";
+  src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBMPlex Mono";
+  src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

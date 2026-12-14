@@ -1,0 +1,38 @@
+name: Suggest an edit or a new organization
+description: Fix something on WayPoint, or add an organization that's missing.
+labels: [suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for helping keep WayPoint current. Every suggestion is reviewed before it goes live."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options: [Fix an existing organization, Add a new organization, Add or fix a connection, Report a dead link, Other]
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: Organization
+      description: Name as it appears on WayPoint, or the full name of a new one.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: New description, website, parent org, point of contact, connection, and so on.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link that backs this up (official page, news release, org chart).
+  - type: input
+    id: contact
+    attributes:
+      label: Your contact (optional)
+      description: Only if you're OK with a follow-up question.
