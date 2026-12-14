@@ -19,4 +19,4 @@
 - POC research order: no branch priority.
 - Weekly pull: Sunday night. Approver: Ray only.
 - Suggestions: Google Form on the project Gmail plus a GitHub issue form.
-- Background: subtle topographic contours on soft grey or soft black (final pick pending).
+- Background: option F, three-quarter topographic contours with a faint map grid on soft black (upper left left open for the title and search). Modern full-screen map layout with floating panels.
