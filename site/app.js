@@ -3,7 +3,7 @@
   'use strict';
   var CONFIG = {
     repo: 'https://github.com/waypoint-ecosystem/waypoint',
-    googleForm: '' // filled in once the suggestion form exists; GitHub issue form is the fallback
+    googleForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeY2B34UiSTSNofHdKAoMF0EGXqBSnXF1rICU6DTNqK1G4u9Q/viewform' // project Gmail's suggestion form
   };
   // Applied Systems dark-theme chart colors, one per branch group (canvas cannot read CSS variables)
   var GROUPS = [

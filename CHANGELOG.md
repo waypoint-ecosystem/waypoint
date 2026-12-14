@@ -34,3 +34,5 @@
 - Map layout: labels wrap at 170 px and a collision pass separates every node and label (0 overlaps at build time).
 - Fixed 9 orgs where Kumu had mission statements in the acronym field; that text moved into the description.
 - Background contours and grid turned down to about half strength so names and connection lines read cleanly over them. Footer now sits on a solid panel.
+- Suggestion form live on the project Gmail (Google Forms, no sign-in needed); every "Suggest an edit" link now points to it. GitHub issue form stays as a backup.
+- Added `poc_source`, `verified_by`, `review_notes` columns for the monthly research pass.
