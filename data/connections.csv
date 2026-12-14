@@ -87,7 +87,7 @@ conn-A3Xibgye,elem-wVDxDdsl,NSWC Dahlgren,elem-hN8hYXNe,Naval Sea Systems Comman
 conn-AT4oFJhH,elem-YCp7NPiN,NSWC Port Hueneme,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-AZuhOLjY,elem-u5zYYqQs,Combat Capabilities Development Command (DEVCOM),elem-i73fMCKH,Army Futures Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Ak84HTVe,elem-Z9JaKLus,Miltech,elem-bPZYPUAw,USD(R&E),directed,partners with,2023-07-27,"auto: default, needs review"
-conn-Arjz4ME6,elem-X5vUBGVa,3rd Infantry Divison,elem-4mWUx0gJ,FORSCOM,directed,reports to,2023-07-27,auto: Kumu parent field
+conn-Arjz4ME6,elem-X5vUBGVa,3rd Infantry Division,elem-4mWUx0gJ,FORSCOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-B2rVGGrn,elem-lGNogSqJ,DCTO(S&T),elem-bPZYPUAw,USD(R&E),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-B4W0MClO,elem-KS3KNUys,Institute for Creatives Technologies (USC),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-BH7V3qcw,elem-N4HjtuCC,Acquisition Innovation Research Center,elem-L43OULq2,System Engineering Research Center,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -185,7 +185,7 @@ conn-PBoczGOr,elem-aNznu1QW,Institute for Manufacturing and Sustainment Technolo
 conn-PN51pUjd,elem-s3jJskVR,Naval Energetic Systems and Technologies (NEST),elem-WBNVIDgn,NSWC Indian Head,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-PYDqcHxa,elem-cFw8cPhL,Marine Corps,elem-1TB0YM9D,Navy,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Pb4Miexy,elem-9Kyelx37,TRON,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-PmRD4tsO,elem-IhtqMX8e,Marne Innovation and Technology Center,elem-X5vUBGVa,3rd Infantry Divison,directed,reports to,2023-07-27,auto: Kumu parent field
+conn-PmRD4tsO,elem-IhtqMX8e,Marne Innovation and Technology Center,elem-X5vUBGVa,3rd Infantry Division,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-PprQuKHk,elem-IOElCNb7,Strategic Capabilites Office (SCO),elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-PwNAaq30,elem-I7aBizi1,"Cybersecurity Directorate, National Security Agency (NSA)",elem-WNzvbJ1i,National Security Agency (NSA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-PwRlOqUv,elem-hSxpWTec,Central Florida Tech Grove,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,partners with,2023-07-27,"auto: default, needs review"

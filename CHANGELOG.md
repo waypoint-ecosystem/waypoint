@@ -30,4 +30,4 @@
 - Phase 2: static site in `site/` (Cytoscape.js map with a precomputed layout, search, branch and type filters, list view, org card, freshness badges, shareable links like `#/org/<id>`, phone layout).
 - Phase 3: GitHub Actions. `pages.yml` deploys on every merge; `weekly.yml` runs Sunday ~11:17 PM Eastern and opens a review pull request.
 - Phase 4: GitHub issue form for suggestions. Google Form to follow.
-- Known data fix needed: "3rd Infantry Divison" typo from the Kumu source.
+- Fixed "3rd Infantry Divison" typo from the Kumu source.
