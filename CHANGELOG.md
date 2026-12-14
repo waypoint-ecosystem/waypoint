@@ -33,3 +33,4 @@
 - Fixed "3rd Infantry Divison" typo from the Kumu source.
 - Map layout: labels wrap at 170 px and a collision pass separates every node and label (0 overlaps at build time).
 - Fixed 9 orgs where Kumu had mission statements in the acronym field; that text moved into the description.
+- Background contours and grid turned down to about half strength so names and connection lines read cleanly over them. Footer now sits on a solid panel.
