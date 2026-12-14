@@ -20,3 +20,7 @@
 - Weekly pull: Sunday night. Approver: Ray only.
 - Suggestions: Google Form on the project Gmail plus a GitHub issue form.
 - Background: option F, three-quarter topographic contours with a faint map grid on soft black (upper left left open for the title and search). Modern full-screen map layout with floating panels.
+
+## 2026-12-14: Logo
+- Logo: concept D, "Topo fold": three-panel splayed folded map with contour lines and a waypoint diamond on the right panel's hilltop. Original artwork generated for WayPoint.
+- Files in `brand/`: full logo and simplified small logo (header, icons), each in currentColor, dark (#e9eee9) and light (#29352f) versions, plus PNG renders and favicon.svg.
