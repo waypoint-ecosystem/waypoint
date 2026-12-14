@@ -60,13 +60,14 @@
           'border-width': 2, 'border-color': '#1e2429',
           label: 'data(label)', color: '#e6eae7', 'font-family': 'Inter, system-ui, sans-serif', 'font-size': 13, 'font-weight': 600,
           'text-valign': 'bottom', 'text-margin-y': 6, 'text-background-color': '#1e2429', 'text-background-opacity': 0.92,
-          'text-background-padding': 3, 'text-background-shape': 'roundrectangle', 'min-zoomed-font-size': 9 } },
-        { selector: 'node[big = 1]', style: { 'font-size': 15, 'min-zoomed-font-size': 5 } },
+          'text-background-padding': 3, 'text-background-shape': 'roundrectangle', 'min-zoomed-font-size': 9,
+          'text-wrap': 'wrap', 'text-max-width': 170, 'text-justification': 'center' } },
+        { selector: 'node[big = 1]', style: { 'min-zoomed-font-size': 5 } },
         { selector: 'edge', style: { width: 1.2, 'line-color': '#6c7a82', opacity: 0.45, 'curve-style': 'haystack' } },
         { selector: '.faded', style: { opacity: 0.12, 'text-opacity': 0 } },
         { selector: 'edge.hot', style: { 'line-color': '#86afd0', width: 2.4, opacity: 1 } },
         { selector: 'node.nbr', style: { 'min-zoomed-font-size': 0 } },
-        { selector: 'node.sel', style: { 'border-width': 4, 'border-color': '#86afd0', 'overlay-color': '#86afd0', 'overlay-opacity': 0.14, 'overlay-padding': 10, 'min-zoomed-font-size': 0, 'z-index': 99 } },
+        { selector: 'node.sel', style: { 'border-width': 4, 'border-color': '#86afd0', 'overlay-color': '#86afd0', 'overlay-opacity': 0.14, 'overlay-padding': 10, 'overlay-shape': 'ellipse', 'min-zoomed-font-size': 0, 'z-index': 99 } },
         { selector: '.hidden', style: { display: 'none' } }
       ]
     });

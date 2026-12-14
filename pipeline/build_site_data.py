@@ -17,12 +17,39 @@ G = nx.Graph()
 for o in orgs: G.add_node(o['id'])
 for c in conns: G.add_edge(c['from_id'], c['to_id'])
 pos = nx.spring_layout(G, k=1.6 / math.sqrt(len(orgs)), iterations=300, seed=7)
+# --- spread the layout, then push nodes and their labels apart until nothing overlaps ---
+import numpy as np
+ids = [o['id'] for o in orgs]
+deg = np.array([G.degree(i) for i in ids], dtype=float)
+size = 14 + 46 * np.sqrt(deg / max(deg.max(), 1))              # same formula as site/app.js
+def label_of(o): return o['acronym'].strip() if o['acronym'].strip() and len(o['name']) > 34 else o['name'].strip()
+CHAR, WRAP, LINE = 7.4, 170.0, 18.0                             # px per character, label wrap width, line height
+lens = np.array([len(label_of(o)) * CHAR for o in orgs])
+lines = np.ceil(np.maximum(lens, 1) / WRAP)
+w = np.maximum(size, np.minimum(lens, WRAP)) + 18               # box around node + label
+h = size + 8 + lines * LINE + 10
+P = np.array([pos[i] for i in ids]); P = (P - P.min(0)) / (P.max(0) - P.min(0)) * np.array([6400.0, 4400.0])
+cy = P[:, 1] + (h - size) / 2                                   # label sits under the node: centre the box lower
+B = np.stack([P[:, 0], cy], 1)
+B += np.random.default_rng(3).normal(0, 2, B.shape)
+for _ in range(3000):
+    dx = B[:, None, 0] - B[None, :, 0]; dy = B[:, None, 1] - B[None, :, 1]
+    ox = (w[:, None] + w[None, :]) / 2 - np.abs(dx); oy = (h[:, None] + h[None, :]) / 2 - np.abs(dy)
+    np.fill_diagonal(ox, -1)
+    hit = (ox > 0) & (oy > 0)
+    if not hit.any(): break
+    pushx = np.where(hit & (ox < oy), np.sign(dx + 1e-9) * ox / 2, 0).sum(1)
+    pushy = np.where(hit & (oy <= ox), np.sign(dy + 1e-9) * oy / 2, 0).sum(1)
+    B[:, 0] += np.clip(pushx, -80, 80) * 0.6 + 0.5 * np.sign(pushx); B[:, 1] += np.clip(pushy, -80, 80) * 0.6 + 0.5 * np.sign(pushy)
+overlaps = int(hit.sum() // 2)
+P = np.stack([B[:, 0], B[:, 1] - (h - size) / 2], 1)
+pos = {i: P[k] for k, i in enumerate(ids)}
 xs = [p[0] for p in pos.values()]; ys = [p[1] for p in pos.values()]
-def sc(v, lo, hi, span): return round((v - lo) / (hi - lo) * span, 1)
+def sc(v, lo, hi, span): return round(float(v - lo), 1)
 nodes = []
 for o in orgs:
     x, y = pos[o['id']]
-    label = o['acronym'].strip() if o['acronym'].strip() and len(o['name']) > 34 else o['name'].strip()
+    label = label_of(o)
     nodes.append({k: v for k, v in {
         'id': o['id'], 'name': o['name'].strip(), 'label': label, 'acronym': o['acronym'].strip(),
         'group': o['branch_group'], 'owner': o['branch_or_owner'], 'type': o['org_type'] or 'Other',
@@ -31,8 +58,9 @@ for o in orgs:
         'logo': ('logos/' + os.path.basename(o['logo_file'])) if o['logo_file'] else '',
         'poc_name': o['poc_name'], 'poc_title': o['poc_title'], 'poc_email': o['poc_email'], 'poc_phone': o['poc_phone'],
         'verified_date': o['verified_date'], 'fresh': freshness(o), 'deg': G.degree(o['id']),
-        'x': sc(x, min(xs), max(xs), 3200), 'y': sc(y, min(ys), max(ys), 2200)}.items() if v not in ('', None)})
+        'x': sc(x, min(xs), max(xs), 0), 'y': sc(y, min(ys), max(ys), 0)}.items() if v not in ('', None)})
 edges = [{'id': c['id'], 'source': c['from_id'], 'target': c['to_id'], 'rel': c['relationship_type'] or 'connected to'} for c in conns]
+print('label overlaps left:', overlaps)
 meta = {'built': today.isoformat(), 'orgs': len(nodes), 'connections': len(edges),
         'last_pull': max([o.get('link_checked', '') for o in orgs] + ['']) or None}
 json.dump({'meta': meta, 'nodes': nodes, 'edges': edges}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))

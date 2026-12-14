@@ -31,3 +31,5 @@
 - Phase 3: GitHub Actions. `pages.yml` deploys on every merge; `weekly.yml` runs Sunday ~11:17 PM Eastern and opens a review pull request.
 - Phase 4: GitHub issue form for suggestions. Google Form to follow.
 - Fixed "3rd Infantry Divison" typo from the Kumu source.
+- Map layout: labels wrap at 170 px and a collision pass separates every node and label (0 overlaps at build time).
+- Fixed 9 orgs where Kumu had mission statements in the acronym field; that text moved into the description.
