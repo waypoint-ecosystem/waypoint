@@ -13,7 +13,7 @@ conn-0wtLjpg3,elem-0Xt1DvwA,Cyber Innovation Center,elem-JnKyntAb,Air Force Stri
 conn-13M0WAXN,elem-3rdD5iS3,Joint Rapid Acquisition Cell,elem-bPZYPUAw,USD(R&E),directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not mention the Joint Rapid Acquisition Cell (JRAC) or describe any relationship between JRAC and USD(R&E).
 conn-19b3Bgub,elem-gWWYN29X,Air Force Rapid Sustainment Office,elem-0ThQmeBW,Air Force Materiel Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-1CG6zGVL,elem-CF3f38IU,America Makes,elem-lqtLqHs1,ManTech,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-1DqEOSxc,elem-n8CSKWWh,Defense Automotive Technologies Consortium (DATC),elem-ay1VHYxv,SAE Industry Technologies Consortia,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: SAE Industry Technologies Consortia runs Defense Automotive Technologies Consortium (DATC) (https://www.sae-itc.com/)
+conn-1DqEOSxc,elem-ay1VHYxv,SAE Industry Technologies Consortia,elem-n8CSKWWh,Defense Automotive Technologies Consortium (DATC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-1M7z9gGB,elem-JXm8Y7QA,Joint Staff,elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-1Sse4Wxg,elem-V7hJslTQ,SOCOM Capability Development Directorate,elem-Ydl0a8Wo,SOCOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-1akkJeWD,elem-EjvSsqU6,Georgia Tech Applied Research Corporation (GTARC),elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,reports to,2023-07-27,auto: Kumu parent field
@@ -26,14 +26,14 @@ conn-2bVSbZvZ,elem-88YqEcSr,309th Software Engineering Group,elem-q9D9K7Gt,Air F
 conn-2eXvPqUP,elem-fueWqnFi,Techlink,elem-alLKsSbt,Army,directed,partners with,2023-07-27,monthly-update: https://techlinkcenter.org/
 conn-2n4nHLUB,elem-yHgIKLeq,Maritime Sustainment Technology and Innovation Consortium (MSTIC),elem-Ty9SfAmy,NSWC Philadelphia,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-2o9OXlXm,elem-a0qGdyIu,Applied Research Laboratory (PSU),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-2psrng8m,elem-ExOpN8jS,Missouri Technology Corporation,elem-6GKgVE5A,National Geospatial-Intelligence Agency (NGA),directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-2psrng8m,elem-ExOpN8jS,Missouri Technology Corporation,elem-6GKgVE5A,National Geospatial-Intelligence Agency (NGA),directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-2xlxCoQS,elem-h5gbt51R,Space Force,elem-mjriOCXD,Air Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-30ewT2zD,elem-zojKLXwa,Applied Physics Laboratory (JHU),elem-1TB0YM9D,Navy,directed,feeds into,2023-07-27,monthly-update: http://www.jhuapl.edu/
 conn-33t4neTL,elem-Rq2C0fMy,Defense Electronics Consortium,elem-xVaiKWGq,U.S. Partnership for Assured Electronics,directed,runs,2023-07-27,monthly-update: https://www.deconsortium.org/about-us
 conn-3AG3XNIF,elem-A9WyN2FF,Medical Chemical Biological Radiological and Nuclear Defense Consortium,elem-CheZdFpc,"Joint Program Executive Office for Chemical, Biological, Radiological and Nuclear Defense (JPEO-CBRND)",directed,reports to,2023-07-27,auto: Kumu parent field
 conn-3CdMc6lc,elem-21ny1L71,CYBERCOM,elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-3PXH319f,elem-zrIFmdHw,Manufacturing Times Digital (MXD): Digital Manufacturing and Cybersecurity Institute,elem-lqtLqHs1,ManTech,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-3QM1d58w,elem-6hOW3eZy,Rouge Blue,elem-JXm8Y7QA,Joint Staff,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-3QM1d58w,elem-6hOW3eZy,Rogue Blue,elem-JXm8Y7QA,Joint Staff,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
 conn-3XwkOLbC,elem-bPZYPUAw,USD(R&E),elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-3qKLqacS,elem-Lgfks3Ag,AFRL OTAFI,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-3tn7R9vn,elem-L8Q3pzms,Basic Research Innovation Collaboration Center (BRICC),elem-ePdgPp9T,Virginia Tech Applied Research Corporation,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -54,7 +54,7 @@ conn-5LEDG02D,elem-dyvGIxON,Naval Information Warfare Systems Command (NAVWAR),e
 conn-5PY3Kckc,elem-SekdvaOs,Software Factory,elem-i73fMCKH,Army Futures Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-5bP5rLRl,elem-QRP0hRyp,EUCOM,elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-5eDAwnZp,elem-5AyJ66WC,Defense Digital Service,elem-9nKZQXY0,Chief Digital and Artifical Intelligence Office (CDAO),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-65KBQC2W,elem-3eZcmtax,Information Warfare Research Project (IWRP),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: Advanced Technology International (ATI) runs Information Warfare Research Project (IWRP) (https://www.theiwrp.org/)
+conn-65KBQC2W,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-3eZcmtax,Information Warfare Research Project (IWRP),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-67qC9m5r,elem-9Ggjtdxy,Space Dynamics Laboratory (USU),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-6JfV9oHY,elem-x3INfnWP,Marine Corps Systems Command,elem-cFw8cPhL,Marine Corps,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-6WOyxfo3,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),elem-1TB0YM9D,Navy,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -64,20 +64,19 @@ conn-71Z3lChP,elem-mjriOCXD,Air Force,elem-f60zqgHN,Secretary of Defense,directe
 conn-7DTxcXOh,elem-T5QrIqNY,Institute for Collaborative Biotechnologies (UCSB),elem-alLKsSbt,Army,directed,funds,2023-07-27,monthly-update: http://www.icb.ucsb.edu/
 conn-7enEfgEz,elem-KL5BiaNR,Applied Physics Laboratory (UW),elem-1TB0YM9D,Navy,directed,partners with,2023-07-27,monthly-update: http://www.apl.washington.edu/
 conn-7k0ajL47,elem-e25w3dCg,ASN(RDA),elem-1TB0YM9D,Navy,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-7lAqW4va,elem-YRVIYTA0,Applied Research Laboratories (UT),elem-1TB0YM9D,Navy,directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages do not contain specific information establishing a direct relationship or link between Applied Research Laboratories (UT) and the Navy, making this connection questionable based solely on the provided text."
+conn-7lAqW4va,elem-1TB0YM9D,Navy,elem-YRVIYTA0,Applied Research Laboratories (UT),directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-7oGoqi8S,elem-zojKLXwa,Applied Physics Laboratory (JHU),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-7zevX0V5,elem-7rormn0X,Defense Innovation Accelerator for the North Atlantic (DIANA),elem-f60zqgHN,Secretary of Defense,directed,partners with,2023-07-27,"monthly-update: questionable - DIANA is an international organization established by NATO rather than a subordinate element of the U.S. Secretary of Defense, making the direct organizational link incorrect."
 conn-83gkTPlD,elem-q5GFB7id,RTI Innovation Advisors,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-88HS38Px,elem-fRcCDEWR,Purdue Research Foundation,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - The provided search results and pages only show general Purdue University information and do not explicitly document or support a specific relationship between the Purdue Research Foundation and NSWC Crane.
+conn-88HS38Px,elem-fRcCDEWR,Purdue Research Foundation,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-8THGE5LB,elem-WBNVIDgn,NSWC Indian Head,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-8fZ7DBdR,elem-Pb5vsQK4,The Consortium for Execution of Rendezvous and Servicing Operations,elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not contain any information about 'The Consortium for Execution of Rendezvous and Servicing Operations' (CONFERS) or its relationship with Advanced Technology International (ATI).
+conn-8fZ7DBdR,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-Pb5vsQK4,The Consortium for Execution of Rendezvous and Servicing Operations,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-8fuYeKEo,elem-CheZdFpc,"Joint Program Executive Office for Chemical, Biological, Radiological and Nuclear Defense (JPEO-CBRND)",elem-JXm8Y7QA,Joint Staff,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-8wD59OUt,elem-5lZlGg5U,AFFOA: Advanced Functional Fabrics of America,elem-lqtLqHs1,ManTech,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-92Pk51hz,elem-A9WyN2FF,Medical Chemical Biological Radiological and Nuclear Defense Consortium,elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: Advanced Technology International (ATI) runs Medical Chemical Biological Radiological and Nuclear Defense Consortium (https://www.medcbrn.org/)
+conn-92Pk51hz,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-A9WyN2FF,Medical Chemical Biological Radiological and Nuclear Defense Consortium,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-93S79fnw,elem-VlZWcNrB,Scorpion Camp,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-9AKhckFV,elem-ZTIJ203f,ARCWERX,elem-dmhDWcXi,National Guard Bureau,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-9AKhckFV,elem-ZTIJ203f,ARCWERX,elem-dmhDWcXi,National Guard Bureau,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-9CwNBvFV,elem-k8OpTw2P,Lift: Connecting Technology and Talent,elem-lqtLqHs1,ManTech,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-9KMvy6gn,elem-6hOW3eZy,Rouge Blue,elem-QRP0hRyp,EUCOM,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-9KMvy6gn,elem-6hOW3eZy,Rogue Blue,elem-QRP0hRyp,EUCOM,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
 conn-9XG80mM5,elem-9Ggjtdxy,Space Dynamics Laboratory (USU),elem-NuP2q6hK,Missile Defense Agency,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not mention any relationship between the Space Dynamics Laboratory (SDL) and the Missile Defense Agency.
 conn-9ZcRL0Xu,elem-GUynP0wf,Artificial Intelligence Integration Center,elem-i73fMCKH,Army Futures Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-9gHAWahW,elem-vI4tAt1H,Test Resource Management Center,elem-bPZYPUAw,USD(R&E),directed,reports to,2023-07-27,auto: Kumu parent field
@@ -99,8 +98,8 @@ conn-BvGr0gVp,elem-R1aSGzrR,AFLCMC Propulsion Directorate Consortium Initiative 
 conn-C5h5D9an,elem-T2qBYtK3,STRATCOM,elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-CChsAatC,elem-i7tw6yL5,Air Force Rapid Capabilities Office,elem-mjriOCXD,Air Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-CDogvFr2,elem-ijMTdt5H,Aim Photonics: American Institute for Manufacturing Integrated Photonics,elem-lqtLqHs1,ManTech,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-CNPHibuk,elem-77MBwliC,Kobayashi Maru,elem-q9D9K7Gt,Air Force Chief Software Office,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
-conn-Cb5ItdAt,elem-CxIogOZ0,ERDCWERX,elem-88urSkc0,DefenseWERX,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: DefenseWERX reports to ERDCWERX (https://www.erdcwerx.org/about/)
+conn-CNPHibuk,elem-77MBwliC,Kobayashi Maru,elem-q9D9K7Gt,Air Force Chief Software Office,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
+conn-Cb5ItdAt,elem-88urSkc0,DefenseWERX,elem-CxIogOZ0,ERDCWERX,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-CeHYjHnz,elem-9py0E2k0,ODIN,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-CiEqBHJc,elem-fTopl8Lu,NineTwelve Institute,elem-1F6J2inO,NSWC Crane,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-CnZkpHK4,elem-0CVdTeJF,New York State Technology Enterprise Corporation,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -109,7 +108,7 @@ conn-Cs3U7jXC,elem-Dm4WMC43,FirePoint Innovations Center,elem-u5zYYqQs,Combat Ca
 conn-D6b7o7N0,elem-e3JPDbjj,DoD Ordnance Technology Consortium,elem-5GuTKj9Z,Advanced Technology International (ATI),directed,runs,2023-07-27,monthly-update: https://nac-dotc.org/about-dotc/
 conn-DE1bK9Ph,elem-OfsZk37z,Laboratory for Telecommunication Sciences,elem-WNzvbJ1i,National Security Agency (NSA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-DTPgCZRW,elem-Fa2dR4yK,"INDOPACOM J8 Requirements and Resources Directorate Mission (J81, J82, J85)",elem-VwGmEzHV,INDOPACOM,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-DhpYPj9Y,elem-zoOeiz4w,Doolittle Institute,elem-88urSkc0,DefenseWERX,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: DefenseWERX reports to Doolittle Institute (https://doolittleinstitute.org/about-us/)
+conn-DhpYPj9Y,elem-88urSkc0,DefenseWERX,elem-zoOeiz4w,Doolittle Institute,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-Dy09ugHX,elem-c1dnGjOW,National Defense Research Institute,elem-q5h3m6s9,USD(A&S),directed,reports to,2023-07-27,monthly-update: https://www.rand.org/nsrd/about.html
 conn-DyFOjqmX,elem-t0wR0AAf,The Academic Partnership Engagement Experiment,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-E8QNmK8z,elem-lqtLqHs1,ManTech,elem-bPZYPUAw,USD(R&E),directed,reports to,2023-07-27,auto: Kumu parent field
@@ -127,23 +126,22 @@ conn-FcQofZWR,elem-fueWqnFi,Techlink,elem-mjriOCXD,Air Force,directed,feeds into
 conn-GBxsqKBt,elem-hyjjbtiW,SOCOM Directorate of Science and Technology,elem-Ydl0a8Wo,SOCOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-GByIflX4,elem-jF6tKAHa,IDA Communications & Computing Center,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-GTSvKjVZ,elem-SoZwuEp9,Futures and Concepts Center,elem-i73fMCKH,Army Futures Command,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-GXYHprz1,elem-5JHB5WC0,Medical Technologies Enterprise Consortium (MTEC),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not mention any relationship between Medical Technologies Enterprise Consortium (MTEC) and Advanced Technology International (ATI).
+conn-GXYHprz1,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-5JHB5WC0,Medical Technologies Enterprise Consortium (MTEC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-GtQDYRAQ,elem-GUvUZRWy,Engineer Research and Development Center (ERDC),elem-v7SFpR1l,US Army Corps of Engineers (ACE),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-Gw3dGzzT,elem-I4eeBdFA,Indiana Innovation Institute,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-Gw3dGzzT,elem-I4eeBdFA,Indiana Innovation Institute,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-Gx5QbOpu,elem-K7e2OHhh,Supply Chain Consortium Initiative (SCCI),elem-oxU6GVtV,SOSSEC,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: SOSSEC reports to Supply Chain Consortium Initiative (SCCI) (https://sossecinc.com/about-us/)
 conn-Gyo2iw7l,elem-tLRV7MS4,Naval Facilities Engineering Command Engineering and Expeditionary Warfare Center,elem-9b9JbqvR,Naval Facilities Engineering Systems Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-H5TEq4Tz,elem-s3jJskVR,Naval Energetic Systems and Technologies (NEST),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: https://www.nswcihdnest.org/contact-us/
 conn-HFB1ft8r,elem-v6Ek4BgL,Conjure,elem-wmVdBTGC,Air Mobility Command,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
 conn-HJSr3Hkz,elem-Pb5vsQK4,The Consortium for Execution of Rendezvous and Servicing Operations,elem-RpUOr9A8,Defense Advanced Research Projects Agency (DARPA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-HQYUyo7g,elem-zWGIkW6T,Countering Weapons of Mass Destruction Consortium,elem-5GuTKj9Z,Advanced Technology International (ATI),directed,runs,2023-07-27,monthly-update: https://www.cwmdconsortium.org/
-conn-HSOnjpK1,elem-KnwmT4MD,Hawaii Technology Development Corporation,elem-DkSjhKFu,NavalX,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages for the Hawaii Technology Development Corporation (HTDC) do not mention or provide any support for a relationship with NavalX.
+conn-HSOnjpK1,elem-KnwmT4MD,Hawaii Technology Development Corporation,elem-DkSjhKFu,NavalX,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-HUmZ1SbC,elem-1TB0YM9D,Navy,elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Hka0GsMS,elem-9rfBc3fJ,Lincoln Laboratory,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-HmYGg1x8,elem-x5gT3VcN,Center for Naval Metalworking,elem-dVzpVKpr,Office of Naval Research,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-HourPLJi,elem-T5QrIqNY,Institute for Collaborative Biotechnologies (UCSB),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-I4Jwmrp1,elem-UbVS2nkZ,MCWL S&T Futures Directorate,elem-GbIH2NG8,MCWL Office of Science and Technology,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-IjMmtJq3,elem-i73fMCKH,Army Futures Command,elem-alLKsSbt,Army,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-ImZRrevB,elem-9RpNk24e,Aviation & Missile Technology Consortium,elem-EDHWTHRp,Consortium Management Group (CMG),directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages show that the Aviation & Missile Technology Consortium (AMTC) is hosted by Advanced Technology International (ATI), not Consortium Management Group (CMG). Therefore, the link to CMG is not supported by the source text."
 conn-InmEHx0u,elem-kcKa4uCU,DASD(TRAC),elem-qsmpRFBC,OASD(NCB),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-IuiCRna1,elem-t1bfJ5P4,IDA Systems and Analyses Center,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-IxYHmmsV,elem-Z9JaKLus,Miltech,elem-mjriOCXD,Air Force,directed,partners with,2023-07-27,monthly-update: https://www.montana.edu/miltech/
@@ -159,18 +157,18 @@ conn-K8vTMZfP,elem-ePdgPp9T,Virginia Tech Applied Research Corporation,elem-kJLX
 conn-KWNdyVsU,elem-ryO5LjRq,DLA J68 Research & Development,elem-1etp19Up,Defense Logistics Agency,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-KYObmMAY,elem-MiMnkzgb,SOFWERX,elem-Ydl0a8Wo,SOCOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-KgjZUVFf,elem-CPstaIbf,Massachusetts National Guard Innovation Team,elem-dmhDWcXi,National Guard Bureau,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-KqxYYSBq,elem-ssZmynZY,Cyber Fusion Innovation Center (CYBERCOM),elem-88urSkc0,DefenseWERX,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: DefenseWERX runs Cyber Fusion Innovation Center (CYBERCOM) (https://defensewerx.org/resources/about/)
+conn-KqxYYSBq,elem-88urSkc0,DefenseWERX,elem-ssZmynZY,Cyber Fusion Innovation Center (CYBERCOM),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-L6r8KQ0P,elem-XBBFOJOw,RAND Project Air Force,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-LLBNmQnH,elem-R1aSGzrR,AFLCMC Propulsion Directorate Consortium Initiative (PCI),elem-Lku0DJPT,Air Force Lifecycle Management Center (AFLMC),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-LmxISw7z,elem-NKApvtTP,STRIKEWERX,elem-JnKyntAb,Air Force Strike Command,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-LveUVIJq,elem-8dS0VbVR,National Geospatial-Intelligence Agency Consortium,elem-6GKgVE5A,National Geospatial-Intelligence Agency (NGA),directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: National Geospatial-Intelligence Agency (NGA) reports to National Geospatial-Intelligence Agency Consortium (https://sossecinc.com/sossec-consortium/)
+conn-LveUVIJq,elem-6GKgVE5A,National Geospatial-Intelligence Agency (NGA),elem-8dS0VbVR,National Geospatial-Intelligence Agency Consortium,directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-MF05CxoF,elem-BHb8JS55,75th Innovation Command,elem-i73fMCKH,Army Futures Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-MH36rvRu,elem-A8hRBycG,The Catalyst Accelerator,elem-VntTgaTR,Catalyst Campus,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-MMDnPu35,elem-Rq2C0fMy,Defense Electronics Consortium,elem-q5h3m6s9,USD(A&S),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-MVKhD0Ra,elem-PErCI1tK,"Sensors, Communications, and Electronics (SCE) Consortium",elem-Q7xSbv8s,"DEVCOM Command, Control, Computers, Communications, Cyber, Intelligence, Surveillance and Reconnaissance Center",directed,reports to,2023-07-27,auto: Kumu parent field
-conn-MmIvwB9k,elem-msAZ5deH,DreamPort,elem-HVm0j5XG,Maryland Innovation and Security Institute (MISI),directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: Maryland Innovation and Security Institute (MISI) runs DreamPort (https://misi.tech/index.php)
+conn-MmIvwB9k,elem-HVm0j5XG,Maryland Innovation and Security Institute (MISI),elem-msAZ5deH,DreamPort,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-MwkmsSgM,elem-5qnERmZw,RDER,elem-4kLJjIid,DCTO(MC),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-Mxfll2rU,elem-83YVkIhI,"Consortium for Command, Control, and Communications in Cyberspace (C5)",elem-EDHWTHRp,Consortium Management Group (CMG),directed,partners with,2023-07-27,"monthly-update: questionable - direction looks reversed: Consortium Management Group (CMG) runs Consortium for Command, Control, and Communications in Cyberspace (C5) (https://cmgcorp.org/)"
+conn-Mxfll2rU,elem-EDHWTHRp,Consortium Management Group (CMG),elem-83YVkIhI,"Consortium for Command, Control, and Communications in Cyberspace (C5)",directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-NA2hJhjF,elem-YRVIYTA0,Applied Research Laboratories (UT),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-NCbBTvXX,elem-EKhrs313,Army SBIR/STTR Program,elem-87sZhWC1,"Assistant Secretary of the Army for Acquisition, Logistics and Technology",directed,reports to,2023-07-27,auto: Kumu parent field
 conn-NJDzJwRS,elem-MadFigHG,Energetics Technology Center,elem-bmS3QERt,DEVCOM Army Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -187,7 +185,7 @@ conn-Pb4Miexy,elem-9Kyelx37,TRON,elem-q9D9K7Gt,Air Force Chief Software Office,d
 conn-PmRD4tsO,elem-IhtqMX8e,Marne Innovation and Technology Center,elem-X5vUBGVa,3rd Infantry Division,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-PprQuKHk,elem-IOElCNb7,Strategic Capabilites Office (SCO),elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-PwNAaq30,elem-I7aBizi1,"Cybersecurity Directorate, National Security Agency (NSA)",elem-WNzvbJ1i,National Security Agency (NSA),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-PwRlOqUv,elem-hSxpWTec,Central Florida Tech Grove,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,partners with,2023-07-27,"monthly-update: questionable - direction looks reversed: Naval Air Warfare Center, Aircraft Divison reports to Central Florida Tech Grove (https://www.centralfloridatechgrove.org/)"
+conn-PwRlOqUv,elem-hSxpWTec,Central Florida Tech Grove,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-Q9RY6CXq,elem-fiqdFeSQ,Wright Brothers Institute,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-QDHl0jEO,elem-ccPy73sX,Defense Counterintelligence and Security Agency (DCSA),elem-rnnsJToa,USD(I&S),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-QxeG8fo8,elem-mVdpDbo0,System Engineering Research Center (SERC),elem-bPZYPUAw,USD(R&E),directed,reports to,2023-07-27,monthly-update: http://www.sercuarc.org/
@@ -201,40 +199,40 @@ conn-RlizTLU2,elem-9EMyW2BG,America's Sea Land Air Military Research Initiative 
 conn-Rn3ZdJBZ,elem-23EYXarb,Hangar 18,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Ro58Jl7O,elem-c1dnGjOW,National Defense Research Institute,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-RuArmfUg,elem-yYyFTD9x,"HQDA G-1, Personnel",elem-alLKsSbt,Army,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-S4fkgaEt,elem-zcIMK3WN,Innovation and Modernization Patuxent River (IMPAX),elem-DkSjhKFu,NavalX,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages contain no evidence or mention of a relationship between Innovation and Modernization Patuxent River (IMPAX) and NavalX.
+conn-S4fkgaEt,elem-zcIMK3WN,Innovation and Modernization Patuxent River (IMPAX),elem-DkSjhKFu,NavalX,directed,is a component of,2023-07-27,"owner decision 2026-12-15: retyped to ""is a component of"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-SVC2pHfe,elem-cVPdxbql,Naval Surface Technology and Innovation Consortium (NSTIC),elem-wVDxDdsl,NSWC Dahlgren,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-SVuDJbwx,elem-GlkUjCYB,APEX Accelerators,elem-hbfMMz8x,Office of Small Business Programs,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-SoyakYJy,elem-9RpNk24e,Aviation & Missile Technology Consortium,elem-gX08uq5d,DEVCOM Aviation and Missile Center,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-SqOHBeE1,elem-xVUd6dlS,Center for Rapid Innovation,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-TJXf00IY,elem-gQJ7ZWsp,Naval Information Warfare Center (Pacific),elem-dyvGIxON,Naval Information Warfare Systems Command (NAVWAR),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-TMbkniRV,elem-GHSuktjZ,Forging Defense Manufacturing Consortium (FDMC),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: Advanced Technology International (ATI) runs Forging Defense Manufacturing Consortium (FDMC) (https://fdmc.ati.org/leadership/)
+conn-TMbkniRV,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-GHSuktjZ,Forging Defense Manufacturing Consortium (FDMC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-TmGgDbVT,elem-g74JXS6j,Space Systems Command,elem-h5gbt51R,Space Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-TtP2uh5q,elem-sWF3lmGG,76th Software Engineering Group,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-U6ewPlIT,elem-iODoT0aa,National Spectrum Consortium (NSC),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,"monthly-update: questionable - While ATI manages various consortia, the provided source pages do not explicitly mention ATI managing the National Spectrum Consortium (NSC)."
+conn-U6ewPlIT,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-iODoT0aa,National Spectrum Consortium (NSC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-UH7RbFpH,elem-xI9g9nmK,The Griffiss Institute,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-UcRfv4cj,elem-tYhSon0H,Defense Innovation Unit,elem-bPZYPUAw,USD(R&E),directed,partners with,2023-04-02,monthly-update: questionable - direction looks reversed: USD(R&E) reports to Defense Innovation Unit (https://www.cto.mil/about/)
+conn-UcRfv4cj,elem-tYhSon0H,Defense Innovation Unit,elem-bPZYPUAw,USD(R&E),directed,partners with,2023-04-02,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-UwykJpAd,elem-LxfrorwJ,Naval Air Warfare Center Weapons Division,elem-LJkofuo9,Naval Air Systems Command (NAVAIR),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-UyyGtYXT,elem-rHW3cRlz,South Carolina Research Authority,elem-ge0L7zef,Naval Information Warfare Center (Atlantic),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-V8s8h8RD,elem-KuVEV9PS,Space Force Rapid Capabilites Office,elem-h5gbt51R,Space Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-V93MRUQv,elem-Ty9SfAmy,NSWC Philadelphia,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-VAXimdrP,elem-gHTxpaTp,National Shipbuilding Research Program (NSRP),elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-VPUURcRa,elem-Me907mta,"Dimension Mill, Inc. (DMI)",elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages do not contain any information about Dimension Mill, Inc. (DMI) or any relationship between DMI and NSWC Crane."
+conn-VPUURcRa,elem-Me907mta,"Dimension Mill, Inc. (DMI)",elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-VZ2F5zBc,elem-uwo9jvry,National Reconnaissance Office (NRO),elem-rnnsJToa,USD(I&S),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-VcwJ4HsK,elem-InlVabFK,Undersea Technology Innovation Consortium (UTIC),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not contain information or mention a relationship between Undersea Technology Innovation Consortium (UTIC) and Advanced Technology International (ATI).
+conn-VcwJ4HsK,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-InlVabFK,Undersea Technology Innovation Consortium (UTIC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-VmV2Km6p,elem-qsmpRFBC,OASD(NCB),elem-q5h3m6s9,USD(A&S),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-VrMNo5WQ,elem-IGr6ryQt,NewSpace New Mexico,elem-zodyxQd5,Air Force Research Laboratory - New Mexico Tech Engagement Office,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not contain any information or evidence supporting a specific relationship between NewSpace New Mexico and the Air Force Research Laboratory - New Mexico Tech Engagement Office.
+conn-VrMNo5WQ,elem-IGr6ryQt,NewSpace New Mexico,elem-zodyxQd5,Air Force Research Laboratory - New Mexico Tech Engagement Office,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-W2S9hMiK,elem-xMXumdEc,DEVCOM Chemical Biological Center,elem-u5zYYqQs,Combat Capabilities Development Command (DEVCOM),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-WJmSYPqY,elem-6GKgVE5A,National Geospatial-Intelligence Agency (NGA),elem-rnnsJToa,USD(I&S),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-Wae4zA0K,elem-KS3KNUys,Institute for Creatives Technologies (USC),elem-alLKsSbt,Army,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: Army funds Institute for Creatives Technologies (USC) (http://ict.usc.edu/)
+conn-Wae4zA0K,elem-alLKsSbt,Army,elem-KS3KNUys,Institute for Creatives Technologies (USC),directed,funds,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""funds"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-Wc2fmgzm,elem-PErCI1tK,"Sensors, Communications, and Electronics (SCE) Consortium",elem-oxU6GVtV,SOSSEC,directed,runs,2023-07-27,monthly-update: https://sossecinc.com/about-us/
 conn-WmasEzvN,elem-eKJbza3x,SpaceWERX,elem-vcNmU7Em,AFWERX,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Wxlw9By7,elem-0ThQmeBW,Air Force Materiel Command,elem-mjriOCXD,Air Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-XFtANYhe,elem-DkSjhKFu,NavalX,elem-1TB0YM9D,Navy,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-XKi3bVTX,elem-BSzG1f5f,Hyperspace Challenge,elem-zodyxQd5,Air Force Research Laboratory - New Mexico Tech Engagement Office,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-XTP6U2Xq,elem-deopXr45,CYBERWORX,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-XiL5KqQH,elem-3Yir50LX,"Consortium for Energy, Environment, and Demilitarization (CEED)",elem-EDHWTHRp,Consortium Management Group (CMG),directed,partners with,2023-07-27,"monthly-update: questionable - direction looks reversed: Consortium Management Group (CMG) runs Consortium for Energy, Environment, and Demilitarization (CEED) (https://cmgcorp.org/)"
+conn-XiL5KqQH,elem-EDHWTHRp,Consortium Management Group (CMG),elem-3Yir50LX,"Consortium for Energy, Environment, and Demilitarization (CEED)",directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-XmJllAoB,elem-a79TwgG5,Moonshot Labs,elem-6GKgVE5A,National Geospatial-Intelligence Agency (NGA),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-Xq9pxGlu,elem-I4eeBdFA,Indiana Innovation Institute,elem-DkSjhKFu,NavalX,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not contain any information about a relationship between Indiana Innovation Institute and NavalX.
+conn-Xq9pxGlu,elem-I4eeBdFA,Indiana Innovation Institute,elem-DkSjhKFu,NavalX,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-XzDn1b9j,elem-Z9JaKLus,Miltech,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Y9b7reUP,elem-CM6xM1q1,Navy Warfare Development Center (NWDC),elem-1TB0YM9D,Navy,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-YJ6vV6Ij,elem-2kfPaVp0,Joint Staff Innovation Group (J8),elem-JXm8Y7QA,Joint Staff,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -249,11 +247,11 @@ conn-ZVq1zcHE,elem-mVdpDbo0,System Engineering Research Center (SERC),elem-lGNog
 conn-ZZM6fdc5,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",elem-LJkofuo9,Naval Air Systems Command (NAVAIR),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-ZcXgeE5o,elem-uHqd4NEV,Naval Medical Research Center,elem-1TB0YM9D,Navy,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-ZgHf6NBX,elem-q5h3m6s9,USD(A&S),elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-Zi0FVgVO,elem-yYbpgwdm,MGMWERX,elem-88urSkc0,DefenseWERX,directed,partners with,2023-07-27,"monthly-update: questionable - While DefenseWERX operates multiple innovation hubs, the provided pages for MGMWERX do not mention DefenseWERX or confirm that DefenseWERX runs MGMWERX."
+conn-Zi0FVgVO,elem-88urSkc0,DefenseWERX,elem-yYbpgwdm,MGMWERX,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-Zv4MIQ0Z,elem-iODoT0aa,National Spectrum Consortium (NSC),elem-bPZYPUAw,USD(R&E),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Zw204MCI,elem-Y8xqSr6p,Naval Research Laboratory,elem-dVzpVKpr,Office of Naval Research,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-ZzogGtyO,elem-iYXvNvn5,NAUTILUS,elem-DkSjhKFu,NavalX,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-aCJkOLEl,elem-WzTw1r2E,Commerical Technologies for Maintenance Activities (CTMA),elem-K1VF3QLD,National Center for Manufacturing Sciences,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: National Center for Manufacturing Sciences runs Commerical Technologies for Maintenance Activities (CTMA) (https://www.ncms.org/ctma/)
+conn-aCJkOLEl,elem-K1VF3QLD,National Center for Manufacturing Sciences,elem-WzTw1r2E,Commerical Technologies for Maintenance Activities (CTMA),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-aDa9hgUh,elem-BXKEjtjX,United States Army Space and Missile Defense Command,elem-alLKsSbt,Army,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-acNX5uCv,elem-9KmQzcij,University Consortium for Applied Hypersonics (UCAH),elem-W6sdZ2yc,Joint Hypersonics Transition Office,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-aqdekM2h,elem-sC0Ga4q3,Applied Research Laboratory (UH),elem-1TB0YM9D,Navy,directed,partners with,2023-07-27,monthly-update: http://web.archive.org/web/20261015100119/https://arl.hawaii.edu/
@@ -268,7 +266,7 @@ conn-cn3L8kgw,elem-9fAKZEiA,Space and Missile Defense Command Technical Center,e
 conn-cx4V7bzi,elem-wt2sXXsV,Army National Guard Business Transformation,elem-dmhDWcXi,National Guard Bureau,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-cyeSmV06,elem-zoOeiz4w,Doolittle Institute,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-d9e6TCNe,elem-sUfw5dmn,FCT,elem-4kLJjIid,DCTO(MC),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-dAKs4Z0j,elem-KZeh2tXJ,Radius Indiana,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-dAKs4Z0j,elem-KZeh2tXJ,Radius Indiana,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-dLCGs928,elem-wmVdBTGC,Air Mobility Command,elem-mjriOCXD,Air Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-dX5dy7EA,elem-iyqwwUIG,USD(P&R),elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-dldo8lAu,elem-FvKIgmXH,NUWC Newport,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
@@ -287,7 +285,7 @@ conn-fiVwTcra,elem-AvwZQS17,Naval Aviation Systems Consortium (NASC),elem-LJkofu
 conn-ftUnUQps,elem-vMSH11P9,American Metalcasting Consortium,elem-1etp19Up,Defense Logistics Agency,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-gA2a0uY3,elem-dwfq0DiX,Black Label,elem-q9D9K7Gt,Air Force Chief Software Office,directed,partners with,2023-07-27,monthly-update: questionable - The provided page for Black Label is a 404 Not Found error and contains no text supporting any specific relationship between Black Label and the Air Force Chief Software Office.
 conn-gQRujXTk,elem-gt4sdnGI,National Security Engineering Center,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-gRHJEmSq,elem-TD9SL86J,"Ivy Tech Community College-Bloomington, IN",elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-gRHJEmSq,elem-TD9SL86J,"Ivy Tech Community College-Bloomington, IN",elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-gTuzeB4V,elem-EV5GPi5Q,Strategic & Spectrum Missions Advanced Resilient Trusted Systems,elem-vOV2o7w9,National Security Technology Accelerator (NSTXL),directed,runs,2023-07-27,monthly-update: https://s2marts.org/
 conn-gXtsXL09,elem-HVm0j5XG,Maryland Innovation and Security Institute (MISI),elem-21ny1L71,CYBERCOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-gdOkhkTG,elem-7EXLBhFU,Space Development Agency,elem-h5gbt51R,Space Force,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -313,8 +311,7 @@ conn-iHCTPTEa,elem-q9w1yLVo,SPACECOM,elem-f60zqgHN,Secretary of Defense,directed
 conn-iI2SyMWl,elem-a0qGdyIu,Applied Research Laboratory (PSU),elem-1TB0YM9D,Navy,directed,funds,2023-07-27,monthly-update: http://www.arl.psu.edu/
 conn-iKKEqiLL,elem-xfBkZ5ZB,"Center for Advancing Science, Technology, Learning, and Engagement (CASTLE)",elem-uwo9jvry,National Reconnaissance Office (NRO),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-iMWvmU9Q,elem-hGZ5u8sg,Innovation Accelerator Foundation,elem-gXKLeXoT,Naval Postgraduate School,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-iMiR1vkx,elem-6lWGCYJc,Indiana University,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
-conn-iOneMzci,elem-fiqdFeSQ,Wright Brothers Institute,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - The provided text and search results do not contain any information about a connection between the Wright Brothers Institute and NSWC Crane.
+conn-iMiR1vkx,elem-6lWGCYJc,Indiana University,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-iW6lJ6rf,elem-kJLXLkDO,Air Force Research Laboratory,elem-0ThQmeBW,Air Force Materiel Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-ihld7Yb7,elem-dVzpVKpr,Office of Naval Research,elem-1TB0YM9D,Navy,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-iyC0gT6J,elem-vcNmU7Em,AFWERX,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -322,7 +319,7 @@ conn-j9b5VJFk,elem-BuHr5ziu,NUWC Keyport,elem-hN8hYXNe,Naval Sea Systems Command
 conn-jHCyMTR7,elem-fueWqnFi,Techlink,elem-1TB0YM9D,Navy,directed,partners with,2023-07-27,monthly-update: https://techlinkcenter.org/
 conn-jISjkDRl,elem-oHEEddNU,TRANSCOM,elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-jc42uGa9,elem-AL96dPRU,Vertical Lift Consortium (VLC),elem-q5h3m6s9,USD(A&S),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-jggrRVxS,elem-8EuCJFrk,Applied Research Laboratory for Intelligence and Security,elem-rnnsJToa,USD(I&S),directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not contain information linking ARLIS directly to USD(I&S) to substantiate the specific relationship type.
+conn-jggrRVxS,elem-rnnsJToa,USD(I&S),elem-8EuCJFrk,Applied Research Laboratory for Intelligence and Security,directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-jl6E6i1b,elem-i98VhP7s,Irregular Warfare Technical Support Directorate,elem-iyqwwUIG,USD(P&R),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-jlwTQ24H,elem-249Vouqu,"Special Operations Forces Acquisition, Technology, and Logistics",elem-Ydl0a8Wo,SOCOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-jpNXWuXu,elem-msAZ5deH,DreamPort,elem-21ny1L71,CYBERCOM,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -330,15 +327,15 @@ conn-k7vIo0p3,elem-dIRhL7cX,ARM: Advanced Robotics for Manufacturing,elem-lqtLqH
 conn-kKOsqJfi,elem-WUG3nS8O,Developmental Test Evaluation and Assessment,elem-bPZYPUAw,USD(R&E),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-kjR2kpcm,elem-jFWFv3Qs,Office of Acquisition Enablers,elem-q5h3m6s9,USD(A&S),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-kzCoNCke,elem-0KHqvLfk,Maryland Technology Development Corporation,elem-WBNVIDgn,NSWC Indian Head,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-lEdioMYn,elem-ljpCcqHK,Cyberspace Operations Broad Responsive Agreement (COBRA),elem-oxU6GVtV,SOSSEC,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: SOSSEC runs Cyberspace Operations Broad Responsive Agreement (COBRA) (https://sossecinc.com/sossec-consortium/)
-conn-lKtoJ5VJ,elem-GOVTX7iU,National Armaments Consortium (NAC),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages describe both organizations (NAC and ATI) independently, but do not contain explicit text establishing a direct relationship or link between National Armaments Consortium and Advanced Technology International."
+conn-lEdioMYn,elem-oxU6GVtV,SOSSEC,elem-ljpCcqHK,Cyberspace Operations Broad Responsive Agreement (COBRA),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
+conn-lKtoJ5VJ,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-GOVTX7iU,National Armaments Consortium (NAC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-lYMfWVWT,elem-KnwmT4MD,Hawaii Technology Development Corporation,elem-tLRV7MS4,Naval Facilities Engineering Command Engineering and Expeditionary Warfare Center,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-lfDBvhwz,elem-77MBwliC,Kobayashi Maru,elem-q9w1yLVo,SPACECOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-lfapmBNL,elem-uCNWBbOW,Level Up,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-lnvuhyLZ,elem-gST2ElUz,Tradewind,elem-9nKZQXY0,Chief Digital and Artifical Intelligence Office (CDAO),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-lqA1XFAN,elem-Lgfks3Ag,AFRL OTAFI,elem-oxU6GVtV,SOSSEC,directed,partners with,2023-07-27,monthly-update: https://sossecinc.com/
-conn-lv6A27oU,elem-6hOW3eZy,Rouge Blue,elem-T2qBYtK3,STRATCOM,directed,partners with,2023-07-27,monthly-update: http://web.archive.org/web/20260201063845/https://software.af.mil/softwarefactory/rogue-blue/
-conn-mNUA7MD3,elem-VqdPTVMA,Purdue University,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-lv6A27oU,elem-6hOW3eZy,Rogue Blue,elem-T2qBYtK3,STRATCOM,directed,partners with,2023-07-27,monthly-update: http://web.archive.org/web/20260201063845/https://software.af.mil/softwarefactory/rogue-blue/
+conn-mNUA7MD3,elem-VqdPTVMA,Purdue University,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-mOxPqnsM,elem-F1gdCEst,Virginia Innovation Partnership Corporation,elem-1F6J2inO,NSWC Crane,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-mQdPNaDm,elem-InlVabFK,Undersea Technology Innovation Consortium (UTIC),elem-FvKIgmXH,NUWC Newport,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-mRNrM7jx,elem-gY1MuWoW,AFRL Open System Acquisition Initiative (OSAI),elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -347,7 +344,7 @@ conn-mrud8bY7,elem-W6sdZ2yc,Joint Hypersonics Transition Office,elem-lGNogSqJ,DC
 conn-n0q26htV,elem-sC0Ga4q3,Applied Research Laboratory (UH),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-nMs3hW3E,elem-WzTw1r2E,Commerical Technologies for Maintenance Activities (CTMA),elem-1etp19Up,Defense Logistics Agency,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-nOxBndei,elem-VntTgaTR,Catalyst Campus,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-nQ3XAA5R,elem-N4HjtuCC,Acquisition Innovation Research Center,elem-q5h3m6s9,USD(A&S),directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages do not mention any relationship between the Acquisition Innovation Research Center (AIRC) and USD(A&S). The pages mention OUSD(R&E) and U.S. Army Combat Capabilities Development Command Picatinny Arsenal as primary sponsors, but contain no reference to USD(A&S)."
+conn-nQ3XAA5R,elem-q5h3m6s9,USD(A&S),elem-N4HjtuCC,Acquisition Innovation Research Center,directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-nS7gK1kS,elem-2ZWuZp72,Q-Station Collaboration facility and Soft Landing Accelerator,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-nZZ2fYQM,elem-2aBV8DIe,NSWC Corona,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-nZbx26Bs,elem-gX08uq5d,DEVCOM Aviation and Missile Center,elem-u5zYYqQs,Combat Capabilities Development Command (DEVCOM),directed,reports to,2023-07-27,auto: Kumu parent field
@@ -365,20 +362,20 @@ conn-pEdptJJf,elem-E56tQLiv,DEVCOM Ground Vehicle Systems Center,elem-u5zYYqQs,C
 conn-pKaRSvn4,elem-m13VKyjj,"TRANSCOM Research, Development, Test and Evaluation",elem-oHEEddNU,TRANSCOM,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-pL4zEMc1,elem-5DNOLRNc,Software Engineering Institute,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-pQjUrzGR,elem-MjpOiHgQ,Tesseract,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-pnK52eTI,elem-t1bfJ5P4,IDA Systems and Analyses Center,elem-q5h3m6s9,USD(A&S),directed,partners with,2023-07-27,monthly-update: questionable - The provided text does not mention USD(A&S) or provide sufficient information to establish a specific relationship between IDA Systems and Analyses Center and USD(A&S).
+conn-pnK52eTI,elem-q5h3m6s9,USD(A&S),elem-t1bfJ5P4,IDA Systems and Analyses Center,directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-pqOUWGI7,elem-DuMA8Uoo,Black Pearl,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-q7eGsaXJ,elem-KIL0a9C9,MCWL Experiment Division,elem-IxyNPOyt,Marine Corps Warfighting Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-qBZFnSG6,elem-OsdF7YUr,Army Research Institute for Behavioral and Social Sciences,elem-yYyFTD9x,"HQDA G-1, Personnel",directed,reports to,2023-07-27,auto: Kumu parent field
 conn-qMUoCMfO,elem-5XXuPjol,Navy SBIR/STTR,elem-DkSjhKFu,NavalX,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-qNFXz94j,elem-rDPq6fuf,Innovare Advancement Center,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-qYOzweu5,elem-IGr6ryQt,NewSpace New Mexico,elem-KuVEV9PS,Space Force Rapid Capabilites Office,directed,partners with,2023-07-27,monthly-update: https://www.newspacenm.org/
-conn-qoY25Eha,elem-5Oe7BJZ6,Center for Naval Analysis,elem-e25w3dCg,ASN(RDA),directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
+conn-qoY25Eha,elem-e25w3dCg,ASN(RDA),elem-5Oe7BJZ6,Center for Naval Analysis,directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-qrIYyUZC,elem-alLKsSbt,Army,elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-rWqDjDkI,elem-bHtUXzfb,AFLCMC Consortium Initiative (ACI),elem-Lku0DJPT,Air Force Lifecycle Management Center (AFLMC),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-rdAZilHC,elem-0KHqvLfk,Maryland Technology Development Corporation,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,partners with,2023-07-27,monthly-update: questionable - The provided pages contain no specific information establishing a documented relationship between the Maryland Technology Development Corporation (TEDCO) and the Naval Air Warfare Center Aircraft Division (NAWCAD).
+conn-rdAZilHC,elem-0KHqvLfk,Maryland Technology Development Corporation,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-riIHpLfI,elem-TT6d0hTp,NSA's Cybersecurity Collaboration Center (CCC),elem-WNzvbJ1i,National Security Agency (NSA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-riNYbXrO,elem-rINDh2qn,Purdue Foundry,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-rkhUSEW4,elem-dqYHf490,The Growth Alliance For Greater Evansville (GAGE),elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not contain any information about The Growth Alliance For Greater Evansville (GAGE) or its relationship with NSWC Crane.
+conn-rkhUSEW4,elem-dqYHf490,The Growth Alliance For Greater Evansville (GAGE),elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-roGt8PPx,elem-P0iaqNVB,Kessel Run,elem-Lku0DJPT,Air Force Lifecycle Management Center (AFLMC),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-ruxE01uz,elem-88urSkc0,DefenseWERX,elem-gXKLeXoT,Naval Postgraduate School,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-s9v4xetw,elem-jXcTtipv,Business Enterprise System Product Innovation,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
@@ -387,19 +384,18 @@ conn-sV5NGulC,elem-87sZhWC1,"Assistant Secretary of the Army for Acquisition, Lo
 conn-sVA81Esf,elem-zodyxQd5,Air Force Research Laboratory - New Mexico Tech Engagement Office,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-ssJFQNsJ,elem-lvJ1oCeQ,Medical Research Development Command,elem-i73fMCKH,Army Futures Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-t5seHfdo,elem-wTZszp6M,Army Applications Laboratory,elem-i73fMCKH,Army Futures Command,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-t7X16q2G,elem-K27GjfXG,"OrthoWorx, LLC.",elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
-conn-tGYwDqhg,elem-gY1MuWoW,AFRL Open System Acquisition Initiative (OSAI),elem-oxU6GVtV,SOSSEC,directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages do not contain specific information about the 'AFRL Open System Acquisition Initiative (OSAI)' or its direct relationship with SOSSEC, making it impossible to verify the link based solely on the provided sources."
+conn-tGYwDqhg,elem-oxU6GVtV,SOSSEC,elem-gY1MuWoW,AFRL Open System Acquisition Initiative (OSAI),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-tL6YHMPZ,elem-5L4v3usb,SAF/AQ,elem-mjriOCXD,Air Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-tPYTTvHv,elem-1etp19Up,Defense Logistics Agency,elem-q5h3m6s9,USD(A&S),directed,reports to,2023-07-27,auto: Kumu parent field
-conn-tPduCaI1,elem-Hpi3aBXk,State of Indiana,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages do not contain specific information establishing a formal operational, funding, or reporting relationship between the State of Indiana and NSWC Crane, though geographic and collaborative ties are commonly understood."
-conn-teX5tXph,elem-gAq0iGIL,Aerospace Corporation,elem-5L4v3usb,SAF/AQ,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not describe a direct organizational relationship or connection between The Aerospace Corporation and SAF/AQ; they only mention general activities of The Aerospace Corporation and SAF/AQ separately.
+conn-tPduCaI1,elem-Hpi3aBXk,State of Indiana,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
+conn-teX5tXph,elem-5L4v3usb,SAF/AQ,elem-gAq0iGIL,Aerospace Corporation,directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-tm7Rv70E,elem-fTXcEzwq,Air Force Concept Development & Management,elem-mjriOCXD,Air Force,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-tnB8rI2g,elem-8EuCJFrk,Applied Research Laboratory for Intelligence and Security,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-ttaNrGfZ,elem-Sl8stQTc,Geophysical Detection of Nuclear Proliferation,elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-uEiSCljp,elem-yi3NdoIo,National Strategic Research Institute (UN),elem-lGNogSqJ,DCTO(S&T),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-uMUjTLIe,elem-ZTIJ203f,ARCWERX,elem-vcNmU7Em,AFWERX,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-uQNFGBWA,elem-L8cVzCsC,Space Enterprise Consortium (SpEC),elem-g74JXS6j,Space Systems Command,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-uayVfqHF,elem-6hOW3eZy,Rouge Blue,elem-Lku0DJPT,Air Force Lifecycle Management Center (AFLMC),directed,reports to,2023-07-27,auto: Kumu parent field
+conn-uayVfqHF,elem-6hOW3eZy,Rogue Blue,elem-Lku0DJPT,Air Force Lifecycle Management Center (AFLMC),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-urS5saFF,elem-83YVkIhI,"Consortium for Command, Control, and Communications in Cyberspace (C5)",elem-u5zYYqQs,Combat Capabilities Development Command (DEVCOM),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-uwWmn31U,elem-bHtUXzfb,AFLCMC Consortium Initiative (ACI),elem-oxU6GVtV,SOSSEC,directed,runs,2023-07-27,monthly-update: https://sossecinc.com/about-us/
 conn-vAaFdPBG,elem-vMSH11P9,American Metalcasting Consortium,elem-5GuTKj9Z,Advanced Technology International (ATI),directed,runs,2023-07-27,monthly-update: https://amc.ati.org/
@@ -416,15 +412,15 @@ conn-wmfpP4vz,elem-yHgIKLeq,Maritime Sustainment Technology and Innovation Conso
 conn-wn0d4aZ6,elem-1F6J2inO,NSWC Crane,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-wr1Ln9jn,elem-wCEzAy4g,The Patuxent Partnership,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,partners with,2023-07-27,monthly-update: https://paxpartnership.org/
 conn-wxdfmm7t,elem-9nKZQXY0,Chief Digital and Artifical Intelligence Office (CDAO),elem-f60zqgHN,Secretary of Defense,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-x2JIsd28,elem-rINDh2qn,Purdue Foundry,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,monthly-update: questionable - The provided pages for Purdue Foundry and NSWC Crane do not contain any information indicating a relationship between the two organizations.
+conn-x2JIsd28,elem-rINDh2qn,Purdue Foundry,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
 conn-x3yU5szQ,elem-VESoT5ft,Defense Manufacturing Innovation Institutes,elem-lqtLqHs1,ManTech,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-xKvVNDYx,elem-IGr6ryQt,NewSpace New Mexico,elem-kJLXLkDO,Air Force Research Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-xSj0nec2,elem-83YVkIhI,"Consortium for Command, Control, and Communications in Cyberspace (C5)",elem-ccPy73sX,Defense Counterintelligence and Security Agency (DCSA),directed,partners with,2023-07-27,"monthly-update: questionable - The provided pages do not contain any information establishing a connection or relationship between the Consortium for Command, Control, and Communications in Cyberspace (C5) and the Defense Counterintelligence and Security Agency (DCSA)."
-conn-xdwZBk1y,elem-iYXvNvn5,NAUTILUS,elem-88urSkc0,DefenseWERX,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: DefenseWERX runs NAUTILUS (https://defensewerx.org/resources/about/)
+conn-xdwZBk1y,elem-88urSkc0,DefenseWERX,elem-iYXvNvn5,NAUTILUS,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-xfeC86Rt,elem-KVwqkcqf,Defense Innovation Board,elem-bPZYPUAw,USD(R&E),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-xplCTBE8,elem-9b9JbqvR,Naval Facilities Engineering Systems Command,elem-n5E2UFIV,Navy Warfare Development Command,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-xrrbdGqD,elem-MiMnkzgb,SOFWERX,elem-88urSkc0,DefenseWERX,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: DefenseWERX runs SOFWERX (https://defensewerx.org/resources/about/)
+conn-xrrbdGqD,elem-88urSkc0,DefenseWERX,elem-MiMnkzgb,SOFWERX,directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-yNF3gMHS,elem-kqCQIAYb,DAF-MIT Accelerator,elem-9rfBc3fJ,Lincoln Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-z95njdBb,elem-wpZA1HGn,DEVCOM Soldier Center,elem-u5zYYqQs,Combat Capabilities Development Command (DEVCOM),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-zAN9NqB9,elem-tmk1PTp6,Cloud One,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-zF1cJwSN,elem-AvwZQS17,Naval Aviation Systems Consortium (NASC),elem-EDHWTHRp,Consortium Management Group (CMG),directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: Consortium Management Group (CMG) runs Naval Aviation Systems Consortium (NASC) (https://nascsolutions.org/about/)
+conn-fr9Khuc6,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-9RpNk24e,Aviation & Missile Technology Consortium,directed,runs,,owner decision 2026-12-15: ATI runs AMTC (replaces the Consortium Management Group link)

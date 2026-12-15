@@ -1,0 +1,56 @@
+review_row,connection_id,action,before (from | type | to),after (from | type | to)
+1,conn-PwRlOqUv,keep,"Central Florida Tech Grove | partners with | Naval Air Warfare Center, Aircraft Divison","Central Florida Tech Grove | partners with | Naval Air Warfare Center, Aircraft Divison"
+2,conn-aCJkOLEl,reverse,Commerical Technologies for Maintenance Activities (CTMA) | partners with | National Center for Manufacturing Sciences,National Center for Manufacturing Sciences | runs | Commerical Technologies for Maintenance Activities (CTMA)
+3,conn-Mxfll2rU,reverse,"Consortium for Command, Control, and Communications in Cyberspace (C5) | partners with | Consortium Management Group (CMG)","Consortium Management Group (CMG) | runs | Consortium for Command, Control, and Communications in Cyberspace (C5)"
+4,conn-XiL5KqQH,reverse,"Consortium for Energy, Environment, and Demilitarization (CEED) | partners with | Consortium Management Group (CMG)","Consortium Management Group (CMG) | runs | Consortium for Energy, Environment, and Demilitarization (CEED)"
+5,conn-KqxYYSBq,reverse,Cyber Fusion Innovation Center (CYBERCOM) | partners with | DefenseWERX,DefenseWERX | runs | Cyber Fusion Innovation Center (CYBERCOM)
+6,conn-lEdioMYn,reverse,Cyberspace Operations Broad Responsive Agreement (COBRA) | partners with | SOSSEC,SOSSEC | runs | Cyberspace Operations Broad Responsive Agreement (COBRA)
+7,conn-1DqEOSxc,reverse,Defense Automotive Technologies Consortium (DATC) | partners with | SAE Industry Technologies Consortia,SAE Industry Technologies Consortia | runs | Defense Automotive Technologies Consortium (DATC)
+8,conn-UcRfv4cj,keep,Defense Innovation Unit | partners with | USD(R&E),Defense Innovation Unit | partners with | USD(R&E)
+9,conn-DhpYPj9Y,reverse,Doolittle Institute | partners with | DefenseWERX,DefenseWERX | runs | Doolittle Institute
+10,conn-MmIvwB9k,reverse,DreamPort | partners with | Maryland Innovation and Security Institute (MISI),Maryland Innovation and Security Institute (MISI) | runs | DreamPort
+11,conn-Cb5ItdAt,reverse,ERDCWERX | partners with | DefenseWERX,DefenseWERX | runs | ERDCWERX
+12,conn-TMbkniRV,reverse,Forging Defense Manufacturing Consortium (FDMC) | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | Forging Defense Manufacturing Consortium (FDMC)
+13,conn-65KBQC2W,reverse,Information Warfare Research Project (IWRP) | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | Information Warfare Research Project (IWRP)
+14,conn-Wae4zA0K,reverse,Institute for Creatives Technologies (USC) | partners with | Army,Army | funds | Institute for Creatives Technologies (USC)
+15,conn-92Pk51hz,reverse,Medical Chemical Biological Radiological and Nuclear Defense Consortium | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | Medical Chemical Biological Radiological and Nuclear Defense Consortium
+16,conn-xdwZBk1y,reverse,NAUTILUS | partners with | DefenseWERX,DefenseWERX | runs | NAUTILUS
+17,conn-LveUVIJq,reverse,National Geospatial-Intelligence Agency Consortium | partners with | National Geospatial-Intelligence Agency (NGA),National Geospatial-Intelligence Agency (NGA) | sponsors | National Geospatial-Intelligence Agency Consortium
+19,conn-xrrbdGqD,reverse,SOFWERX | partners with | DefenseWERX,DefenseWERX | runs | SOFWERX
+21,conn-9AKhckFV,keep,ARCWERX | partners with | National Guard Bureau,ARCWERX | partners with | National Guard Bureau
+22,conn-qoY25Eha,reverse,Center for Naval Analysis | partners with | ASN(RDA),ASN(RDA) | sponsors | Center for Naval Analysis
+24,conn-Gw3dGzzT,keep,Indiana Innovation Institute | partners with | NSWC Crane,Indiana Innovation Institute | partners with | NSWC Crane
+25,conn-iMiR1vkx,keep,Indiana University | partners with | NSWC Crane,Indiana University | partners with | NSWC Crane
+26,conn-gRHJEmSq,keep,"Ivy Tech Community College-Bloomington, IN | partners with | NSWC Crane","Ivy Tech Community College-Bloomington, IN | partners with | NSWC Crane"
+27,conn-CNPHibuk,keep,Kobayashi Maru | partners with | Air Force Chief Software Office,Kobayashi Maru | partners with | Air Force Chief Software Office
+28,conn-2psrng8m,keep,Missouri Technology Corporation | partners with | National Geospatial-Intelligence Agency (NGA),Missouri Technology Corporation | partners with | National Geospatial-Intelligence Agency (NGA)
+29,conn-t7X16q2G,remove,"OrthoWorx, LLC. | partners with | NSWC Crane",
+30,conn-mNUA7MD3,keep,Purdue University | partners with | NSWC Crane,Purdue University | partners with | NSWC Crane
+31,conn-dAKs4Z0j,keep,Radius Indiana | partners with | NSWC Crane,Radius Indiana | partners with | NSWC Crane
+34,conn-tGYwDqhg,reverse,AFRL Open System Acquisition Initiative (OSAI) | partners with | SOSSEC,SOSSEC | runs | AFRL Open System Acquisition Initiative (OSAI)
+35,conn-nQ3XAA5R,reverse,Acquisition Innovation Research Center | partners with | USD(A&S),USD(A&S) | sponsors | Acquisition Innovation Research Center
+36,conn-teX5tXph,reverse,Aerospace Corporation | partners with | SAF/AQ,SAF/AQ | sponsors | Aerospace Corporation
+37,conn-7lAqW4va,reverse,Applied Research Laboratories (UT) | partners with | Navy,Navy | sponsors | Applied Research Laboratories (UT)
+38,conn-jggrRVxS,reverse,Applied Research Laboratory for Intelligence and Security | partners with | USD(I&S),USD(I&S) | sponsors | Applied Research Laboratory for Intelligence and Security
+39,conn-ImZRrevB,remove,Aviation & Missile Technology Consortium | partners with | Consortium Management Group (CMG),
+41,conn-xSj0nec2,remove,"Consortium for Command, Control, and Communications in Cyberspace (C5) | partners with | Defense Counterintelligence and Security Agency (DCSA)",
+42,conn-7zevX0V5,remove,Defense Innovation Accelerator for the North Atlantic (DIANA) | partners with | Secretary of Defense,
+43,conn-VPUURcRa,keep,"Dimension Mill, Inc. (DMI) | partners with | NSWC Crane","Dimension Mill, Inc. (DMI) | partners with | NSWC Crane"
+46,conn-HSOnjpK1,keep,Hawaii Technology Development Corporation | partners with | NavalX,Hawaii Technology Development Corporation | partners with | NavalX
+47,conn-pnK52eTI,reverse,IDA Systems and Analyses Center | partners with | USD(A&S),USD(A&S) | sponsors | IDA Systems and Analyses Center
+48,conn-Xq9pxGlu,keep,Indiana Innovation Institute | partners with | NavalX,Indiana Innovation Institute | partners with | NavalX
+49,conn-S4fkgaEt,retype,Innovation and Modernization Patuxent River (IMPAX) | partners with | NavalX,Innovation and Modernization Patuxent River (IMPAX) | is a component of | NavalX
+52,conn-Zi0FVgVO,reverse,MGMWERX | partners with | DefenseWERX,DefenseWERX | runs | MGMWERX
+53,conn-rdAZilHC,keep,"Maryland Technology Development Corporation | partners with | Naval Air Warfare Center, Aircraft Divison","Maryland Technology Development Corporation | partners with | Naval Air Warfare Center, Aircraft Divison"
+54,conn-GXYHprz1,reverse,Medical Technologies Enterprise Consortium (MTEC) | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | Medical Technologies Enterprise Consortium (MTEC)
+55,conn-lKtoJ5VJ,reverse,National Armaments Consortium (NAC) | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | National Armaments Consortium (NAC)
+56,conn-U6ewPlIT,reverse,National Spectrum Consortium (NSC) | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | National Spectrum Consortium (NSC)
+57,conn-VrMNo5WQ,keep,NewSpace New Mexico | partners with | Air Force Research Laboratory - New Mexico Tech Engagement Office,NewSpace New Mexico | partners with | Air Force Research Laboratory - New Mexico Tech Engagement Office
+58,conn-x2JIsd28,keep,Purdue Foundry | partners with | NSWC Crane,Purdue Foundry | partners with | NSWC Crane
+59,conn-88HS38Px,keep,Purdue Research Foundation | partners with | NSWC Crane,Purdue Research Foundation | partners with | NSWC Crane
+61,conn-tPduCaI1,keep,State of Indiana | partners with | NSWC Crane,State of Indiana | partners with | NSWC Crane
+62,conn-8fZ7DBdR,reverse,The Consortium for Execution of Rendezvous and Servicing Operations | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | The Consortium for Execution of Rendezvous and Servicing Operations
+63,conn-rkhUSEW4,keep,The Growth Alliance For Greater Evansville (GAGE) | partners with | NSWC Crane,The Growth Alliance For Greater Evansville (GAGE) | partners with | NSWC Crane
+64,conn-VcwJ4HsK,reverse,Undersea Technology Innovation Consortium (UTIC) | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | Undersea Technology Innovation Consortium (UTIC)
+65,conn-iOneMzci,remove,Wright Brothers Institute | partners with | NSWC Crane,
+39,conn-fr9Khuc6,add,,Advanced Technology International (ATI) | runs | Aviation & Missile Technology Consortium

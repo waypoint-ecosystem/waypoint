@@ -1,5 +1,15 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Connection review applied (54 of 65), Rogue Blue spelling
+- Decision (owner): applied from the connection review sheet. 54 of the 65 questionable connections are settled in this PR. The other 11 are held for a Gemini page check: #18, #20, #23, #32, #33, #40, #44, #45, #50, #51, #60. Record of every change: `reports/connection-decisions-2026-12-15.csv`.
+- **Reversed and typed** (29): 13 accepted from the monthly update's suggestion, 9 manager-runs-consortium links (ATI, DefenseWERX, SOSSEC run their consortia and hubs), and 7 where the sponsor sponsors the lab or center (ARL:UT, ARLIS, IDA, Aerospace, CNA, AIRC and the NGA consortium).
+- **Retyped in place** (1): Innovation and Modernization Patuxent River is a component of NavalX.
+- **Removed** (5): DIANA to SecDef (a NATO body), Wright Brothers Institute to NSWC Crane, OrthoWorx to NSWC Crane, C5 to DCSA, JRAC to USD(R&E). **Added** (1): ATI runs AMTC, replacing the Consortium Management Group link. There are now 425 connections.
+- **Kept as "partners with"** (19). The note on each now says the owner chose to keep it.
+- Evidence: every changed or added connection has a new `sources.csv` row marked `unverified`. These are the owner's decisions, not page proof, so nothing is `verified`.
+- Spelling: "Rouge Blue" is now "Rogue Blue" (same ID, `elem-6hOW3eZy`).
+- Layout fix: the collision pass that keeps labels from overlapping stopped after 3,000 rounds, which was not enough once the connections changed (123 overlaps). It now allows up to 12,000 rounds and still stops as soon as nothing overlaps (0 overlaps, about 18 seconds).
+
 ## 2026-12-15: Phase 2 (Resources), data and research
 - Decision (Ray): Phase 2 ships as two PRs. This is the first, data and research with no site changes. The facilities map layer and the Resources tab follow in a second PR.
 - New data files: `facilities.csv`, `facility_tests.csv`, `facility_domains.csv` and `facility_research.csv` (which orgs have been checked). Facility types: lab, range, test site, makerspace, proving ground, other ("proving ground" added by Ray). See `docs/schema.md`.
