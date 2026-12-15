@@ -113,6 +113,23 @@ for f in rd('facilities.csv'):
 FCOUNT = {}
 for f in facilities: FCOUNT[f['org']] = FCOUNT.get(f['org'], 0) + 1
 
+# Phase 3: funding (programs, mechanisms, one open-calls page per org)
+def fsrc(sid):
+    x = SRC.get(sid, {}); return x.get('state', 'unverified'), x.get('checked', '')
+FUND = {}
+for r in rd('programs.csv'):
+    if r['org_id'] not in OIDS: continue
+    st, ck = fsrc(r['source_id'])
+    FUND.setdefault(r['org_id'], {}).setdefault('progs', []).append({k: v for k, v in {'id': r['id'], 'name': r['name'], 'desc': r['description'], 'web': webonly(r['website']), 'state': st, 'checked': ck}.items() if v})
+for r in rd('mechanisms.csv'):
+    if r['org_id'] not in OIDS: continue
+    st, ck = fsrc(r['source_id'])
+    FUND.setdefault(r['org_id'], {}).setdefault('mechs', []).append({k: v for k, v in {'type': r['mechanism_type'], 'prog': r['program_id'], 'who': r['who_can_apply'].split(';') if r['who_can_apply'] else '', 'stage': r['stage'].split(';') if r['stage'] else '', 'amount': r['amount'], 'apply': webonly(r['apply_url']), 'state': st, 'checked': ck}.items() if v})
+for r in rd('opportunities.csv'):
+    if r['org_id'] not in OIDS or not webonly(r['url']): continue
+    st, ck = fsrc(r['source_id'])
+    FUND.setdefault(r['org_id'], {})['calls'] = {'label': r['label'], 'url': r['url'], 'state': st, 'checked': ck}
+
 nodes = []
 for o in orgs:
     x, y = pos[o['id']]
@@ -124,7 +141,7 @@ for o in orgs:
         'location': o['location'], 'website': o['website'] if o['website'].strip().lower().startswith(('http://', 'https://')) else '', 'description': o['description'],
         'logo': ('logos/' + os.path.basename(o['logo_file'])) if o['logo_file'] else '',
         'poc_name': o['poc_name'], 'poc_title': o['poc_title'], 'poc_email': o['poc_email'], 'poc_phone': o['poc_phone'],
-        'verified_date': o['verified_date'], 'fresh': freshness(o), 'deg': G.degree(o['id']), 'fac': FCOUNT.get(o['id'], 0),
+        'verified_date': o['verified_date'], 'fresh': freshness(o), 'deg': G.degree(o['id']), 'fac': FCOUNT.get(o['id'], 0), 'fund': 1 if o['id'] in FUND else 0,
         'x': sc(x, min(xs), max(xs), 0), 'y': sc(y, min(ys), max(ys), 0), **phase1(o['id'])}.items() if v not in ('', None)})
 edges = [{'id': c['id'], 'source': c['from_id'], 'target': c['to_id'], 'rel': c['relationship_type'] or 'connected to'} for c in conns]
 print('label overlaps left:', overlaps)
@@ -132,5 +149,6 @@ meta = {'built': today.isoformat(), 'orgs': len(nodes), 'connections': len(edges
         'last_pull': max([o.get('link_checked', '') for o in orgs] + ['']) or None}
 meta['researched'] = len(ENG)
 meta['facilities'] = len(facilities)
-json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges, 'facilities': facilities}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
+meta['funding'] = len(FUND)
+json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges, 'facilities': facilities, 'funding': FUND}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
 print(meta, os.path.getsize(OUT + 'waypoint.json'))
