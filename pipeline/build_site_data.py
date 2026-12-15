@@ -36,9 +36,11 @@ lines = np.ceil(np.maximum(lens, 1) / WRAP)
 w = np.maximum(size, np.minimum(lens, WRAP)) + 18               # box around node + label
 h = size + 8 + lines * LINE + 10
 core = [i for i in ids if i not in iso_ids]
-Pc = np.array([pos[i] for i in core]); Pc = (Pc - Pc.min(0)) / (Pc.max(0) - Pc.min(0)) * np.array([6400.0, 4400.0])
+Pc = np.array([pos[i] for i in core])
+R = 3300.0                                                       # round map, like a globe: same scale in x and y
+c = (Pc.max(0) + Pc.min(0)) / 2; Pc = (Pc - c) / np.sqrt(((Pc - c) ** 2).sum(1)).max() * R + R
 P = np.zeros((len(ids), 2)); P[[ids.index(i) for i in core]] = Pc
-for k, i in enumerate(sorted(iso_ids)): P[ids.index(i)] = [3200 + (k - (len(iso_ids) - 1) / 2) * 400, 4400 + 400]
+for k, i in enumerate(sorted(iso_ids)): P[ids.index(i)] = [R + (k - (len(iso_ids) - 1) / 2) * 400, Pc[:, 1].max() + 350]
 cy = P[:, 1] + (h - size) / 2                                   # label sits under the node: centre the box lower
 B = np.stack([P[:, 0], cy], 1)
 B += np.random.default_rng(3).normal(0, 2, B.shape)

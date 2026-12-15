@@ -27,6 +27,7 @@ It is an independent project. It is not an official Army, MIC or DoW product. Th
 - **Site:** static `site/index.html`, `app.css`, `app.js`, vendored Cytoscape.js 3.30.2. No framework, no database.
 - **Guards on every deploy:** `pipeline/validate.py` fails the build on bad IDs, broken links between records, values outside the allowed lists, HTML or script in text, bad emails and non-web links. A strict Content Security Policy is in place. Only http(s) links and real email addresses become clickable. CSS and JS are stamped per deploy.
 - **Security:** GitHub Actions pinned to commit SHAs, Dependabot weekly, secret scanning and push protection on, ruleset "Protect main" (PR required, no force-push, no delete).
+- **Floating map:** the physics is in `site/app.js` (`initFloat`). Links are springs, label boxes push apart, it settles and stops, a dragged org stays where it is dropped, Reset restores the built layout. The label box formula must match `build_site_data.py`.
 - **Phone layout:** the org card is a bottom sheet that opens at 42% of the screen. Swipe or tap to expand. Desktop is unchanged.
 - **Any new data file** needs: an ID kind in `ids.py`, checks in `validate.py`, a section in `docs/schema.md`, and a `sources.csv` row for every value that isn't Unknown.
 

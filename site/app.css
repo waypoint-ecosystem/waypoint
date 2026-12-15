@@ -72,6 +72,8 @@ a{color:var(--accent)}
 .rel{font-size:10.5px;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
 .iconbtn{width:36px;height:36px;flex:0 0 auto;border:0;border-radius:var(--radius-small);background:transparent;color:var(--ink);font-size:17px;cursor:pointer}
 .iconbtn:hover{background:var(--surface-sunken)}
+.iconbtn.txt{width:auto;padding:0 10px;font-size:13px;font-family:inherit}
+.iconbtn[aria-pressed="false"]{color:var(--ink-muted, #8a949b)}
 
 /* badges */
 .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--radius-small);font-size:12px;font-weight:500;white-space:nowrap}
@@ -106,7 +108,7 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
   .wordmark{display:none}
   .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
   .drawer,.listview{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:62vh}
-  .zoom,body.nodrawer .zoom{right:12px;bottom:12px}
+  .zoom,body.nodrawer .zoom{right:12px;bottom:76px}
   body:not(.nodrawer) .zoom{display:none}
   .bottomleft{left:12px;bottom:12px;max-width:calc(100% - 150px)}
   .bottomleft .badge{display:none}
