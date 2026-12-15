@@ -13,8 +13,7 @@ A community-maintained map of the Department of War innovation ecosystem: who th
 - `pipeline/`: scripts that build and refresh the data.
 - `CHANGELOG.md`: every data change and decision.
 
-## Source
-Seeded from the Kumu "Innovation Ecosystem" map by Zoic Labs (last edited July 2023). Every entry is unverified until it passes the first review.
+
 
 ## Suggest an edit
 Use the [suggestion form](https://github.com/waypoint-ecosystem/waypoint/issues/new?template=suggest-edit.yml) or the "Suggest an edit" link on any organization.
