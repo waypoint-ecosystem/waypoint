@@ -18,7 +18,7 @@
 |---|---|---|
 | **0 Foundation** | sources.csv evidence file, ID generator, validator on every deploy, data audit and work queue (refreshed weekly), CUI warnings, independence disclaimer, schema/policy docs | The owner merges; audit shows the real baseline |
 | **1 Discovery** | domain taxonomy, org-to-domain tags, engagement fields, capability matrix, domain/stage/Soldier-ideas filters, compare view, daily Gemini backfill until filled | priority orgs have domains and engagement answers with sources |
-| **2 Resources** | facilities and test capabilities, access and request routes, a facilities layer on the map, Resources tab | a user can find where to test a prototype |
+| **2 Resources** | facilities and test capabilities, access and request routes, a facilities layer on the map, Resources tab (**Where to test**, shipped 2026-12-15) | a user can find where to test a prototype |
 | **3 Funding** | programs, mechanisms, individual opportunities with status and deadlines, weekly checks of SBIR.gov / DSIP (SAM.gov if a key is registered), Funding tab | open calls are separate from standing programs |
 | **4 Transition** | transition relationship types, pathways by stage, Transition tab | a user can see who takes it past prototype |
 | **5 Navigator** | guided intake, transparent ranked matching, next steps, PDF export; piloted on one domain first | the pilot domain gives sensible paths |

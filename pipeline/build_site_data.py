@@ -90,6 +90,29 @@ def phase1(oid):
     if oid in EVID: out['evidence'] = EVID[oid]
     return out
 
+# Phase 2: facilities and test capabilities, for the Resources tab and the facilities layer
+def webonly(u): return u if (u or '').strip().lower().startswith(('http://', 'https://')) else ''
+FDOM = {}
+for r in rd('facility_domains.csv'): FDOM.setdefault(r['facility_id'], []).append(r['domain_id'])
+FTEST = {}
+for r in rd('facility_tests.csv'):
+    sr = SRC.get(r['source_id'], {})
+    t = {'t': r['test_type'], 'acc': r['access'] or 'Unknown', 'state': sr.get('state', 'unverified'), 'checked': sr.get('checked', ''), 'src': webonly(sr.get('url'))}
+    if r['who_can_use']: t['who'] = r['who_can_use'].split(';')
+    if r['request_url'] and webonly(r['request_url']): t['req'] = [r['request_label'] or 'Official page', r['request_url']]
+    if r['constraints']: t['cons'] = r['constraints']
+    FTEST.setdefault(r['facility_id'], []).append(t)
+OIDS = {o['id'] for o in orgs}
+facilities = []
+for f in rd('facilities.csv'):
+    if f['org_id'] not in OIDS: continue
+    sr = SRC.get(f['source_id'], {})
+    facilities.append({k: v for k, v in {'id': f['id'], 'name': f['name'], 'org': f['org_id'], 'type': f['facility_type'], 'loc': f['location'],
+        'web': webonly(f['website']), 'desc': f['description'], 'doms': FDOM.get(f['id']), 'tests': FTEST.get(f['id']),
+        'state': sr.get('state', 'unverified'), 'checked': sr.get('checked', ''), 'src': webonly(sr.get('url'))}.items() if v not in ('', None, [])})
+FCOUNT = {}
+for f in facilities: FCOUNT[f['org']] = FCOUNT.get(f['org'], 0) + 1
+
 nodes = []
 for o in orgs:
     x, y = pos[o['id']]
@@ -101,12 +124,13 @@ for o in orgs:
         'location': o['location'], 'website': o['website'] if o['website'].strip().lower().startswith(('http://', 'https://')) else '', 'description': o['description'],
         'logo': ('logos/' + os.path.basename(o['logo_file'])) if o['logo_file'] else '',
         'poc_name': o['poc_name'], 'poc_title': o['poc_title'], 'poc_email': o['poc_email'], 'poc_phone': o['poc_phone'],
-        'verified_date': o['verified_date'], 'fresh': freshness(o), 'deg': G.degree(o['id']),
+        'verified_date': o['verified_date'], 'fresh': freshness(o), 'deg': G.degree(o['id']), 'fac': FCOUNT.get(o['id'], 0),
         'x': sc(x, min(xs), max(xs), 0), 'y': sc(y, min(ys), max(ys), 0), **phase1(o['id'])}.items() if v not in ('', None)})
 edges = [{'id': c['id'], 'source': c['from_id'], 'target': c['to_id'], 'rel': c['relationship_type'] or 'connected to'} for c in conns]
 print('label overlaps left:', overlaps)
 meta = {'built': today.isoformat(), 'orgs': len(nodes), 'connections': len(edges),
         'last_pull': max([o.get('link_checked', '') for o in orgs] + ['']) or None}
 meta['researched'] = len(ENG)
-json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
+meta['facilities'] = len(facilities)
+json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges, 'facilities': facilities}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
 print(meta, os.path.getsize(OUT + 'waypoint.json'))

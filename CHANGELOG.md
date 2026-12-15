@@ -1,5 +1,12 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Phase 2 part 2, Where to test and the facilities layer
+- Decision (owner): finish Phase 2 now. Data and research were merged earlier (facilities, test capabilities, domains).
+- New **Where to test** panel (button next to List view): 93 facilities with test type, who can use it, access (Yes, Conditional, No, or "Access not stated"), constraints, request link, location, and a Verified or Unverified badge with the date and a link to the official page. Filters: search, test type, domain, facility type, access. Orgs whose facilities match are ringed on the map and the map zooms to them.
+- New **Facilities layer** button: rings every org that has a facility and dims the rest. The org card now lists that org's facilities and test capabilities.
+- "Access not stated" means Unknown. It is never shown as No. Nothing is shown as verified unless the source row is verified.
+- Build adds `facilities` to `waypoint.json` (only http(s) links pass). No new libraries and no workflow changes, so the strict Content Security Policy is unchanged. Floating map and phone layout unchanged; phone shows the panel as a bottom sheet.
+
 ## 2026-12-15: Name cleanup, unconnected orgs at hub size, last four connection decisions
 - Decision (owner): remove every personal name from the repo text. Docs, workflow comments, pipeline messages and reports now say "the owner". Data files are untouched. Past commits and merged PR text still carry the name, because the "Protect main" ruleset forbids rewriting history.
 - Decision (owner): orgs with no connections stay unconnected but are drawn at hub size (same on the build side and in the browser, so label boxes still match). Now JRAC joins DIANA and OrthoWorx in that row below the map.

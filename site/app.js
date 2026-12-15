@@ -62,7 +62,7 @@
     $('meta').textContent = data.meta.orgs + ' orgs · ' + data.meta.connections + ' links · ' +
       (data.meta.last_pull ? 'last pull ' + data.meta.last_pull : 'updated ' + data.meta.built);
     (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
-    buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet();
+    data.facilities = data.facilities || []; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); data.facilities = data.facilities || []; initTest();
     document.body.classList.add('nodrawer');
     count('/', 'WayPoint map');
     openFromHash();
@@ -94,6 +94,8 @@
         { selector: 'edge.hot', style: { 'line-color': '#86afd0', width: 2.4, opacity: 1 } },
         { selector: 'node.nbr', style: { 'min-zoomed-font-size': 0 } },
         { selector: 'node.sel', style: { 'border-width': 4, 'border-color': '#86afd0', 'overlay-color': '#86afd0', 'overlay-opacity': 0.14, 'overlay-padding': 10, 'overlay-shape': 'ellipse', 'min-zoomed-font-size': 0, 'z-index': 99 } },
+        { selector: 'node.facon', style: { 'border-width': 5, 'border-color': '#e8c26a', 'overlay-color': '#e8c26a', 'overlay-opacity': 0.3, 'overlay-padding': 12, 'overlay-shape': 'ellipse', 'min-zoomed-font-size': 0, 'z-index': 50 } },
+        { selector: 'node.facoff', style: { opacity: 0.22, 'text-opacity': 0 } },
         { selector: '.hidden', style: { display: 'none' } }
       ]
     });
@@ -275,7 +277,7 @@
       if (n.poc_phone) box.appendChild(el('div', 'mono', n.poc_phone));
       add('POC', box, { node: true });
     } else add('POC', '', { empty: 'Not yet listed' });
-    renderPhase1(n);
+    renderPhase1(n); renderOrgFac(n);
     var cb = $('o-compare'), inCmp = compareIds.indexOf(n.id) > -1;
     cb.textContent = inCmp ? '✓ In compare' : '+ Compare'; cb.setAttribute('aria-pressed', inCmp ? 'true' : 'false');
     var fr = FRESH[n.fresh] || FRESH.unverified, b = $('o-fresh');
@@ -494,6 +496,107 @@
         li.appendChild(b); ul.appendChild(li);
       });
     });
+  }
+
+
+  // ---------- Phase 2: where to test, and the facilities layer ----------
+  var FACT = ['lab', 'range', 'test site', 'makerspace', 'proving ground', 'other'];
+  var ACCV = ['Yes', 'Conditional', 'No', 'Unknown'];
+  var WHO = { 'small business': 'small businesses', 'large business': 'large businesses', university: 'universities', nonprofit: 'nonprofits', 'other government': 'other government', military: 'military units' };
+  var layerOn = false, testOpen = false, tf = { q: '', type: '', dom: '', fac: '', acc: '' };
+  function accClass(a) { return a === 'Yes' ? 'acc-yes' : a === 'Conditional' ? 'acc-cond' : a === 'No' ? 'acc-no' : 'acc-unk'; }
+  function linkTo(parent, url, text) { var a = el('a', null, text); a.href = safeUrl(url); a.target = '_blank'; a.rel = 'noopener'; parent.appendChild(a); return a; }
+  function facCard(f, inCard) {
+    var li = el('li', 'fcard'), o = byId[f.org];
+    var nm = el('button', 'fname', f.name); nm.type = 'button';
+    if (!inCard) nm.addEventListener('click', function () { layerOn = true; testOpen = false; $('testview').hidden = true; $('testbtn').setAttribute('aria-pressed', 'false'); select(f.org, true); paintLayer(); }); else nm.disabled = true;
+    li.appendChild(nm);
+    li.appendChild(el('div', 'fmeta', [cap1(f.type || 'other'), f.loc, inCard ? '' : (o ? o.label : '')].filter(Boolean).join(' · ')));
+    if (f.desc) li.appendChild(el('p', 'fdesc', f.desc));
+    (f.tests || []).forEach(function (t) {
+      var box = el('div', 'ftest'), row = el('div', 'trow');
+      row.appendChild(el('b', null, cap1(t.t))); row.appendChild(el('span', 'acc ' + accClass(t.acc), t.acc === 'Unknown' ? 'Access not stated' : 'Access: ' + t.acc));
+      box.appendChild(row);
+      if (t.who) box.appendChild(el('div', 'line', 'Who can use it: ' + t.who.map(function (w) { return WHO[w] || w; }).join(', ')));
+      if (t.cons) box.appendChild(el('div', 'line', 'Constraints: ' + t.cons));
+      if (t.req && safeUrl(t.req[1])) { var r = el('div', 'line', 'How to request: '); linkTo(r, t.req[1], t.req[0]); box.appendChild(r); }
+      li.appendChild(box);
+    });
+    var fs = el('div', 'fsrc'), st = FRESH[f.state === 'verified' ? 'verified' : 'unverified'] || FRESH.unverified;
+    fs.appendChild(document.createTextNode(st[1] + (f.checked ? ' ' + f.checked : '') + ' · '));
+    if (f.web && safeUrl(f.web)) { linkTo(fs, f.web, 'Official page'); }
+    else if (f.src && safeUrl(f.src)) { linkTo(fs, f.src, 'Source page'); }
+    li.appendChild(fs);
+    return li;
+  }
+  function facMatches(f) {
+    var o = byId[f.org]; if (!o) return false;
+    if (tf.type && !(f.tests || []).some(function (t) { return t.t === tf.type; })) return false;
+    if (tf.dom && (f.doms || []).indexOf(tf.dom) < 0) return false;
+    if (tf.fac && f.type !== tf.fac) return false;
+    if (tf.acc && !(f.tests || []).some(function (t) { return t.acc === tf.acc; })) return false;
+    if (tf.q) { var hay = [f.name, f.desc, f.loc, o.label, o.name].join(' ').toLowerCase(); if (hay.indexOf(tf.q) < 0) return false; }
+    return true;
+  }
+  function paintLayer() {
+    var on = layerOn || testOpen, match = {};
+    if (on) DATA.facilities.forEach(function (f) { if (facMatches(f)) match[f.org] = 1; });
+    cy.batch(function () {
+      cy.nodes().forEach(function (nd) {
+        var m = on && match[nd.id()];
+        nd.toggleClass('facon', !!m); nd.toggleClass('facoff', on && !m);
+      });
+    });
+    $('facbtn').setAttribute('aria-pressed', layerOn ? 'true' : 'false');
+  }
+  function renderTest(zoomTo) {
+    var ul = $('testitems'); ul.textContent = '';
+    var list = DATA.facilities.filter(facMatches).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    $('testcount').textContent = list.length + ' of ' + DATA.facilities.length;
+    if (!list.length) ul.appendChild(el('li', 'fcard', 'No facility matches. Try clearing a filter. Orgs not researched yet are not listed.'));
+    list.forEach(function (f) { ul.appendChild(facCard(f, false)); });
+    paintLayer();
+    if (zoomTo) {
+      var ids = {}; list.forEach(function (f) { ids[f.org] = 1; });
+      var eles = cy.nodes().filter(function (nd) { return ids[nd.id()] && !nd.hasClass('hidden'); });
+      if (eles.length) cy.animate({ fit: { eles: eles, padding: isPhone() ? 40 : 90 } }, { duration: 350 });
+    }
+  }
+  function fillSelect(id, label, opts) {
+    var s = $(id); s.textContent = '';
+    var o0 = el('option', null, label + ': any'); o0.value = ''; s.appendChild(o0);
+    opts.forEach(function (o) { var e = el('option', null, o[1]); e.value = o[0]; s.appendChild(e); });
+  }
+  function initTest() {
+    var tc = {}, dc = {}, fc = {}, ac = {};
+    DATA.facilities.forEach(function (f) {
+      fc[f.type] = (fc[f.type] || 0) + 1;
+      (f.doms || []).forEach(function (d) { dc[d] = (dc[d] || 0) + 1; });
+      (f.tests || []).forEach(function (t) { tc[t.t] = (tc[t.t] || 0) + 1; ac[t.acc] = (ac[t.acc] || 0) + 1; });
+    });
+    var keys = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }); };
+    fillSelect('t-type', 'Test type', keys(tc).map(function (k) { return [k, cap1(k) + ' (' + tc[k] + ')']; }));
+    fillSelect('t-dom', 'Domain', keys(dc).filter(function (k) { return DOM[k]; }).map(function (k) { return [k, DOM[k].name + ' (' + dc[k] + ')']; }));
+    fillSelect('t-fac', 'Facility', keys(fc).map(function (k) { return [k, cap1(k) + ' (' + fc[k] + ')']; }));
+    fillSelect('t-acc', 'Access', ACCV.filter(function (k) { return ac[k]; }).map(function (k) { return [k, (k === 'Unknown' ? 'Not stated' : k) + ' (' + ac[k] + ')']; }));
+    [['t-type', 'type'], ['t-dom', 'dom'], ['t-fac', 'fac'], ['t-acc', 'acc']].forEach(function (p) { $(p[0]).addEventListener('change', function () { tf[p[1]] = this.value; renderTest(true); }); });
+    $('t-q').addEventListener('input', function () { tf.q = this.value.trim().toLowerCase(); renderTest(true); });
+    $('testbtn').addEventListener('click', function () {
+      testOpen = $('testview').hidden; $('testview').hidden = !testOpen; this.setAttribute('aria-pressed', testOpen ? 'true' : 'false');
+      if (testOpen) { $('listview').hidden = true; $('listbtn').setAttribute('aria-pressed', 'false'); $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTest(); }
+      else { if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer'); paintLayer(); }
+    });
+    $('testclose').addEventListener('click', function () { $('testbtn').click(); });
+    $('facbtn').addEventListener('click', function () { layerOn = !layerOn; paintLayer(); });
+    paintLayer();
+  }
+  function renderOrgFac(n) {
+    var box = $('o-fac'); box.textContent = '';
+    var fl = DATA.facilities.filter(function (f) { return f.org === n.id; });
+    if (!fl.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.appendChild(el('h3', null, 'Facilities and test capabilities (' + fl.length + ')'));
+    var ul = el('ul', 'connlist'); fl.forEach(function (f) { ul.appendChild(facCard(f, true)); }); box.appendChild(ul);
   }
 
   function search(q) {
