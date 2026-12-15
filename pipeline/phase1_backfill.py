@@ -1,7 +1,7 @@
 """Phase 1 backfill: technology domains, how to engage, and what each org offers.
 
-Runs daily in GitHub Actions with Google Gemini (free tier, no Claude usage) until every org has been researched,
-then stops on its own. Each run takes the next BATCH orgs from reports/audit-queue.csv (highest priority first).
+Runs in GitHub Actions with Google Gemini (free tier, no Claude usage) until every org has been researched, then stops
+on its own. Each run goes as far as the keys' daily limits allow, in reports/audit-queue.csv order (highest priority first).
 
 For each org it reads the org's own pages: anything already saved by the Monthly fetch, plus up to 6 more same-site
 pages that look like "work with us / industry / submit / tech transfer / opportunities" pages, plus one web search.
@@ -13,8 +13,8 @@ Gemini answers in JSON, and plain code keeps an answer only if:
 Evidence goes to data/sources.csv: "verified" only when the quote is on an official (.mil/.gov/.edu or the org's
 own) site, otherwise "unverified". Domain tags are "inferred" (they are a judgement, not a quote).
 
-Env: GEMINI_API_KEY (required), GEMINI_API_KEY_2 (optional second key, used when the first hits its daily limit),
-GEMINI_MODEL (optional), BATCH (default 60), RESEARCH_DIR (saved Monthly fetch pages, optional),
+Env: GEMINI_API_KEY (required), GEMINI_API_KEY_2 (optional second key; both keys run at the same time),
+GEMINI_MODEL (optional), BATCH (default: every org left), MAX_MINUTES (time budget, default 320), GEMINI_PACE, RESEARCH_DIR (saved Monthly fetch pages, optional),
 CARRY_DIR (yesterday's unmerged backfill files, optional), FAKE_GEMINI=1 (offline test).
 Writes data/org_domains.csv, engagement.csv, capabilities.csv, sources.csv and reports/backfill-latest.md.
 """
@@ -28,7 +28,9 @@ import monthly_fetch as mf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda p: os.path.join(ROOT, 'data', p)
 TODAY = datetime.date.today().isoformat()
-BATCH = int(os.environ.get('BATCH', '60'))
+BATCH = int(os.environ.get('BATCH') or '1000')   # default: everything left
+MAX_MINUTES = int(os.environ.get('MAX_MINUTES') or '320')
+PACE = float(os.environ.get('GEMINI_PACE') or '6.5')   # seconds between calls, per key
 API = 'https://generativelanguage.googleapis.com/v1beta/'
 KEYS = [k for k in (os.environ.get('GEMINI_API_KEY', '').strip(), os.environ.get('GEMINI_API_KEY_2', '').strip()) if k]
 FAKE = os.environ.get('FAKE_GEMINI') == '1'
@@ -82,19 +84,23 @@ def models_for(key):
     return [n.split('/', 1)[1] for n in flash[:2] + lite[:2]] or ['gemini-flash-latest']
 
 
-LANES, LAST = [], [0.0]
-def ask(prompt):
+class Lane:
+    """One Gemini key. Each key paces itself, so two keys run side by side at full speed."""
+    def __init__(self, key):
+        self.key, self.models, self.last, self.dead = key, None, 0.0, False
+
+
+def ask(prompt, lane):
     if FAKE: return fake_answer(prompt)
-    if not LANES:
-        for k in KEYS: LANES.extend((k, m) for m in models_for(k))
-    while LANES:
-        key, model = LANES[0]
+    if lane.models is None: lane.models = models_for(lane.key)
+    while lane.models:
+        model = lane.models[0]
         for attempt in range(5):
-            wait = 7.0 - (time.time() - LAST[0])
+            wait = PACE - (time.time() - lane.last)
             if wait > 0: time.sleep(wait)
-            LAST[0] = time.time()
+            lane.last = time.time()
             try:
-                r = requests.post(API + 'models/%s:generateContent' % model, headers={'x-goog-api-key': key}, timeout=180,
+                r = requests.post(API + 'models/%s:generateContent' % model, headers={'x-goog-api-key': lane.key}, timeout=180,
                                   json={'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
                                         'generationConfig': {'temperature': 0.1, 'responseMimeType': 'application/json'}})
             except requests.RequestException:
@@ -105,11 +111,54 @@ def ask(prompt):
                 try: return json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
                 except ValueError: continue
             if r.status_code == 429 and ('PerDay' in r.text or 'per day' in r.text.lower()):
-                print('daily limit reached on', model, '- next'); break
+                print('daily limit reached on key %d / %s - next model' % (LANES.index(lane) + 1, model)); break
             if r.status_code in (429, 500, 503): time.sleep(30 * (attempt + 1)); continue
             print('Gemini error', r.status_code, r.text[:300]); return None
-        LANES.pop(0)
+        lane.models.pop(0)
+    lane.dead = True
     return None
+
+
+LANES = [Lane(k) for k in KEYS] or ([Lane('fake')] if FAKE else [])
+
+
+def research_all(todo, orgs, make_prompt, notes):
+    """Fetch pages 8 orgs at a time while every Gemini key works through them in parallel.
+    Stops when everything is done, every key is out for the day, or the time budget is used."""
+    import queue, threading, concurrent.futures as cf
+    ready, results, lock = queue.Queue(), {}, threading.Lock()
+    deadline = time.time() + MAX_MINUTES * 60
+    ex = cf.ThreadPoolExecutor(8)
+    def fetch(oid):
+        try: return oid, *gather(orgs[oid]), ''
+        except Exception as e: return oid, [], [], 'page fetch failed (%s)' % type(e).__name__
+    futs = [ex.submit(fetch, oid) for oid in todo]
+    def feeder():
+        for f in cf.as_completed(futs): ready.put(f.result())
+    threading.Thread(target=feeder, daemon=True).start()
+    left = [len(todo)]
+    def worker(lane):
+        while not lane.dead and time.time() < deadline:
+            with lock:
+                if left[0] <= 0: return
+                left[0] -= 1
+            try: item = ready.get(timeout=900)
+            except queue.Empty: return
+            oid, pages, links, err = item
+            ans = ask(make_prompt(orgs[oid], pages), lane)
+            if ans is None and lane.dead:
+                with lock: left[0] += 1
+                ready.put(item); return
+            with lock: results[oid] = (pages, links, ans, err)
+    threads = [threading.Thread(target=worker, args=(l,)) for l in LANES]
+    for t in threads: t.start()
+    for t in threads: t.join()
+    ex.shutdown(wait=False, cancel_futures=True)
+    if all(l.dead for l in LANES) and len(results) < len(todo):
+        notes.append('Stopped early: both Gemini keys hit their daily limit. The rest continue on the next run.')
+    elif time.time() >= deadline and len(results) < len(todo):
+        notes.append('Stopped at the %d-minute time budget. The rest continue on the next run.' % MAX_MINUTES)
+    return results
 
 
 def fake_answer(prompt):
@@ -277,18 +326,18 @@ def main():
         if (state or ('verified' if official else 'unverified')) == 'verified': stats['verified'] += 1
         return sid
 
-    for oid in todo:
-        o = orgs[oid]; stats['orgs'] += 1
-        try:
-            pages, links = gather(o)
-        except Exception as e:
-            pages, links = [], []; notes.append('%s: page fetch failed (%s)' % (o['name'], type(e).__name__))
-        if not pages: stats['no_pages'] += 1
+    def make_prompt(o, pages):
         record = {k: o.get(k, '') for k in ('name', 'acronym', 'org_type', 'branch_or_owner', 'parent_org', 'website', 'description')}
-        ans = ask(PROMPT.format(name=o['name'], record=json.dumps(record), domains=dom_list, eligible=ELIGIBLE, stages=STAGES,
-                                caps=CAPS, pages=pages_block(pages) or '(no pages could be downloaded; answer Unknown for everything except domains)'))
+        return PROMPT.format(name=o['name'], record=json.dumps(record), domains=dom_list, eligible=ELIGIBLE, stages=STAGES,
+                             caps=CAPS, pages=pages_block(pages) or '(no pages could be downloaded; answer Unknown for everything except domains)')
+    results = research_all(todo, orgs, make_prompt, notes)
+    for oid in todo:
+        if oid not in results: continue
+        o = orgs[oid]; stats['orgs'] += 1
+        pages, links, ans, err = results[oid]
+        if err: notes.append('%s: %s' % (o['name'], err))
+        if not pages: stats['no_pages'] += 1
         if not isinstance(ans, dict):
-            if not LANES and not FAKE: notes.append('Stopped early: every Gemini key/model hit its daily limit.'); break
             notes.append('%s: no usable answer from Gemini; will retry next run' % o['name']); continue
         stats['answered'] += 1
         site = o.get('website', '')

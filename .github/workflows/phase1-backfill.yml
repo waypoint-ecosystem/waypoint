@@ -1,5 +1,5 @@
 name: Phase 1 backfill
-# Daily until every org has domains, engagement answers and capabilities. Google Gemini reads each org's own pages;
+# Runs both Gemini keys at once, as far as their daily limits allow, daily until every org has domains, engagement answers and capabilities. Google Gemini reads each org's own pages;
 # plain code keeps only answers whose quote is on the cited page. Results pile up in one open PR (backfill-phase1)
 # that Ray can merge whenever; unmerged days carry forward. No Claude usage. Never merges itself.
 on:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +44,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          BATCH: ${{ vars.BACKFILL_BATCH || '80' }}
+          BATCH: ${{ vars.BACKFILL_BATCH }}
+          MAX_MINUTES: '320'
           RESEARCH_DIR: cache/research
           CARRY_DIR: carry
           GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}

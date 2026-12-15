@@ -1,5 +1,9 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Phase 1 backfill at full speed
+- Decision (Ray): "have those geminis both run to fill as much as they can now."
+- Both Gemini keys now work at the same time, each paced on its own, while org pages download 8 at a time. There's no daily batch cap: each run keeps going until every org is done, both keys hit Google's daily limit, or a 320-minute time budget runs out. Whatever is left continues on the next daily run.
+
 ## 2026-12-14: Phase 1, discovery (domains, how to engage, what each org offers)
 - Domains (Ray): 20 in `data/domains.csv`. These are the brief's 10, plus Counter-UAS, Space and Medical, plus PNT & navigation, Software & DevSecOps, Training & simulation, Mobility & platforms, Weapons & effects, CBRN & force protection, and Quantum & microelectronics.
 - New data files: `org_domains.csv`, `engagement.csv` (accepts Soldier ideas, unsolicited proposals, endorsement needed, who can engage, stages, where to start) and `capabilities.csv` (10 functions). Every answer is Yes / No / Conditional / Unknown. Unknown is never turned into No.
