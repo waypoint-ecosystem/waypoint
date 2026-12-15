@@ -10,7 +10,7 @@ read = lambda p: list(csv.DictReader(open(D(p), encoding='utf-8-sig'))) if os.pa
 
 STATES = {'verified', 'unverified', 'stale', 'disputed', 'inferred', 'unknown'}
 CONF = {'', 'high', 'medium', 'low'}
-REL = {'reports to', 'partners with', 'oversees', 'funds', 'sponsors', 'administers', 'operates',
+REL = {'reports to', 'partners with', 'oversees', 'runs', 'feeds into', 'funds', 'sponsors', 'administers', 'operates',
        'collaborates with', 'provides testing to', 'provides facilities to',
        'provides engineering support to', 'owns requirements for', 'technical authority for',
        'transitions to', 'acquires', 'fields', 'sustains', 'is a component of', 'is overseen by'}

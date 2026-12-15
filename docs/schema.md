@@ -24,7 +24,7 @@ All data lives in `data/` as CSV files (UTF-8). Every file is plain enough to op
 
 **orgs.csv** holds one row per organization: name, owner/branch, type, parent, location, website, description, POC and review columns. Older link-check columns in this file are no longer used.
 
-**connections.csv** holds one row per link between two orgs: `from_id`, `to_id`, `relationship_type` and `relationship_source`. The allowed types are listed in `pipeline/validate.py` (reports to, partners with, funds, operates, provides testing to, transitions to, and others).
+**connections.csv** holds one row per link between two orgs: `from_id`, `to_id`, `relationship_type` and `relationship_source`. The allowed types are listed in `pipeline/validate.py` (reports to, partners with, funds, runs, feeds into, operates, provides testing to, transitions to, and others).
 
 **display_names.csv** gives the common name shown on the map (`id`, `display_name`). The official name stays in orgs.csv.
 
