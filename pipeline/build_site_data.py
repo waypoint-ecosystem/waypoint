@@ -50,6 +50,38 @@ P = np.stack([B[:, 0], B[:, 1] - (h - size) / 2], 1)
 pos = {i: P[k] for k, i in enumerate(ids)}
 xs = [p[0] for p in pos.values()]; ys = [p[1] for p in pos.values()]
 def sc(v, lo, hi, span): return round(float(v - lo), 1)
+# Phase 1: domains, how to engage, capabilities (with the evidence behind each answer)
+def rd(name):
+    p = os.path.join('data', name)
+    return list(csv.DictReader(open(p, encoding='utf-8-sig'))) if os.path.exists(p) else []
+DOMAINS = rd('domains.csv')
+SRC = {s['id']: s for s in rd('sources.csv')}
+odom = {}
+for r in rd('org_domains.csv'): odom.setdefault(r['org_id'], []).append(r['domain_id'])
+ENG = {r['org_id']: r for r in rd('engagement.csv')}
+CAP = {r['org_id']: r for r in rd('capabilities.csv')}
+EVID = {}
+for s_ in SRC.values():
+    if s_['record_type'] == 'org' and s_['field'].startswith(('engagement.', 'capability.')) and s_['state'] in ('verified', 'unverified'):
+        EVID.setdefault(s_['record_id'], {})[s_['field']] = {'url': s_['url'], 'checked': s_['checked'], 'state': s_['state'],
+                                                             'quote': s_['notes'].replace('Quote: ', '', 1)[:300]}
+CAPCOLS = ['research', 'engineering', 'prototyping', 'testing', 'funding', 'experimentation', 'requirements', 'acquisition', 'integration', 'sustainment']
+def phase1(oid):
+    out = {}
+    if oid in odom: out['domains'] = odom[oid]
+    e = ENG.get(oid)
+    if e:
+        out['eng'] = {k: e[k] for k in ('soldier_ideas', 'unsolicited', 'endorsement_required')}
+        for k in ('eligible', 'stages'):
+            if e[k]: out['eng'][k] = e[k].split(';')
+        if e['intake_url']: out['eng']['intake'] = [e['intake_label'] or 'Official page', e['intake_url']]
+        if e['notes']: out['eng']['notes'] = e['notes']
+        out['eng']['researched'] = e['researched']
+    c = CAP.get(oid)
+    if c: out['caps'] = {k: c[k] for k in CAPCOLS}
+    if oid in EVID: out['evidence'] = EVID[oid]
+    return out
+
 nodes = []
 for o in orgs:
     x, y = pos[o['id']]
@@ -62,10 +94,11 @@ for o in orgs:
         'logo': ('logos/' + os.path.basename(o['logo_file'])) if o['logo_file'] else '',
         'poc_name': o['poc_name'], 'poc_title': o['poc_title'], 'poc_email': o['poc_email'], 'poc_phone': o['poc_phone'],
         'verified_date': o['verified_date'], 'fresh': freshness(o), 'deg': G.degree(o['id']),
-        'x': sc(x, min(xs), max(xs), 0), 'y': sc(y, min(ys), max(ys), 0)}.items() if v not in ('', None)})
+        'x': sc(x, min(xs), max(xs), 0), 'y': sc(y, min(ys), max(ys), 0), **phase1(o['id'])}.items() if v not in ('', None)})
 edges = [{'id': c['id'], 'source': c['from_id'], 'target': c['to_id'], 'rel': c['relationship_type'] or 'connected to'} for c in conns]
 print('label overlaps left:', overlaps)
 meta = {'built': today.isoformat(), 'orgs': len(nodes), 'connections': len(edges),
         'last_pull': max([o.get('link_checked', '') for o in orgs] + ['']) or None}
-json.dump({'meta': meta, 'nodes': nodes, 'edges': edges}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
+meta['researched'] = len(ENG)
+json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
 print(meta, os.path.getsize(OUT + 'waypoint.json'))

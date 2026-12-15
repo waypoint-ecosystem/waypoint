@@ -1,0 +1,21 @@
+id,domain,includes,version
+dom-comms,Communications,Tactical radios; MANET and mesh networking; SATCOM; network management; interoperability,1
+dom-sensors,Sensors & ISR,EO/IR; radar; acoustic sensing; RF sensing; data fusion,1
+dom-autonomy,Autonomy & robotics,UAS; UGV; maritime drones; autonomy software; robotic manipulation,1
+dom-cuas,Counter-UAS,Drone detection; tracking; defeat (kinetic and non-kinetic); layered air defense,1
+dom-ai,AI / machine learning,Computer vision; edge AI; decision support; predictive analytics,1
+dom-software,Software & DevSecOps,Software factories; cloud; DevSecOps pipelines; app development,1
+dom-cyber,Cyber,Network defense; identity; secure architecture; cyber assessment,1
+dom-ew,Electronic warfare,Spectrum awareness; electronic protection; electronic attack,1
+dom-pnt,PNT & navigation,"Assured positioning, navigation and timing; GPS-denied navigation",1
+dom-space,Space,Satellites; launch; space domain awareness; ground segment,1
+dom-power,Power & energy,Batteries; power management; energy harvesting; microgrids,1
+dom-mfg,Manufacturing & materials,Additive manufacturing; CNC; advanced materials; repair; expeditionary manufacturing,1
+dom-logistics,Logistics & sustainment,Supply chain; predictive maintenance; autonomous resupply; asset visibility,1
+dom-mobility,Mobility & platforms,Ground vehicles; aircraft; vessels; platform upgrades,1
+dom-weapons,Weapons & effects,Munitions; fires; directed energy; hypersonics; lethality,1
+dom-cbrn,CBRN & force protection,"Chemical, biological, radiological, nuclear defense; protective equipment; base defense",1
+dom-medical,Medical,Combat casualty care; military medicine; biotech; health monitoring,1
+dom-human,Human performance,Wearables; ergonomics; human-machine teaming; Soldier load,1
+dom-training,Training & simulation,Synthetic training environments; simulation; AR/VR; wargaming,1
+dom-quantum,Quantum & microelectronics,Quantum sensing and computing; trusted microelectronics; semiconductors,1

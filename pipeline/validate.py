@@ -42,6 +42,26 @@ for s in srcs:
     if not s['url'].startswith(('http://', 'https://')): errors.append(f'sources.csv {s["id"]}: url must be http(s)')
     if s['state'] == 'verified' and not s['checked']: errors.append(f'sources.csv {s["id"]}: verified with no checked date')
 
+# Phase 1 files
+YNCU = {'Yes', 'No', 'Conditional', 'Unknown'}
+doms = {d['id'] for d in read('domains.csv')}
+srcids = {x['id'] for x in srcs}
+for r in read('org_domains.csv'):
+    if r['org_id'] not in records['org']: errors.append(f'org_domains.csv: org {r["org_id"]} does not exist')
+    if r['domain_id'] not in doms: errors.append(f'org_domains.csv: domain {r["domain_id"]} is not in domains.csv')
+    if r['source_id'] and r['source_id'] not in srcids: errors.append(f'org_domains.csv: source {r["source_id"]} missing')
+for fname, cols in [('engagement.csv', ['soldier_ideas', 'unsolicited', 'endorsement_required']),
+                    ('capabilities.csv', ['research', 'engineering', 'prototyping', 'testing', 'funding', 'experimentation',
+                                          'requirements', 'acquisition', 'integration', 'sustainment'])]:
+    seen_org = set()
+    for r in read(fname):
+        if r['org_id'] not in records['org']: errors.append(f'{fname}: org {r["org_id"]} does not exist')
+        if r['org_id'] in seen_org: errors.append(f'{fname}: org {r["org_id"]} listed twice')
+        seen_org.add(r['org_id'])
+        for c in cols:
+            if r[c] not in YNCU: errors.append(f'{fname} {r["org_id"]}: {c} must be Yes/No/Conditional/Unknown, not {r[c]!r}')
+        if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{fname} {r["org_id"]}: source {r["source_id"]} missing')
+
 names = {}
 for o in orgs:
     w = o.get('website', '').strip()

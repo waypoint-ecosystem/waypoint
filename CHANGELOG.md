@@ -1,5 +1,15 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Phase 1, discovery (domains, how to engage, what each org offers)
+- Domains (Ray): 20 in `data/domains.csv`. These are the brief's 10, plus Counter-UAS, Space and Medical, plus PNT & navigation, Software & DevSecOps, Training & simulation, Mobility & platforms, Weapons & effects, CBRN & force protection, and Quantum & microelectronics.
+- New data files: `org_domains.csv`, `engagement.csv` (accepts Soldier ideas, unsolicited proposals, endorsement needed, who can engage, stages, where to start) and `capabilities.csv` (10 functions). Every answer is Yes / No / Conditional / Unknown. Unknown is never turned into No.
+- "Phase 1 backfill" workflow runs daily (09:43 UTC) and starts as soon as this is merged. Gemini reads each org's own pages (saved Monthly fetch pages, plus "work with us / industry / submit" pages on the org's site, plus one web search). Plain code keeps an answer only if Gemini quotes the cited page and the quote is on that page word for word. 80 orgs a day in audit-queue order, adjustable with repo variable `BACKFILL_BATCH`. A second key (`GEMINI_API_KEY_2`) is used when the first hits its daily limit. Results pile up in one PR (`backfill-phase1`) that carries forward until merged. It stops when every org is done.
+- Map: new Domain, Stage and Soldier-ideas filters (with "researched so far" counts). The map refits to the filtered orgs.
+- Org card: Technology domains (clicking one filters the map), How to engage (each answer links to its source, and hovering shows the quote), a "Start here" intake link, and a What they offer grid. Orgs not researched yet say so.
+- Compare: "+ Compare" on any card, up to 4 orgs, in a side-by-side table.
+- `validate.py` now checks the Phase 1 files: known orgs and domains, allowed values, and existing sources.
+- Drawer and list view end above the taller footer.
+
 ## 2026-12-14: Phase 0, foundation for the roadmap
 - Decision (Ray): build all roadmap phases, 0–6 (`docs/roadmap.md`), from the product assessment brief. Defaults in use until changed: the brief's 10 domains, Communications as the Navigator pilot, logos stay up (removal on request), daily Gemini backfill in Phase 1, SBIR.gov/DSIP for funding, one PR per phase.
 - `data/sources.csv`: evidence for every claim (record, field, URL, source type, checked date, state, confidence). Seeded with 3,092 rows tagging every Kumu-era claim as `unverified`, and the 111 untyped links as `inferred`. Nothing is marked verified by automation.
