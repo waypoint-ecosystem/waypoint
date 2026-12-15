@@ -36,3 +36,10 @@ body:
     attributes:
       label: Your contact (optional)
       description: Only if you're OK with a follow-up question.
+  - type: checkboxes
+    id: public-only
+    attributes:
+      label: Public information check
+      options:
+        - label: "I confirm everything I submitted is public information only. It contains no classified information, CUI, FOUO, OPSEC-sensitive details, internal documents, or anyone's private contact info."
+          required: true
