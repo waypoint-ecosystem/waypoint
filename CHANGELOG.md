@@ -1,5 +1,9 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Phone bottom bar
+- Decision (owner): on phones the zoom / Float / Reset bar sat oddly, a row above the bottom. It now shares the bottom line with the Legend tab, and the open legend sits just above it.
+- Fix: on phones the search bar and filter rows stopped 20 px short on the right; they now line up with the zoom bar.
+
 ## 2026-12-15: Zoom-in intro on first load
 - Decision (owner): when the map first loads it starts zoomed out with the whole map small, then eases in to a closer view (about 3 seconds).
 - Skipped for reduced-motion settings and for links straight to an org. Any click, scroll, touch or key press on the map stops it where it is. Phone ends a little less close.

@@ -147,9 +147,12 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
   .chips{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
   .chiprow{display:contents}
   .drawer,.listview{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:62vh}
-  .zoom,body.nodrawer .zoom{right:12px;bottom:76px}
+  /* zoom bar and Legend tab share the bottom line; the open legend sits just above them */
+  .zoom,body.nodrawer .zoom{right:12px;bottom:12px}
+  body.nodrawer .topleft{max-width:none}
   body:not(.nodrawer) .zoom{display:none}
-  .bottomleft{left:12px;bottom:12px;max-width:calc(100% - 150px)}
+  .bottomleft{left:12px;bottom:64px;max-width:calc(100% - 24px)}
+  body:has(.tray:not([hidden])) .bottomleft{bottom:124px}
   .bottomleft .badge{display:none}
   .bottomleft{flex-wrap:nowrap}
   .stathide{width:32px;height:32px;flex:0 0 auto}
@@ -211,7 +214,8 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
 @media (max-width: 860px){
   .row2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .compare{left:12px;right:12px;top:12px;bottom:12px}
-  .tray{bottom:72px}
+  .tray{bottom:68px;left:12px;right:12px;transform:none;white-space:nowrap}
+  .tray>:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-width: 860px){
   .typelist{position:fixed;top:186px;left:12px;right:12px;width:auto;max-height:55vh;overflow:auto}
@@ -231,4 +235,9 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
   .sheethandle span{width:44px;height:5px;border-radius:3px;background:var(--ink-muted);opacity:.6}
   .orgname{font-size:18px}
   .orglogo{max-height:48px;max-width:96px;margin-top:10px}
+}
+/* very narrow phones: tighten the zoom bar so it clears the Legend tab */
+@media (max-width: 359px){
+  .zoom .iconbtn{width:30px}
+  .zoom .iconbtn.txt{width:auto;padding:0 7px}
 }
