@@ -19,6 +19,9 @@
     stale: ['b-stale', '▲ Stale'], unverified: ['b-unverified', '○ Unverified']
   };
   var $ = function (id) { return document.getElementById(id); };
+  // Only real web links become clickable. Anything else in the data (javascript:, data:, odd text) is never used as a link.
+  var safeUrl = function (u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"<>]+$/i.test(u) ? u : ''; };
+  var safeEmail = function (e) { e = String(e || '').trim(); return /^[^\s@<>"'()]+@[^\s@<>"'()]+\.[a-z]{2,}$/i.test(e) ? e : ''; };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var DATA, byId = {}, cy, hiddenGroups = {}, hiddenTypes = {}, current = null;
   // Phase 1
@@ -153,7 +156,7 @@
       f.appendChild(el('dt', null, label));
       var dd = el('dd', opts.mono ? 'mono' : null);
       if (value == null || value === '') { dd.className = 'empty'; dd.textContent = opts.empty || 'Not yet listed'; }
-      else if (opts.href) { var a = el('a', null, value); a.href = opts.href; a.target = '_blank'; a.rel = 'noopener'; dd.appendChild(a); }
+      else if (opts.href && safeUrl(opts.href)) { var a = el('a', null, value); a.href = safeUrl(opts.href); a.target = '_blank'; a.rel = 'noopener'; dd.appendChild(a); }
       else if (opts.node) dd.appendChild(value); else dd.textContent = value;
       f.appendChild(dd);
     };
@@ -169,7 +172,7 @@
     if (poc || n.poc_email || n.poc_phone) {
       var box = el('div');
       if (poc) box.appendChild(el('div', null, poc));
-      if (n.poc_email) { var m = el('a', null, n.poc_email); m.href = 'mailto:' + n.poc_email; box.appendChild(el('div')).appendChild(m); }
+      if (n.poc_email) { if (safeEmail(n.poc_email)) { var m = el('a', null, n.poc_email); m.href = 'mailto:' + safeEmail(n.poc_email); box.appendChild(el('div')).appendChild(m); } else box.appendChild(el('div', null, n.poc_email)); }
       if (n.poc_phone) box.appendChild(el('div', 'mono', n.poc_phone));
       add('POC', box, { node: true });
     } else add('POC', '', { empty: 'Not yet listed' });
@@ -282,7 +285,8 @@
   // ---------- Phase 1: org card sections ----------
   function proof(n, field) { return n.evidence && n.evidence[field]; }
   function srcLink(ev) {
-    var a = el('a', null, ev.state === 'verified' ? 'source ✓' : 'source'); a.href = ev.url; a.target = '_blank'; a.rel = 'noopener';
+    if (!safeUrl(ev.url)) return el('span', null, '');
+    var a = el('a', null, ev.state === 'verified' ? 'source ✓' : 'source'); a.href = safeUrl(ev.url); a.target = '_blank'; a.rel = 'noopener';
     a.title = (ev.quote ? '"' + ev.quote + '"\n' : '') + 'Checked ' + ev.checked + (ev.state === 'verified' ? ' · official page' : ' · not an official page');
     return a;
   }
@@ -318,9 +322,9 @@
       if (e.stages) { var k2 = el('span', 'kv'); k2.appendChild(el('b', null, 'Stages supported: ')); k2.appendChild(document.createTextNode(e.stages.map(cap1).join(', '))); g.appendChild(k2); }
       if (e.notes) g.appendChild(el('span', 'kv', e.notes));
       s2.appendChild(g);
-      if (e.intake) {
+      if (e.intake && safeUrl(e.intake[1])) {
         var it = el('div', 'intake'); it.appendChild(el('span', null, 'Start here: ' + e.intake[0]));
-        var a = el('a', null, 'Official page ↗'); a.href = e.intake[1]; a.target = '_blank'; a.rel = 'noopener'; it.appendChild(a); s2.appendChild(it);
+        var a = el('a', null, 'Official page ↗'); a.href = safeUrl(e.intake[1]); a.target = '_blank'; a.rel = 'noopener'; it.appendChild(a); s2.appendChild(it);
       }
       box.appendChild(s2);
     }
@@ -364,7 +368,7 @@
     ENGQ.forEach(function (q) { row(q[1], function (n) { return n.eng ? stBadge(n.eng[q[0]]) : 'Not researched yet'; }); });
     row('Who can engage', function (n) { return n.eng && n.eng.eligible ? n.eng.eligible.map(cap1).join(', ') : '–'; });
     row('Stages', function (n) { return n.eng && n.eng.stages ? n.eng.stages.map(cap1).join(', ') : '–'; });
-    row('Start here', function (n) { if (!(n.eng && n.eng.intake)) return '–'; var a = el('a', null, n.eng.intake[0] + ' ↗'); a.href = n.eng.intake[1]; a.target = '_blank'; a.rel = 'noopener'; return a; });
+    row('Start here', function (n) { if (!(n.eng && n.eng.intake && safeUrl(n.eng.intake[1]))) return '–'; var a = el('a', null, n.eng.intake[0] + ' ↗'); a.href = safeUrl(n.eng.intake[1]); a.target = '_blank'; a.rel = 'noopener'; return a; });
     grp('What they offer');
     CAPS.forEach(function (c) { row(c[1].replace('­', ''), function (n) { return n.caps ? stBadge(n.caps[c[0]]) : 'Not researched yet'; }); });
     t.appendChild(body);

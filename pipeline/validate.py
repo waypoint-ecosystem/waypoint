@@ -62,6 +62,22 @@ for fname, cols in [('engagement.csv', ['soldier_ideas', 'unsolicited', 'endorse
             if r[c] not in YNCU: errors.append(f'{fname} {r["org_id"]}: {c} must be Yes/No/Conditional/Unknown, not {r[c]!r}')
         if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{fname} {r["org_id"]}: source {r["source_id"]} missing')
 
+# Safety: no hidden code or script links anywhere in the published text
+TAG = re.compile(r'</?[a-zA-Z!]|javascript:|vbscript:|data:text/html|\bon[a-z]+\s*=', re.I)
+EMAIL = re.compile(r'^[^\s@<>"\'()]+@[^\s@<>"\'()]+\.[a-z]{2,}$', re.I)
+for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('display_names.csv', read('display_names.csv')),
+                    ('engagement.csv', read('engagement.csv')), ('domains.csv', read('domains.csv'))]:
+    for r in rows:
+        for k, v in r.items():
+            if v and TAG.search(v): errors.append(f'{fname} {r.get("id") or r.get("org_id")}: {k} contains code or a script link')
+            if k in ('description',) and v and len(v) > 2500: warns.append(f'{fname} {r.get("id")}: description is {len(v)} characters long')
+for o in orgs:
+    e = o.get('poc_email', '').strip()
+    if e and not EMAIL.match(e): errors.append(f'orgs.csv {o["id"]}: poc_email {e!r} is not an email address')
+for r in read('engagement.csv'):
+    u = r.get('intake_url', '').strip()
+    if u and not re.match(r'^https?://[^\s"<>]+$', u, re.I): errors.append(f'engagement.csv {r["org_id"]}: intake_url is not a web link')
+
 names = {}
 for o in orgs:
     w = o.get('website', '').strip()

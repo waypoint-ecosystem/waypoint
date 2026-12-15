@@ -1,0 +1,10 @@
+# Opens a PR when a GitHub Action used by the workflows has a newer (or security-fixed) release.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
