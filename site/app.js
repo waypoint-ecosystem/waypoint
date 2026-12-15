@@ -66,6 +66,7 @@
     document.body.classList.add('nodrawer');
     count('/', 'WayPoint map');
     openFromHash();
+    introZoom();
   }
 
   function inverse(rel) {
@@ -185,6 +186,17 @@
       if (!floatOn) { running = false; grabbed = -1; }
     });
     rb.addEventListener('click', function () { pinned.fill(0); grabbed = -1; mode = 'reset'; running = true; requestAnimationFrame(frame); });
+  }
+
+  // First load: start with the whole map small, then ease in to a closer view. Skipped for reduced motion and for links straight to an org;
+  // any touch, click or scroll on the map stops it where it is.
+  function introZoom() {
+    if (!floatWanted() || /^#\/org\//.test(location.hash)) return;
+    var all = cy.nodes(), z = cy.zoom(), small = window.innerWidth < 860;
+    cy.zoom(z * 0.55); cy.center(all);
+    var el_ = cy.container(), stop = function () { cy.stop(); ['mousedown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { el_.removeEventListener(e, stop); }); };
+    ['mousedown', 'wheel', 'touchstart', 'keydown'].forEach(function (e) { el_.addEventListener(e, stop, { passive: true }); });
+    cy.animate({ zoom: z * (small ? 1.2 : 1.5), center: { eles: all } }, { duration: 3200, easing: 'ease-out-cubic', complete: stop });
   }
 
   function fit() {

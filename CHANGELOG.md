@@ -1,5 +1,9 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Zoom-in intro on first load
+- Decision (owner): when the map first loads it starts zoomed out with the whole map small, then eases in to a closer view (about 3 seconds).
+- Skipped for reduced-motion settings and for links straight to an org. Any click, scroll, touch or key press on the map stops it where it is. Phone ends a little less close.
+
 ## 2026-12-15: Outside DoW filters on their own row
 - Decision (owner): the "Outside DoW" filters (Industry & consortia, Academia, State & regional, Allies) sit right under the branch filters instead of running across the map on the same row. Desktop only; phones keep the single swipeable row.
 - Decision (owner): Where to test, Funding, Transition and Facilities layer move into one **Resources** menu. Its label shows which one is on.
