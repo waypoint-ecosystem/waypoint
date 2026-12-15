@@ -1,5 +1,12 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Floating map (like the original Kumu map)
+- Decision (owner): the map should behave like the Kumu original: a round "moving globe" where you can click, hold and drag an org out of the way. Settle and stop (no constant drifting), and a dropped org stays where it is released.
+- Drag any org and the orgs it is linked to follow, as if the links were springs. Label boxes push each other apart, so labels still don't overlap. About 6 seconds after you let go everything is still and the animation stops.
+- New buttons next to the zoom controls: **Float on/off** (off locks the orgs, as before) and **Reset** (puts every org back in its original place). Float starts off for anyone whose device is set to reduce motion.
+- The built layout is now round (same scale in x and y) instead of stretched wide. The orgs with no connections sit in a row just under the map.
+- Checked in a headless browser: 0 overlapping labels at load and after a drag has settled; drop position kept; Reset returns every org to within 0.001 px; no console errors. Not yet tested on a real phone with touch.
+
 ## 2026-12-15: Map layout fix for orgs with no connections
 - Problem: after the connection review, DIANA and OrthoWorx had no connections left. The spring layout throws unconnected nodes to the far edges, and the map was scaled to fit them, so the other 345 orgs were squeezed into a narrow vertical column.
 - Fix: orgs with no connections are left out of the spring layout and placed in a row below the map. With none unconnected the layout is the same as before. The label-overlap check still passes (0 overlaps).

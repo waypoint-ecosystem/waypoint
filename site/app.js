@@ -79,7 +79,7 @@
     }).concat(DATA.edges.map(function (e) { return { group: 'edges', data: { id: e.id, source: e.source, target: e.target } }; }));
     cy = cytoscape({
       container: $('map'), elements: els, layout: { name: 'preset' },
-      minZoom: 0.08, maxZoom: 3, wheelSensitivity: 0.25, boxSelectionEnabled: false, autoungrabify: true,
+      minZoom: 0.08, maxZoom: 3, wheelSensitivity: 0.25, boxSelectionEnabled: false, autoungrabify: !floatWanted(),
       style: [
         { selector: 'node', style: {
           'background-color': 'data(color)', width: 'data(size)', height: 'data(size)',
@@ -97,9 +97,92 @@
         { selector: '.hidden', style: { display: 'none' } }
       ]
     });
+    initFloat();
     cy.on('tap', 'node', function (ev) { select(ev.target.id(), false); });
     cy.on('tap', function (ev) { if (ev.target === cy) clearSelection(); });
     fit();
+  }
+
+  // ---- floating map: drag an org and the orgs it is linked to follow; everything settles and stops ----
+  // Links act as springs that remember the layout's own distances. Label boxes push each other apart. Strength fades
+  // after you let go, and the loop stops once things are still. A dragged org stays where you drop it (Reset undoes that).
+  function floatWanted() { return !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function initFloat() {
+    var floatOn = floatWanted(), nodesArr = cy.nodes().toArray(), n = nodesArr.length, id = {};
+    var X = new Float64Array(n), Y = new Float64Array(n), OX = new Float64Array(n), OY = new Float64Array(n);
+    var HW = new Float64Array(n), HH = new Float64Array(n), OFF = new Float64Array(n), pinned = new Uint8Array(n), hid = new Uint8Array(n);
+    var links = [], alpha = 0, running = false, grabbed = -1, moved = false, mode = 'float', quiet = 0;
+    nodesArr.forEach(function (nd, i) {
+      var p = nd.position(), s = nd.data('size'), len = String(nd.data('label')).length * 7.4;
+      var w = Math.max(s, Math.min(len, 170)) + 18, h = s + 8 + Math.ceil(Math.max(len, 1) / 170) * 18 + 10;   // same box as the build's overlap check
+      id[nd.id()] = i; X[i] = OX[i] = p.x; Y[i] = OY[i] = p.y; HW[i] = w / 2; HH[i] = h / 2; OFF[i] = (h - s) / 2;
+    });
+    cy.edges().forEach(function (e) {
+      var a = id[e.data('source')], b = id[e.data('target')];
+      links.push(a, b, Math.hypot(X[a] - X[b], Y[a] - Y[b]));
+    });
+
+    function step() {
+      var i, j, l, dx, dy, d, f, ox, oy, a, b, wa, wb, ws, m, overlaps = 0, t;
+      for (i = 0; i < n; i++) hid[i] = nodesArr[i].hasClass('hidden') ? 1 : 0;
+      var k = 0.12 * alpha;
+      for (t = 0; t < 2; t++) {
+        if (k > 0.0005) for (l = 0; l < links.length; l += 3) {
+          a = links[l]; b = links[l + 1]; if (hid[a] || hid[b]) continue;
+          wa = pinned[a] ? 0 : 1; wb = pinned[b] ? 0 : 1; ws = wa + wb; if (!ws) continue;
+          dx = X[b] - X[a]; dy = Y[b] - Y[a]; d = Math.hypot(dx, dy) || 0.01; f = (d - links[l + 2]) / d * k;
+          X[a] += dx * f * wa / ws; Y[a] += dy * f * wa / ws; X[b] -= dx * f * wb / ws; Y[b] -= dy * f * wb / ws;
+        }
+        overlaps = 0;
+        for (i = 0; i < n; i++) {
+          if (hid[i]) continue;
+          for (j = i + 1; j < n; j++) {
+            if (hid[j]) continue;
+            dx = X[j] - X[i]; ox = HW[i] + HW[j] - Math.abs(dx); if (ox <= 0.5) continue;
+            dy = (Y[j] + OFF[j]) - (Y[i] + OFF[i]); oy = HH[i] + HH[j] - Math.abs(dy); if (oy <= 0.5) continue;
+            wa = pinned[i] ? 0 : 1; wb = pinned[j] ? 0 : 1; ws = wa + wb; if (!ws) continue;
+            overlaps++;
+            if (ox < oy) { m = (dx < 0 ? -1 : 1) * (ox + 0.5) * 0.5; X[i] -= m * wa / ws; X[j] += m * wb / ws; }
+            else { m = (dy < 0 ? -1 : 1) * (oy + 0.5) * 0.5; Y[i] -= m * wa / ws; Y[j] += m * wb / ws; }
+          }
+        }
+      }
+      return overlaps;
+    }
+    function apply() {
+      cy.batch(function () { for (var i = 0; i < n; i++) if (!pinned[i] || mode === 'reset') nodesArr[i].position({ x: X[i], y: Y[i] }); });
+    }
+    function frame() {
+      if (!running) return;
+      if (mode === 'reset') {
+        var far = 0;
+        for (var i = 0; i < n; i++) { X[i] += (OX[i] - X[i]) * 0.25; Y[i] += (OY[i] - Y[i]) * 0.25; far = Math.max(far, Math.abs(OX[i] - X[i]), Math.abs(OY[i] - Y[i])); }
+        if (far < 0.5) { X.set(OX); Y.set(OY); mode = 'float'; alpha = 0; running = false; }
+        apply(); if (running) requestAnimationFrame(frame); return;
+      }
+      var overlaps = step();
+      apply();
+      if (grabbed > -1) { alpha = 1; quiet = 0; } else { alpha *= 0.96; quiet++; }
+      if (grabbed < 0 && ((alpha < 0.02 && overlaps === 0) || quiet > 900)) { running = false; return; }
+      requestAnimationFrame(frame);
+    }
+    function kick(a) { alpha = Math.max(alpha, a || 1); quiet = 0; if (!running) { running = true; requestAnimationFrame(frame); } }
+
+    cy.on('grab', 'node', function (ev) { if (!floatOn) return; grabbed = id[ev.target.id()]; moved = false; });
+    cy.on('drag', 'node', function (ev) {
+      if (!floatOn) return; var i = id[ev.target.id()], p = ev.target.position();
+      X[i] = p.x; Y[i] = p.y; pinned[i] = 1; moved = true; mode = 'float'; kick(1);
+    });
+    cy.on('free', 'node', function () { if (grabbed < 0) return; grabbed = -1; if (moved) kick(0.8); });
+
+    var fb = $('zfloat'), rb = $('zreset');
+    function paint() { fb.setAttribute('aria-pressed', floatOn ? 'true' : 'false'); fb.textContent = floatOn ? 'Float on' : 'Float off'; }
+    paint();
+    fb.addEventListener('click', function () {
+      floatOn = !floatOn; cy.autoungrabify(!floatOn); paint();
+      if (!floatOn) { running = false; grabbed = -1; }
+    });
+    rb.addEventListener('click', function () { pinned.fill(0); grabbed = -1; mode = 'reset'; running = true; requestAnimationFrame(frame); });
   }
 
   function fit() {
