@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write   # lets the auto-merge step start the site deploy
 jobs:
   pull:
     runs-on: ubuntu-latest
@@ -20,6 +21,7 @@ jobs:
       - name: Check links, page changes and news feeds
         run: python pipeline/weekly_check.py
       - name: Open review pull request
+        id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
           branch: weekly-update
@@ -32,3 +34,11 @@ jobs:
             data/link_status.csv
             data/page_fingerprints.json
             reports/*.md
+      - name: Auto-merge routine weeks
+        # Merges on its own only when the PR touches nothing but link status, fingerprints and reports, and the week found
+        # no newly dead links, no renamed or moved pages and no possible new orgs. Otherwise it stays open for Ray.
+        if: steps.cpr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.cpr.outputs.pull-request-number }}
+        run: python pipeline/weekly_guard.py
