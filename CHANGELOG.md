@@ -1,5 +1,11 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Security hardening
+- Browser lockdown (Content Security Policy): the site only runs its own scripts and loads its own fonts, images and data. Nothing from other sites can run in the page.
+- Only real web links (http/https) and real email addresses become clickable. Anything else in the data shows as plain text.
+- All GitHub Actions are pinned to exact commit IDs, so a hijacked update to an outside Action can't run in WayPoint's workflows. Dependabot (`.github/dependabot.yml`) opens a weekly PR when a pinned Action has a new release.
+- `validate.py` stops a deploy if any published text holds HTML tags, script links (`javascript:`), event handlers, a malformed POC email, or a non-web intake link. Tested with a planted `<img onerror>`: the deploy was blocked.
+
 ## 2026-12-14: Updates show up right away on phones
 - Ray's iPhone kept showing the old layout after the phone fix went live. Every deploy now stamps the page's style and script links with that deploy's version, and the map data is always fetched fresh, so browsers can't keep showing an old copy.
 
