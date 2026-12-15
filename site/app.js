@@ -62,7 +62,7 @@
     $('meta').textContent = data.meta.orgs + ' orgs · ' + data.meta.connections + ' links · ' +
       (data.meta.last_pull ? 'last pull ' + data.meta.last_pull : 'updated ' + data.meta.built);
     (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
-    data.facilities = data.facilities || []; data.funding = data.funding || {}; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); initTest(); initFund();
+    data.facilities = data.facilities || []; data.funding = data.funding || {}; data.pathways = data.pathways || []; data.handoffs = data.handoffs || []; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); initTest(); initFund(); initTrans();
     document.body.classList.add('nodrawer');
     count('/', 'WayPoint map');
     openFromHash();
@@ -583,7 +583,7 @@
     $('t-q').addEventListener('input', function () { tf.q = this.value.trim().toLowerCase(); renderTest(true); });
     $('testbtn').addEventListener('click', function () {
       testOpen = $('testview').hidden; $('testview').hidden = !testOpen; this.setAttribute('aria-pressed', testOpen ? 'true' : 'false');
-      if (testOpen) { $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; $('listview').hidden = true; $('listbtn').setAttribute('aria-pressed', 'false'); $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTest(); }
+      if (testOpen) { $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false; $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; $('listview').hidden = true; $('listbtn').setAttribute('aria-pressed', 'false'); $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTest(); }
       else { if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer'); paintLayer(); }
     });
     $('testclose').addEventListener('click', function () { $('testbtn').click(); });
@@ -664,6 +664,7 @@
     $('fundbtn').addEventListener('click', function () {
       fundOpen = $('fundview').hidden; $('fundview').hidden = !fundOpen; this.setAttribute('aria-pressed', fundOpen ? 'true' : 'false');
       if (fundOpen) {
+        $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false;
         ['testview', 'listview'].forEach(function (id) { $(id).hidden = true; }); $('testbtn').setAttribute('aria-pressed', 'false'); $('listbtn').setAttribute('aria-pressed', 'false'); testOpen = false; paintLayer();
         $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderFund();
       } else if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer');
@@ -675,6 +676,54 @@
     if (!DATA.funding[n.id]) { box.hidden = true; return; }
     box.hidden = false; box.appendChild(el('h3', null, 'Funding'));
     var ul = el('ul', 'connlist'); ul.appendChild(fundCard(n.id, true)); box.appendChild(ul);
+  }
+
+  // ---------- Phase 4: transition ----------
+  var xs = { stage: '', q: '' }, transOpen = false;
+  function pathCard(pt, inCard) {
+    var o = byId[pt.org], li = el('li', 'fcard');
+    var nm = el('button', 'fname', pt.name); nm.type = 'button';
+    if (!inCard) nm.addEventListener('click', function () { transOpen = false; $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); select(pt.org, true); }); else nm.disabled = true;
+    li.appendChild(nm);
+    li.appendChild(el('div', 'fmeta', [inCard ? '' : (o ? o.label : ''), pt.from ? cap1(pt.from) + ' → ' + cap1(pt.to) : 'Stages not stated'].filter(Boolean).join(' · ')));
+    if (pt.desc) li.appendChild(el('p', 'fdesc', pt.desc));
+    var fs = el('div', 'fsrc'), st = FRESH[pt.state === 'verified' ? 'verified' : 'unverified'];
+    fs.appendChild(document.createTextNode(st[1] + (pt.checked ? ' ' + pt.checked : '') + ' · '));
+    if (pt.web && safeUrl(pt.web)) linkTo(fs, pt.web, 'Official page');
+    li.appendChild(fs); return li;
+  }
+  function handCard(h) {
+    var a = byId[h.from], b = byId[h.to], li = el('li', 'fcard');
+    var nm = el('button', 'fname', a.label + ' ' + h.type + ' ' + b.label); nm.type = 'button';
+    nm.addEventListener('click', function () { transOpen = false; $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); select(h.from, true); });
+    li.appendChild(nm); li.appendChild(el('div', 'fmeta', 'Hand-off shown on the map'));
+    return li;
+  }
+  function renderTrans() {
+    var ul = $('translist'); ul.textContent = '';
+    var q = xs.q, hit = function (t) { return !q || t.toLowerCase().indexOf(q) > -1; };
+    var ps = DATA.pathways.filter(function (p) { return byId[p.org] && (!xs.stage || p.from === xs.stage) && hit(p.name + ' ' + (p.desc || '') + ' ' + byId[p.org].label); })
+      .sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var hs = xs.stage ? [] : DATA.handoffs.filter(function (h) { return byId[h.from] && byId[h.to] && hit(byId[h.from].label + ' ' + byId[h.to].label + ' ' + h.type); });
+    $('transcount').textContent = (ps.length + hs.length) + ' shown';
+    if (ps.length) { ul.appendChild(el('li', 'fmeta', 'Routes')); ps.forEach(function (p) { ul.appendChild(pathCard(p, false)); }); }
+    if (hs.length) { ul.appendChild(el('li', 'fmeta', 'Hand-offs on the map')); hs.forEach(function (h) { ul.appendChild(handCard(h)); }); }
+    if (!ps.length && !hs.length) ul.appendChild(el('li', 'fcard', 'Nothing matches yet. Try another stage or clear the search. Orgs not researched yet are not listed.'));
+  }
+  function initTrans() {
+    var sc = {}; DATA.pathways.forEach(function (p) { if (p.from) sc[p.from] = (sc[p.from] || 0) + 1; });
+    fillSelect('x-stage', 'Stage', STAGES.filter(function (k) { return sc[k]; }).map(function (k) { return [k, cap1(k) + ' (' + sc[k] + ')']; }));
+    $('x-stage').addEventListener('change', function () { xs.stage = this.value; renderTrans(); });
+    $('x-q').addEventListener('input', function () { xs.q = this.value.trim().toLowerCase(); renderTrans(); });
+    $('transbtn').addEventListener('click', function () {
+      transOpen = $('transview').hidden; $('transview').hidden = !transOpen; this.setAttribute('aria-pressed', transOpen ? 'true' : 'false');
+      if (transOpen) {
+        ['testview', 'fundview', 'listview'].forEach(function (id) { $(id).hidden = true; });
+        ['testbtn', 'fundbtn', 'listbtn'].forEach(function (id) { $(id).setAttribute('aria-pressed', 'false'); }); testOpen = false; fundOpen = false; paintLayer();
+        $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTrans();
+      } else if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer');
+    });
+    $('transclose').addEventListener('click', function () { $('transbtn').click(); });
   }
 
   function search(q) {
@@ -717,7 +766,7 @@
     $('zout').addEventListener('click', function () { cy.zoom({ level: cy.zoom() / 1.3, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } }); });
     $('zfit').addEventListener('click', fit);
     $('listbtn').addEventListener('click', function () {
-      var open = $('listview').hidden; if (open) { $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; }
+      var open = $('listview').hidden; if (open) { $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false; $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; }
       $('listview').hidden = !open; this.setAttribute('aria-pressed', open ? 'true' : 'false');
       if (open) { $('drawer').hidden = true; document.body.classList.remove('nodrawer'); }
       else if (current) { $('drawer').hidden = false; } else document.body.classList.add('nodrawer');

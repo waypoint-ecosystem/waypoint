@@ -59,7 +59,7 @@ jobs:
           branch: backfill-phase3
           title: "Phase 3 backfill: funding programs, mechanisms and open-calls pages"
           commit-message: "Phase 3 backfill ${{ steps.date.outputs.today }}"
-          body-path: reports/backfill2-latest.md
+          body-path: reports/backfill3-latest.md
           labels: backfill
           add-paths: |
             data/programs.csv
@@ -67,4 +67,4 @@ jobs:
             data/opportunities.csv
             data/funding_research.csv
             data/sources.csv
-            reports/backfill2-latest.md
+            reports/backfill3-latest.md

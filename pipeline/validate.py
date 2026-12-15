@@ -20,11 +20,12 @@ errors, warns = [], []
 orgs, conns, srcs = read('orgs.csv'), read('connections.csv'), read('sources.csv')
 facs = read('facilities.csv')
 progs, mechs, opps = read('programs.csv'), read('mechanisms.csv'), read('opportunities.csv')
+paths = read('pathways.csv')
 records = {'org': {o['id'] for o in orgs}, 'connection': {c['id'] for c in conns}, 'facility': {f['id'] for f in facs},
-           'program': {r['id'] for r in progs}, 'mechanism': {r['id'] for r in mechs}, 'opportunity': {r['id'] for r in opps}}
+           'program': {r['id'] for r in progs}, 'mechanism': {r['id'] for r in mechs}, 'opportunity': {r['id'] for r in opps}, 'pathway': {r['id'] for r in paths}}
 
 allids = {}
-for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('sources.csv', srcs), ('facilities.csv', facs), ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps)]:
+for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('sources.csv', srcs), ('facilities.csv', facs), ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps), ('pathways.csv', paths)]:
     for r in rows:
         i = r.get('id', '')
         if not ID_RE.match(i): errors.append(f'{fname}: bad id {i!r}')
@@ -140,6 +141,21 @@ for r in opps:
     opp_orgs.add(r['org_id'])
     if not WEB.match(r['url']): errors.append(f'{tag}: url is not a web link')
     if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{tag}: source {r["source_id"]} missing')
+seen_p = set()
+for r in paths:
+    tag = f'pathways.csv {r["id"]}'
+    if r['org_id'] not in records['org']: errors.append(f'{tag}: org {r["org_id"]} does not exist')
+    if not r['name'].strip(): errors.append(f'{tag}: name is empty')
+    if (r['org_id'], r['name'].strip().lower()) in seen_p: errors.append(f'{tag}: {r["name"]!r} listed twice for the same org')
+    seen_p.add((r['org_id'], r['name'].strip().lower()))
+    for k in ('from_stage', 'to_stage'):
+        if r[k] and r[k] not in STAGES3: errors.append(f'{tag}: {k} {r[k]!r} not allowed')
+    if bool(r['from_stage']) != bool(r['to_stage']): errors.append(f'{tag}: from_stage and to_stage go together')
+    if r['from_stage'] and r['from_stage'] == r['to_stage']: errors.append(f'{tag}: from_stage and to_stage are the same')
+    if r['url'] and not WEB.match(r['url']): errors.append(f'{tag}: url is not a web link')
+    if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{tag}: source {r["source_id"]} missing')
+for r in read('transition_research.csv'):
+    if r['org_id'] not in records['org']: errors.append(f'transition_research.csv: org {r["org_id"]} does not exist')
 for r in read('funding_research.csv'):
     if r['org_id'] not in records['org']: errors.append(f'funding_research.csv: org {r["org_id"]} does not exist')
 
@@ -149,7 +165,7 @@ EMAIL = re.compile(r'^[^\s@<>"\'()]+@[^\s@<>"\'()]+\.[a-z]{2,}$', re.I)
 for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('display_names.csv', read('display_names.csv')),
                     ('engagement.csv', read('engagement.csv')), ('domains.csv', read('domains.csv')),
                     ('facilities.csv', facs), ('facility_tests.csv', read('facility_tests.csv')),
-                    ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps)]:
+                    ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps), ('pathways.csv', paths)]:
     for r in rows:
         for k, v in r.items():
             if v and TAG.search(v): errors.append(f'{fname} {r.get("id") or r.get("org_id") or r.get("facility_id")}: {k} contains code or a script link')

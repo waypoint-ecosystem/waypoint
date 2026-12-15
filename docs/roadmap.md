@@ -20,7 +20,7 @@
 | **1 Discovery** | domain taxonomy, org-to-domain tags, engagement fields, capability matrix, domain/stage/Soldier-ideas filters, compare view, daily Gemini backfill until filled | priority orgs have domains and engagement answers with sources |
 | **2 Resources** | facilities and test capabilities, access and request routes, a facilities layer on the map, Resources tab (**Where to test**, shipped 2026-12-15) | a user can find where to test a prototype |
 | **3 Funding** | programs, mechanisms, individual opportunities with status and deadlines, one Gemini pull per org, an open-calls link per org (not individual calls), Funding tab (built 2026-12-15; data fills in through the daily backfill) | open calls are separate from standing programs |
-| **4 Transition** | transition relationship types, pathways by stage, Transition tab | a user can see who takes it past prototype |
+| **4 Transition** | transition relationship types, pathways by stage, Transition tab (built 2026-12-15; data fills in through the daily backfill) | a user can see who takes it past prototype |
 | **5 Navigator** | guided intake, transparent ranked matching, next steps, PDF export; piloted on one domain first | the pilot domain gives sensible paths |
 | **6 Learn** | case studies, anonymous "where did you get stuck" form, aggregate trends | the first sourced case studies are live |
 

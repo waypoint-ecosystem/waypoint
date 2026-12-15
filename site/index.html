@@ -51,6 +51,7 @@
     <button type="button" class="pill" id="listbtn" aria-pressed="false">List view</button>
     <button type="button" class="pill" id="testbtn" aria-pressed="false">Where to test</button>
     <button type="button" class="pill" id="fundbtn" aria-pressed="false">Funding</button>
+    <button type="button" class="pill" id="transbtn" aria-pressed="false">Transition</button>
     <button type="button" class="pill" id="facbtn" aria-pressed="false" title="Ring the orgs that run a lab, range, test site or makerspace">Facilities layer</button>
   </div>
 </div>
@@ -115,6 +116,17 @@
     <label class="sr" for="f-calls">Open calls</label><select id="f-calls"></select>
   </div>
   <ul id="fundlist" class="testitems"></ul>
+</section>
+
+<section id="transview" class="listview testview card" aria-label="Transition" hidden>
+  <div class="listhead"><h2 class="cardtitle">Transition <span class="count" id="transcount"></span></h2>
+  <button type="button" class="iconbtn" id="transclose" aria-label="Close transition">✕</button></div>
+  <p class="testlead">Who takes your work past the stage you are at. Pick your stage to see routes that start there, plus hand-offs already shown on the map.</p>
+  <div class="testfilters">
+    <label class="sr" for="x-stage">Where are you now</label><select id="x-stage"></select>
+    <label class="sr" for="x-q">Search routes</label><input id="x-q" type="search" autocomplete="off" placeholder="Search routes and orgs">
+  </div>
+  <ul id="translist" class="testitems"></ul>
 </section>
 
 <div class="tray card" id="tray" hidden>

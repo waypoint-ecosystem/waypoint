@@ -96,3 +96,13 @@ One Gemini pull per org returns all of that org's funding facts together. Open c
 **funding_research.csv**: `org_id`, `programs_found`, `researched`. Which orgs have been checked, so the daily backfill knows what is left.
 
 Every value has a `sources.csv` row (record_type `program`, `mechanism` or `opportunity`) with the page quote. A value with no proof is left blank (Unknown), never turned into No.
+
+## Phase 4 files (transition)
+
+One Gemini pull per org returns the routes that org offers for taking work past its current stage. Hand-offs between orgs stay in `connections.csv` (types transitions to, acquires, fields, sustains, feeds into).
+
+**pathways.csv** (`path-` IDs): `id`, `name`, `org_id`, `from_stage`, `to_stage` (both from the stage list, or both blank), `description` (30 words max), `url`, `source_id`, `researched`, `review_notes`. Stages are blank unless they have their own quote on the page.
+
+**transition_research.csv**: `org_id`, `pathways_found`, `researched`. Tracks which orgs were checked, so the daily backfill knows what is left.
+
+Every value has a `sources.csv` row (record_type `pathway`) with the page quote. No proof means blank (Unknown), never No.

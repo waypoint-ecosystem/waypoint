@@ -130,6 +130,19 @@ for r in rd('opportunities.csv'):
     st, ck = fsrc(r['source_id'])
     FUND.setdefault(r['org_id'], {})['calls'] = {'label': r['label'], 'url': r['url'], 'state': st, 'checked': ck}
 
+# Phase 4: transition pathways, and the hand-off links already on the map
+PATHS = []
+for r in rd('pathways.csv'):
+    if r['org_id'] not in OIDS: continue
+    st, ck = fsrc(r['source_id'])
+    PATHS.append({k: v for k, v in {'id': r['id'], 'name': r['name'], 'org': r['org_id'], 'from': r['from_stage'], 'to': r['to_stage'], 'desc': r['description'],
+                                    'web': webonly(r['url']), 'state': st, 'checked': ck}.items() if v})
+TTYPES = {'transitions to', 'acquires', 'fields', 'sustains', 'feeds into'}
+HANDOFFS = [{'id': c['id'], 'from': c['from_id'], 'to': c['to_id'], 'type': c['relationship_type']} for c in rd('connections.csv')
+            if c['relationship_type'] in TTYPES and c['from_id'] in OIDS and c['to_id'] in OIDS]
+PCOUNT = {}
+for p_ in PATHS: PCOUNT[p_['org']] = PCOUNT.get(p_['org'], 0) + 1
+
 nodes = []
 for o in orgs:
     x, y = pos[o['id']]
@@ -150,5 +163,6 @@ meta = {'built': today.isoformat(), 'orgs': len(nodes), 'connections': len(edges
 meta['researched'] = len(ENG)
 meta['facilities'] = len(facilities)
 meta['funding'] = len(FUND)
-json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges, 'facilities': facilities, 'funding': FUND}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
+meta['pathways'] = len(PATHS)
+json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges, 'facilities': facilities, 'funding': FUND, 'pathways': PATHS, 'handoffs': HANDOFFS}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
 print(meta, os.path.getsize(OUT + 'waypoint.json'))
