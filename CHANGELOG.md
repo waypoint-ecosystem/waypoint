@@ -1,5 +1,8 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Filter menus fit the screen
+- The Domain, Stage, Soldier-ideas and Type menus now stop above the bottom of the screen and scroll inside, instead of running off the page on shorter screens (Ray had to zoom out to 90% to reach the bottom).
+
 ## 2026-12-14: Project email signature
 - Signature for waypoint.ecosystem@gmail.com: logo, "WayPoint / Innovation ecosystem map", site link and "Suggest an edit" link. Kept minimal by Ray's call: no personal name, no "DoW", no CUI or independence lines. The HTML is in `brand/email-signature.html`, and the logo is served from the site at `assets/email/waypoint-signature-logo.png`, so Gmail can load it by link.
 
