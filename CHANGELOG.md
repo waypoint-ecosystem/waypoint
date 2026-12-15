@@ -1,5 +1,11 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Phase 2 data cleanup
+- Decision (owner): fix the questionable Phase 2 facility rows now.
+- Removed Scranton and Iowa Army Ammunition Plants: the cited page was the generic army.mil home page with no facility or test information. Their domain tags and source rows went with them. 91 facilities remain.
+- Retyped from "other" using each row's own description: UMass Lowell FDC, HQ FDC, Defense FDC, NextFab and America Makes facility to makerspace; SKYDOME, Autonomous Systems Development Facility and PEARL Microgrid to test site; Lincoln Laboratory Supercomputing Center to lab.
+- Flagged in `review_notes` for a page recheck: CIRPAS and Advanced Manufacturing Center (identical descriptions under one org), the two NCAMS rows (same name under two orgs), and the Doolittle Institute row (kept as its own collaboration space).
+
 ## 2026-12-15: Phase 2 part 2, Where to test and the facilities layer
 - Decision (owner): finish Phase 2 now. Data and research were merged earlier (facilities, test capabilities, domains).
 - New **Where to test** panel (button next to List view): 93 facilities with test type, who can use it, access (Yes, Conditional, No, or "Access not stated"), constraints, request link, location, and a Verified or Unverified badge with the date and a link to the official page. Filters: search, test type, domain, facility type, access. Orgs whose facilities match are ringed on the map and the map zooms to them.
