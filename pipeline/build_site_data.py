@@ -36,7 +36,7 @@ P = np.array([pos[i] for i in ids]); P = (P - P.min(0)) / (P.max(0) - P.min(0)) 
 cy = P[:, 1] + (h - size) / 2                                   # label sits under the node: centre the box lower
 B = np.stack([P[:, 0], cy], 1)
 B += np.random.default_rng(3).normal(0, 2, B.shape)
-for _ in range(3000):
+for _ in range(12000):
     dx = B[:, None, 0] - B[None, :, 0]; dy = B[:, None, 1] - B[None, :, 1]
     ox = (w[:, None] + w[None, :]) / 2 - np.abs(dx); oy = (h[:, None] + h[None, :]) / 2 - np.abs(dy)
     np.fill_diagonal(ox, -1)
