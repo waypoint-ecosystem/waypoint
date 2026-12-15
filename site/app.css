@@ -28,7 +28,8 @@ a{color:var(--accent)}
 .results li[aria-selected="true"],.results li:hover{background:var(--accent-soft)}
 .results .r-name{color:var(--ink-heading);font-weight:600}
 .results .r-sub{font-size:12px;color:var(--ink-muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-direction:column;gap:8px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
 .chip,.pill,.typefilter summary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:var(--radius-standard);background:var(--surface-raised);box-shadow:var(--shadow-subtle);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .chiplabel{display:inline-flex;align-items:center;height:36px;padding:0 2px 0 6px;font-family:var(--font-ibmplex-mono,monospace);font-size:11px;letter-spacing:.04em;color:var(--ink-muted)}
 .chip .dot{width:10px;height:10px;border-radius:50%}
@@ -133,7 +134,8 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
   .topleft{top:12px;left:12px;right:12px;max-width:none}
   .brandbar{width:auto;gap:10px;padding:8px 10px}
   .wordmark{display:none}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chiprow{display:contents}
   .drawer,.listview{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:62vh}
   .zoom,body.nodrawer .zoom{right:12px;bottom:76px}
   body:not(.nodrawer) .zoom{display:none}

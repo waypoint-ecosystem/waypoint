@@ -1,5 +1,8 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Outside DoW filters on their own row
+- Decision (owner): the "Outside DoW" filters (Industry & consortia, Academia, State & regional, Allies) sit right under the branch filters instead of running across the map on the same row. Desktop only; phones keep the single swipeable row.
+
 ## 2026-12-15: Phase 4 Transition
 - Decision (owner): build order is 4, then 5, then 6, as separate PRs. The Navigator pilot (Communications) waits until the Funding and Transition data has landed.
 - New data files `pathways.csv` and `transition_research.csv`, validator checks, schema section, `path-` IDs, and `sources.csv` rows for every value. Same quote rule: no quote on the page means blank.
