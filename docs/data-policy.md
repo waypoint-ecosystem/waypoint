@@ -8,7 +8,7 @@
 
 **Never submit CUI.** The suggestion forms are public. They warn against submitting classified information, CUI, FOUO, internal briefings or private contact details. A submission containing any of these is deleted, not published.
 
-**Corrections and removals.** Anyone can suggest a fix or a removal through the Google Form or a GitHub issue. Ray reviews every change before it goes live, and git history is the audit trail.
+**Corrections and removals.** Anyone can suggest a fix or a removal through the Google Form or a GitHub issue. The owner reviews every change before it goes live, and git history is the audit trail.
 
 **Automation.** The weekly and monthly jobs open pull requests. They flag dead links, changed pages and new information for review. They never mark a claim verified by themselves, and they never publish without a merge (routine link-status weeks are the only auto-merge).
 

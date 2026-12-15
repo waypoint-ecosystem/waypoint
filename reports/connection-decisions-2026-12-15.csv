@@ -54,3 +54,8 @@ review_row,connection_id,action,before (from | type | to),after (from | type | t
 64,conn-VcwJ4HsK,reverse,Undersea Technology Innovation Consortium (UTIC) | partners with | Advanced Technology International (ATI),Advanced Technology International (ATI) | runs | Undersea Technology Innovation Consortium (UTIC)
 65,conn-iOneMzci,remove,Wright Brothers Institute | partners with | NSWC Crane,
 39,conn-fr9Khuc6,add,,Advanced Technology International (ATI) | runs | Aviation & Missile Technology Consortium
+20,conn-Gx5QbOpu,reverse,Supply Chain Consortium Initiative (SCCI) | partners with | SOSSEC,SOSSEC | runs | Supply Chain Consortium Initiative (SCCI)
+44,conn-wjcPGvkL,reverse,Geophysical Detection of Nuclear Proliferation | partners with | DASD(TRAC),DASD(TRAC) | sponsors | Geophysical Detection of Nuclear Proliferation
+18,conn-zF1cJwSN,remove,Naval Aviation Systems Consortium (NASC) | partners with | Consortium Management Group (CMG),
+51,conn-13M0WAXN,remove,Joint Rapid Acquisition Cell | partners with | USD(R&E),
+18,conn-dlFcbYXu,add,,Advanced Technology International (ATI) | runs | Naval Aviation Systems Consortium (NASC)

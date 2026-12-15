@@ -1,14 +1,14 @@
 id,label,group,connections,verified,missing,no_poc,link_status,unproven_fields,priority
 elem-lGNogSqJ,DCTO(S&T),OSD / Joint,27,no,,yes,ok,8,59
-elem-f60zqgHN,Secretary of Defense,OSD / Joint,21,no,location,yes,blocked-403,7,50
-elem-bPZYPUAw,USD(R&E),OSD / Joint,21,no,location,yes,ok,8,50
 elem-kJLXLkDO,Air Force Research Laboratory,Air Force / Space Force,22,no,,yes,blocked-403,16,49
+elem-f60zqgHN,Secretary of Defense,OSD / Joint,20,no,location,yes,blocked-403,7,48
+elem-bPZYPUAw,USD(R&E),OSD / Joint,20,no,location,yes,ok,8,48
 elem-1TB0YM9D,Navy,Navy / USMC,19,no,location,yes,blocked-403,8,46
-elem-1F6J2inO,NSWC Crane,Navy / USMC,18,no,,yes,blocked-403,9,41
 elem-q9D9K7Gt,Air Force Chief Software Office,Air Force / Space Force,17,no,,yes,unreachable,11,39
 elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),Navy / USMC,17,no,,yes,blocked-403,9,39
+elem-5GuTKj9Z,Advanced Technology International,Industry & consortia,17,yes,parent_org,yes,ok,8,39
 elem-alLKsSbt,U.S. Army,Army,16,yes,location,yes,ok,8,37
-elem-5GuTKj9Z,Advanced Technology International,Industry & consortia,15,yes,parent_org,yes,ok,8,35
+elem-1F6J2inO,NSWC Crane,Navy / USMC,16,no,,yes,blocked-403,9,37
 elem-q5h3m6s9,USD(A&S),OSD / Joint,13,no,location,yes,unreachable,8,34
 elem-mjriOCXD,U.S. Air Force,Air Force / Space Force,11,yes,location,yes,blocked-403,8,27
 elem-lqtLqHs1,ManTech,OSD / Joint,11,no,,yes,blocked-403,13,27
@@ -22,7 +22,6 @@ elem-88urSkc0,DefenseWERX,OSD / Joint,7,no,,yes,ok,8,19
 elem-Me907mta,Dimension Mill,State & regional,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-6lWGCYJc,Indiana University,Academia,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-TD9SL86J,Ivy Tech Bloomington,Academia,1,no,website; description; parent_org; location,yes,not checked,2,19
-elem-K27GjfXG,OrthoWorx,State & regional,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-VqdPTVMA,Purdue University,Academia,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-KZeh2tXJ,Radius Indiana,State & regional,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-Hpi3aBXk,State of Indiana,State & regional,1,no,website; description; parent_org; location,yes,not checked,2,19
@@ -33,6 +32,7 @@ elem-h5gbt51R,Space Force,Air Force / Space Force,5,no,location,yes,blocked-403,
 elem-7GVzZV9B,Naval Air Warfare Center Aircraft,Navy / USMC,6,no,,yes,ok,9,17
 elem-gXKLeXoT,Naval Postgraduate School,Navy / USMC,6,no,,yes,ok,9,17
 elem-DkSjhKFu,NavalX,Navy / USMC,6,no,,yes,ok,8,17
+elem-K27GjfXG,OrthoWorx,State & regional,0,no,website; description; parent_org; location,yes,not checked,2,17
 elem-Lku0DJPT,Air Force Life Cycle Management Center,Air Force / Space Force,7,yes,,yes,blocked-403,9,16
 elem-24iYp8Rn,Air Force Strategic Development Planning,Air Force / Space Force,1,no,website; description; location,yes,unreachable,6,16
 elem-i73fMCKH,Army Futures Command,Army,8,yes,,,gone,15,16
@@ -43,7 +43,7 @@ elem-cFw8cPhL,Marine Corps,Navy / USMC,5,yes,location,yes,blocked-403,7,15
 elem-1etp19Up,Defense Logistics Agency,OSD / Joint,5,no,,yes,blocked-403,9,15
 elem-Z9JaKLus,Miltech,OSD / Joint,5,no,,yes,ok,9,15
 elem-0ThQmeBW,Air Force Materiel Command,Air Force / Space Force,6,yes,,yes,blocked-403,9,14
-elem-6hOW3eZy,Rouge Blue,Air Force / Space Force,4,no,,yes,unreachable,9,13
+elem-6hOW3eZy,Rogue Blue,Air Force / Space Force,4,no,,yes,unreachable,9,13
 elem-21ny1L71,Cyber Command,OSD / Joint,4,no,,yes,blocked-403,9,13
 elem-T2qBYtK3,STRATCOM,OSD / Joint,4,no,,yes,blocked-403,9,13
 elem-JXm8Y7QA,Joint Staff,OSD / Joint,4,no,,yes,blocked-403,8,13
@@ -70,7 +70,6 @@ elem-EV5GPi5Q,S2MARTS,Navy / USMC,3,no,,yes,ok,10,11
 elem-zodyxQd5,AFRL New Mexico Tech Engagement Office,Air Force / Space Force,3,no,,yes,gone,9,11
 elem-IGr6ryQt,NewSpace New Mexico,Air Force / Space Force,3,no,,yes,ok,15,11
 elem-mVdpDbo0,Systems Engineering Research Center,OSD / Joint,3,no,,yes,ok,9,11
-elem-EDHWTHRp,CMG Networks,Industry & consortia,4,yes,parent_org,,ok,9,11
 elem-xVUd6dlS,Center for Rapid Innovation,Air Force / Space Force,1,no,website,yes,unreachable,8,10
 elem-87sZhWC1,"Army Acquisition, Logistics & Technology",Army,5,yes,,,ok,9,10
 elem-29Z5N7A9,CENTCOM Innovation Cell,OSD / Joint,1,no,website,yes,unreachable,8,10
@@ -94,7 +93,6 @@ elem-yYbpgwdm,MGMWERX,Air Force / Space Force,2,no,,yes,ok,8,9
 elem-rINDh2qn,Purdue Foundry,Air Force / Space Force,2,no,,yes,ok,8,9
 elem-XBBFOJOw,RAND Project Air Force,Air Force / Space Force,2,no,,yes,blocked-403,10,9
 elem-K7e2OHhh,Supply Chain Consortium,Air Force / Space Force,2,no,,yes,ok,9,9
-elem-fiqdFeSQ,Wright Brothers Institute,Air Force / Space Force,2,no,,yes,gone,10,9
 elem-gX08uq5d,DEVCOM Aviation and Missile Center,Army,2,no,,yes,blocked-403,9,9
 elem-xMXumdEc,DEVCOM Chemical Biological Center,Army,2,no,,yes,unreachable,9,9
 elem-Q7xSbv8s,DEVCOM C5ISR Center,Army,2,no,,yes,unreachable,9,9
@@ -170,7 +168,6 @@ elem-qsmpRFBC,OASD(NCB),OSD / Joint,2,no,,yes,unreachable,10,9
 elem-hbfMMz8x,Office of Small Business Programs,OSD / Joint,2,no,,yes,blocked-403,10,9
 elem-AL96dPRU,Vertical Lift Consortium (VLC),OSD / Joint,2,no,,yes,ok,10,9
 elem-8EuCJFrk,Applied Research Laboratory for Intelligence and Security,OSD / Joint,2,no,,yes,ok,9,9
-elem-ccPy73sX,Defense Counterintelligence and Security Agency,OSD / Joint,2,no,,yes,blocked-403,8,9
 elem-8dS0VbVR,NGA Consortium,OSD / Joint,2,no,,yes,ok,10,9
 elem-uwo9jvry,National Reconnaissance Office,OSD / Joint,2,no,,yes,blocked-403,9,9
 elem-RpUOr9A8,DARPA,OSD / Joint,2,no,,yes,ok,9,9
@@ -208,6 +205,7 @@ elem-9Kyelx37,TRON,Air Force / Space Force,1,no,,yes,unreachable,9,7
 elem-MjpOiHgQ,Tesseract,Air Force / Space Force,1,no,,yes,unreachable,9,7
 elem-t0wR0AAf,Academic Partnership Engagement Experiment,Air Force / Space Force,1,no,,yes,ok,8,7
 elem-xI9g9nmK,The Griffiss Institute,Air Force / Space Force,1,no,,yes,ok,9,7
+elem-fiqdFeSQ,Wright Brothers Institute,Air Force / Space Force,1,no,,yes,gone,10,7
 elem-peIf8PqR,DEVCOM Analysis Center,Army,1,no,,yes,gone,11,7
 elem-J2OQm0jG,DEVCOM Armaments Center,Army,1,no,,yes,unreachable,13,7
 elem-wpZA1HGn,DEVCOM Soldier Center,Army,1,no,,yes,unreachable,9,7
@@ -224,7 +222,6 @@ elem-DG2WFgkL,Joint Warfare Analysis Center,OSD / Joint,1,no,,yes,blocked-403,8,
 elem-hyjjbtiW,SOCOM Science and Technology,OSD / Joint,1,no,,yes,ok,9,7
 elem-249Vouqu,"SOF Acquisition, Technology & Logistics",OSD / Joint,1,no,,yes,ok,9,7
 elem-m13VKyjj,TRANSCOM Research & Development,OSD / Joint,1,no,,yes,unreachable,20,7
-elem-7rormn0X,NATO DIANA,Allies,1,yes,parent_org,yes,ok,8,7
 elem-s7GF9Awl,Additive Manufacturing Tech Hub,OSD / Joint,1,no,,yes,gone,9,7
 elem-wt2sXXsV,Army Guard Business Transformation,OSD / Joint,1,no,,yes,unreachable,8,7
 elem-ZII4eiNn,Corsair Ranch,OSD / Joint,1,no,,yes,gone,9,7
@@ -276,10 +273,10 @@ elem-A8hRBycG,The Catalyst Accelerator,Air Force / Space Force,1,no,,yes,ok,9,7
 elem-GlkUjCYB,APEX Accelerators,OSD / Joint,1,no,,yes,ok,10,7
 elem-ryO5LjRq,DLA J68 Research & Development,OSD / Joint,1,no,,yes,blocked-403,15,7
 elem-9vNFrJhE,Defense Microelectronics Activity,OSD / Joint,1,no,,yes,unreachable,9,7
-elem-3rdD5iS3,Joint Rapid Acquisition Cell,OSD / Joint,1,no,,yes,unreachable,15,7
 elem-jFWFv3Qs,Office of Acquisition Enablers,OSD / Joint,1,no,,yes,unreachable,8,7
 elem-xfBkZ5ZB,NRO CASTLE,OSD / Joint,1,no,,yes,blocked-403,12,7
 elem-I7aBizi1,NSA Cybersecurity Directorate,OSD / Joint,1,no,,yes,blocked-403,11,7
+elem-ccPy73sX,Defense Counterintelligence and Security Agency,OSD / Joint,1,no,,yes,blocked-403,8,7
 elem-wvAtHNno,Defense Intelligence Agency (DIA),OSD / Joint,1,no,,yes,blocked-403,9,7
 elem-zQX3x2C2,Laboratory for Analytic Sciences,OSD / Joint,1,no,,yes,ok,10,7
 elem-nqlpMKNh,Laboratory for Physical Sciences,OSD / Joint,1,no,,yes,ok,9,7
@@ -312,14 +309,16 @@ elem-VUQrZ2uV,Office of Strategic Capital (OSC),OSD / Joint,1,no,,yes,ok,9,7
 elem-5qnERmZw,RDER,OSD / Joint,1,no,,yes,gone,18,7
 elem-5DNOLRNc,Software Engineering Institute,OSD / Joint,1,no,,yes,ok,9,7
 elem-vI4tAt1H,Test Resource Management Center,OSD / Joint,1,no,,yes,ok,8,7
+elem-EDHWTHRp,CMG Networks,Industry & consortia,2,yes,parent_org,,ok,9,7
 elem-ay1VHYxv,SAE Industry Technologies Consortia,Industry & consortia,1,yes,parent_org,yes,ok,7,7
 elem-R1aSGzrR,Propulsion Consortium Initiative,Air Force / Space Force,2,yes,,yes,ok,9,6
 elem-vcNmU7Em,AFWERX,Air Force / Space Force,3,yes,,,ok,10,6
 elem-gAq0iGIL,Aerospace Corporation,Air Force / Space Force,2,yes,,yes,blocked-403,9,6
 elem-9RpNk24e,Aviation & Missile Technology Consortium,Army,2,yes,,yes,ok,10,6
-elem-83YVkIhI,C5 Consortium,Army,3,yes,,,ok,16,6
 elem-ssZmynZY,Cyber Fusion Innovation Center,OSD / Joint,2,yes,,yes,ok,9,6
 elem-QRP0hRyp,U.S. European Command,OSD / Joint,2,yes,,yes,blocked-403,9,6
+elem-7rormn0X,NATO DIANA,Allies,0,yes,parent_org,yes,ok,8,5
+elem-3rdD5iS3,Joint Rapid Acquisition Cell,OSD / Joint,0,no,,yes,unreachable,15,5
 elem-bHtUXzfb,AFLCMC Consortium Initiative,Air Force / Space Force,2,yes,,,ok,10,4
 elem-Lgfks3Ag,AFRL OTAFI,Air Force / Space Force,2,yes,,,ok,8,4
 elem-gY1MuWoW,AFRL Open Systems Acquisition Initiative,Air Force / Space Force,2,yes,,,ok,10,4
@@ -327,6 +326,7 @@ elem-fTXcEzwq,Air Force Concept Development,Air Force / Space Force,1,yes,,yes,b
 elem-OfDk3jXT,xTech,Army,1,yes,,yes,ok,9,4
 elem-EKhrs313,Army SBIR/STTR,Army,1,yes,,yes,ok,9,4
 elem-GUynP0wf,AI Integration Center,Army,1,yes,,yes,gone,14,4
+elem-83YVkIhI,C5 Consortium,Army,2,yes,,,ok,16,4
 elem-3Yir50LX,"Energy, Environment & Demilitarization Consortium",Army,2,yes,,,ok,14,4
 elem-UPs3ahUi,Cornerstone Consortium,Army,1,yes,,yes,unreachable,13,4
 elem-ljpCcqHK,Cyberspace Operations Agreement,Army,2,yes,,,ok,10,4

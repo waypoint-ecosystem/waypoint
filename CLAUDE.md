@@ -2,7 +2,7 @@
 
 WayPoint is a free, public, community-maintained map of the DoW innovation ecosystem. It rebuilds the 2023 Kumu "Innovation Ecosystem" map by Zoic Labs, which kept going out of date. It answers one question for Soldiers, units, innovation centers, researchers and small businesses: *"I have a problem, idea or prototype. Who can help, and how do I reach them?"*
 
-It is an independent project. It is not an official Army, MIC or DoW product. This file is built from the project brief. If this file disagrees with the repo, trust the repo: `CHANGELOG.md` is the running decisions log, and `docs/roadmap.md` and `docs/schema.md` describe the plan and the data.
+It is an independent project. It is not an official Army or DoW product. This file is built from the project brief. If this file disagrees with the repo, trust the repo: `CHANGELOG.md` is the running decisions log, and `docs/roadmap.md` and `docs/schema.md` describe the plan and the data.
 
 ## Ground rules (decided by the owner)
 
@@ -63,7 +63,7 @@ Phases 0–6 are in `docs/roadmap.md`: Foundation and Discovery (live), then Res
 - **Batch every question** into one message. Never drip-feed.
 - **Plan before build:** start with "Let's plan this out" plus one batched list of what's needed, then build once.
 - **Flag "checkmark-able" points** before delivering anything big.
-- **Check and recheck** before calling anything done. The standard is "would the owner put his name on it": no overlaps, no wrong data.
+- **Check and recheck** before calling anything done. The standard is "would the owner put their name on it": no overlaps, no wrong data.
 - **Don't placate.** When something breaks, give the direct cause and the fix. No apologies or promises.
 - **Don't suggest resting or wrapping up.** The owner decides when to stop.
 - **Research:** use official docs and real user feedback, and label which is which.

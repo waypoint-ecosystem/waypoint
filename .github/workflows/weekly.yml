@@ -39,7 +39,7 @@ jobs:
             reports/audit-queue.csv
       - name: Auto-merge routine weeks
         # Merges on its own only when the PR touches nothing but link status, fingerprints and reports, and the week found
-        # no newly dead links, no renamed or moved pages and no possible new orgs. Otherwise it stays open for Ray.
+        # no newly dead links, no renamed or moved pages and no possible new orgs. Otherwise it stays open for the owner.
         if: steps.cpr.outputs.pull-request-number
         env:
           GH_TOKEN: ${{ github.token }}

@@ -27,7 +27,7 @@ pos = nx.spring_layout(G.subgraph([n for n in G if n not in iso_ids]), k=1.6 / m
 import numpy as np
 ids = [o['id'] for o in orgs]
 deg = np.array([G.degree(i) for i in ids], dtype=float)
-size = 14 + 46 * np.sqrt(deg / max(deg.max(), 1))              # same formula as site/app.js
+size = 14 + 46 * np.sqrt(np.where(deg == 0, deg.max(), deg) / max(deg.max(), 1))   # same formula as site/app.js; unconnected orgs are drawn at hub size so they are not overlooked
 DISPLAY = {r['id']: r['display_name'].strip() for r in csv.DictReader(open(D + 'display_names.csv', encoding='utf-8-sig'))} if os.path.exists(D + 'display_names.csv') else {}
 def label_of(o): return DISPLAY.get(o['id']) or o['name'].strip()
 CHAR, WRAP, LINE = 7.4, 170.0, 18.0                             # px per character, label wrap width, line height

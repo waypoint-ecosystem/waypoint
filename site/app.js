@@ -75,7 +75,7 @@
   function buildGraph() {
     var maxDeg = Math.max.apply(null, DATA.nodes.map(function (n) { return n.deg; }));
     var els = DATA.nodes.map(function (n) {
-      return { group: 'nodes', data: { id: n.id, label: n.label, color: COLOR[n.group], size: 14 + 46 * Math.sqrt(n.deg / maxDeg), big: n.deg >= 8 ? 1 : 0 }, position: { x: n.x, y: n.y } };
+      return { group: 'nodes', data: { id: n.id, label: n.label, color: COLOR[n.group], size: 14 + 46 * Math.sqrt((n.deg === 0 ? maxDeg : n.deg) / maxDeg), big: (n.deg === 0 || n.deg >= 8) ? 1 : 0 }, position: { x: n.x, y: n.y } };
     }).concat(DATA.edges.map(function (e) { return { group: 'edges', data: { id: e.id, source: e.source, target: e.target } }; }));
     cy = cytoscape({
       container: $('map'), elements: els, layout: { name: 'preset' },

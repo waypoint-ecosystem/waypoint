@@ -104,7 +104,7 @@ Done on GitHub by Google Gemini (`gemini-3.5-flash-lite`) from the saved batch o
 - Radius Indiana → **Radius Indiana**
 - Geophysical Detection of Nuclear Proliferation → **Geophysical Detection**
 
-## (c) Needs Ray's judgment
+## (c) Needs the owner's judgment
 
 **Renames, mergers, moves:**
 

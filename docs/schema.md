@@ -47,7 +47,7 @@ All data lives in `data/` as CSV files (UTF-8). Every file is plain enough to op
 | confidence | high · medium · low (blank allowed) |
 | notes | anything a reviewer needs |
 
-A claim can have several source rows. The best state wins. Every Kumu-era claim starts as `unverified`, except the 111 untyped Kumu links, which are `inferred`. Only a real page check, by the monthly review or by Ray, can move a claim to `verified`. Automation never does it on its own.
+A claim can have several source rows. The best state wins. Every Kumu-era claim starts as `unverified`, except the 111 untyped Kumu links, which are `inferred`. Only a real page check, by the monthly review or by the owner, can move a claim to `verified`. Automation never does it on its own.
 
 ## Phase 1 files (live)
 

@@ -10,7 +10,6 @@ conn-0lwpNkMb,elem-OfDk3jXT,Army Expeditionary Technology Search,elem-87sZhWC1,"
 conn-0oorlGAP,elem-ZCjnuAj8,Platform One,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-0tmylt0j,elem-GbIH2NG8,MCWL Office of Science and Technology,elem-IxyNPOyt,Marine Corps Warfighting Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-0wtLjpg3,elem-0Xt1DvwA,Cyber Innovation Center,elem-JnKyntAb,Air Force Strike Command,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-13M0WAXN,elem-3rdD5iS3,Joint Rapid Acquisition Cell,elem-bPZYPUAw,USD(R&E),directed,partners with,2023-07-27,monthly-update: questionable - The provided pages do not mention the Joint Rapid Acquisition Cell (JRAC) or describe any relationship between JRAC and USD(R&E).
 conn-19b3Bgub,elem-gWWYN29X,Air Force Rapid Sustainment Office,elem-0ThQmeBW,Air Force Materiel Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-1CG6zGVL,elem-CF3f38IU,America Makes,elem-lqtLqHs1,ManTech,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-1DqEOSxc,elem-ay1VHYxv,SAE Industry Technologies Consortia,elem-n8CSKWWh,Defense Automotive Technologies Consortium (DATC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
@@ -129,7 +128,7 @@ conn-GTSvKjVZ,elem-SoZwuEp9,Futures and Concepts Center,elem-i73fMCKH,Army Futur
 conn-GXYHprz1,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-5JHB5WC0,Medical Technologies Enterprise Consortium (MTEC),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-GtQDYRAQ,elem-GUvUZRWy,Engineer Research and Development Center (ERDC),elem-v7SFpR1l,US Army Corps of Engineers (ACE),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-Gw3dGzzT,elem-I4eeBdFA,Indiana Innovation Institute,elem-1F6J2inO,NSWC Crane,directed,partners with,2023-07-27,"owner decision 2026-12-15: keep as ""partners with"" (monthly update had flagged it questionable)"
-conn-Gx5QbOpu,elem-K7e2OHhh,Supply Chain Consortium Initiative (SCCI),elem-oxU6GVtV,SOSSEC,directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: SOSSEC reports to Supply Chain Consortium Initiative (SCCI) (https://sossecinc.com/about-us/)
+conn-Gx5QbOpu,elem-oxU6GVtV,SOSSEC,elem-K7e2OHhh,Supply Chain Consortium Initiative (SCCI),directed,runs,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""runs"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-Gyo2iw7l,elem-tLRV7MS4,Naval Facilities Engineering Command Engineering and Expeditionary Warfare Center,elem-9b9JbqvR,Naval Facilities Engineering Systems Command,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-H5TEq4Tz,elem-s3jJskVR,Naval Energetic Systems and Technologies (NEST),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,partners with,2023-07-27,monthly-update: https://www.nswcihdnest.org/contact-us/
 conn-HFB1ft8r,elem-v6Ek4BgL,Conjure,elem-wmVdBTGC,Air Mobility Command,directed,partners with,2023-07-27,monthly-update: questionable - no official page in the saved batch supports this link
@@ -407,7 +406,7 @@ conn-wLDaaLM7,elem-VUQrZ2uV,Office of Strategic Capital (OSC),elem-bPZYPUAw,USD(
 conn-wUDFkiqx,elem-ePdgPp9T,Virginia Tech Applied Research Corporation,elem-bmS3QERt,DEVCOM Army Research Laboratory,directed,partners with,2023-07-27,monthly-update: https://vt-arc.org/about/
 conn-wWIELYdY,elem-47qGdJR0,NSWC Carderock,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-wdhBJMHf,elem-MZWvQMFv,Electro-Optics Center,elem-dVzpVKpr,Office of Naval Research,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-wjcPGvkL,elem-Sl8stQTc,Geophysical Detection of Nuclear Proliferation,elem-kcKa4uCU,DASD(TRAC),directed,partners with,2023-07-27,monthly-update: questionable - There is no direct relationship or explicit connection mentioned in the provided text linking 'Geophysical Detection of Nuclear Proliferation' (AHDC UARC) and 'DASD(TRAC)'.
+conn-wjcPGvkL,elem-kcKa4uCU,DASD(TRAC),elem-Sl8stQTc,Geophysical Detection of Nuclear Proliferation,directed,sponsors,2023-07-27,"owner decision 2026-12-15: direction reversed, now ""sponsors"" (was ""partners with"", flagged questionable by the monthly update)"
 conn-wmfpP4vz,elem-yHgIKLeq,Maritime Sustainment Technology and Innovation Consortium (MSTIC),elem-5GuTKj9Z,Advanced Technology International (ATI),directed,runs,2023-07-27,monthly-update: https://www.mstic.org/contact-us/
 conn-wn0d4aZ6,elem-1F6J2inO,NSWC Crane,elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-wr1Ln9jn,elem-wCEzAy4g,The Patuxent Partnership,elem-7GVzZV9B,"Naval Air Warfare Center, Aircraft Divison",directed,partners with,2023-07-27,monthly-update: https://paxpartnership.org/
@@ -422,5 +421,5 @@ conn-xrrbdGqD,elem-88urSkc0,DefenseWERX,elem-MiMnkzgb,SOFWERX,directed,runs,2023
 conn-yNF3gMHS,elem-kqCQIAYb,DAF-MIT Accelerator,elem-9rfBc3fJ,Lincoln Laboratory,directed,reports to,2023-07-27,auto: Kumu parent field
 conn-z95njdBb,elem-wpZA1HGn,DEVCOM Soldier Center,elem-u5zYYqQs,Combat Capabilities Development Command (DEVCOM),directed,reports to,2023-07-27,auto: Kumu parent field
 conn-zAN9NqB9,elem-tmk1PTp6,Cloud One,elem-q9D9K7Gt,Air Force Chief Software Office,directed,reports to,2023-07-27,auto: Kumu parent field
-conn-zF1cJwSN,elem-AvwZQS17,Naval Aviation Systems Consortium (NASC),elem-EDHWTHRp,Consortium Management Group (CMG),directed,partners with,2023-07-27,monthly-update: questionable - direction looks reversed: Consortium Management Group (CMG) runs Naval Aviation Systems Consortium (NASC) (https://nascsolutions.org/about/)
 conn-fr9Khuc6,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-9RpNk24e,Aviation & Missile Technology Consortium,directed,runs,,owner decision 2026-12-15: ATI runs AMTC (replaces the Consortium Management Group link)
+conn-dlFcbYXu,elem-5GuTKj9Z,Advanced Technology International (ATI),elem-AvwZQS17,Naval Aviation Systems Consortium (NASC),directed,runs,,owner decision 2026-12-15: ATI runs NASC (replaces the Consortium Management Group link)

@@ -106,6 +106,6 @@ L += ['', '<details><summary>Blocked or slow sites (%d)</summary>' % len(blocked
 report = '\n'.join(L) + '\n'
 os.makedirs(R, exist_ok=True)
 open(R + 'latest.md', 'w').write(report); open(R + 'weekly-%s.md' % TODAY, 'w').write(report)
-# Flags for the auto-merge step (not committed): a week with none of these merges itself; otherwise it waits for Ray.
+# Flags for the auto-merge step (not committed): a week with none of these merges itself; otherwise it waits for the owner.
 json.dump({'newly_dead': len(dead_new), 'changed_pages': len(changed), 'new_org_candidates': len(candidates)}, open('weekly_flags.json', 'w'))
 print(report[:1500])
