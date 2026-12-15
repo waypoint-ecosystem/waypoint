@@ -143,14 +143,26 @@
   <div class="cmpwrap"><table class="cmp" id="cmptable"></table></div>
 </section>
 
-<div class="bottomleft card" id="statbar">
-  <span class="badge b-verified">✓ Verified</span>
-  <span class="badge b-aging">Aging</span>
-  <span class="badge b-stale">▲ Stale</span>
-  <span class="badge b-unverified">○ Unverified</span>
-  <span class="meta" id="meta"></span>
-  <button type="button" class="stathide" id="stathide" aria-label="Hide the legend" aria-expanded="true" aria-controls="statbar">‹</button>
-</div>
+<section class="bottomleft card tucked" id="statbar" aria-label="Legend">
+  <div class="lghead"><h2 class="cardtitle">Legend</h2>
+  <button type="button" class="stathide" id="stathide" aria-label="Hide the legend" aria-expanded="true" aria-controls="statbar">‹</button></div>
+  <div class="lgbody">
+    <div class="lgcols" id="lggroups"></div>
+    <ul class="lgrows">
+      <li><span class="lgkey" aria-hidden="true"><i class="lgdot s"></i><i class="lgdot l"></i></span><span>Bigger dot, more connections. The big ones in the row under the map have none yet.</span></li>
+      <li><span class="lgkey" aria-hidden="true"><i class="lgline"></i></span><span>These two orgs are connected</span></li>
+      <li id="lgring" hidden><span class="lgkey" aria-hidden="true"><i class="lgdot r"></i></span><span>Runs a lab, range, test site or makerspace</span></li>
+    </ul>
+    <h3 class="lgsub">Org info, shown on each org's card</h3>
+    <dl class="lgstat">
+      <dt><span class="badge b-verified">✓ Verified</span></dt><dd>Checked in the last 90 days</dd>
+      <dt><span class="badge b-aging">Aging</span></dt><dd>Checked 91 to 180 days ago</dd>
+      <dt><span class="badge b-stale">▲ Stale</span></dt><dd>Over 180 days, or a dead website</dd>
+      <dt><span class="badge b-unverified">○ Unverified</span></dt><dd>Not checked yet</dd>
+    </dl>
+    <p class="meta" id="meta"></p>
+  </div>
+</section>
 <button type="button" class="stattab" id="stattab" aria-label="Show the legend" aria-expanded="false" aria-controls="statbar" hidden>Legend <span aria-hidden="true">›</span></button>
 
 <div class="zoom card">

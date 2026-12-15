@@ -1,5 +1,10 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Full legend
+- Decision (owner): the legend now explains the map, on phone and desktop: group colors, dot size, connection lines, the gold facility ring (only while the rings are on the map), what Verified / Aging / Stale / Unverified mean, and the counts.
+- Decision (owner): unconnected orgs stay drawn at hub size. The legend says they have none yet.
+- Desktop still shows it for 25 seconds on load. Phones start with just the tab. Opened by hand, it stays until closed. Opening a filter menu tucks it away.
+
 ## 2026-12-15: Phone bottom bar
 - Decision (owner): on phones the zoom / Float / Reset bar sat oddly, a row above the bottom. It now shares the bottom line with the Legend tab, and the open legend sits just above it.
 - Fix: on phones the search bar and filter rows stopped 20 px short on the right; they now line up with the zoom bar.

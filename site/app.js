@@ -562,7 +562,7 @@
         nd.toggleClass('facon', !!m); nd.toggleClass('facoff', on && !m);
       });
     });
-    $('facbtn').setAttribute('aria-pressed', layerOn ? 'true' : 'false');
+    $('facbtn').setAttribute('aria-pressed', layerOn ? 'true' : 'false'); $('lgring').hidden = !on;
   }
   function renderTest(zoomTo) {
     var ul = $('testitems'); ul.textContent = '';
@@ -806,7 +806,7 @@
     var fitMenu = function (d) {
       var list = d.querySelector('.typelist'); if (!list || !d.open) return;
       if (isPhone()) { list.style.maxHeight = ''; return; }
-      var bar = document.querySelector('.bottomleft').getBoundingClientRect().top || window.innerHeight;
+      var bar = window.innerHeight - 56;   // top of the Legend tab
       list.style.maxHeight = Math.max(160, bar - list.getBoundingClientRect().top - 12) + 'px';
     };
     drops.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) { drops.forEach(function (o) { if (o !== d) o.open = false; }); fitMenu(d); } }); });
@@ -818,17 +818,31 @@
     window.addEventListener('hashchange', openFromHash);
   }
 
-  // The legend is up for 25 seconds, then tucks into a tab on the left edge. Never while it is being used.
+  // Desktop: the legend is up for 25 seconds, then tucks into a tab on the left edge. Never while it is being used.
+  // Phones start with the tab. Once someone opens it, it stays until they close it.
   function wireLegend() {
     var bar = $('statbar'), tab = $('stattab'), timer;
+    [['DoW', false], ['Outside DoW', true]].forEach(function (c) {
+      var col = el('div'), ul = el('ul'); col.appendChild(el('h3', 'lgsub', c[0]));
+      GROUPS.forEach(function (g) {
+        if (!!g.outside !== c[1]) return;
+        var li = el('li'), dot = el('span', 'dot'); dot.style.background = g.color; dot.setAttribute('aria-hidden', 'true');
+        li.appendChild(dot); li.appendChild(document.createTextNode(g.name)); ul.appendChild(li);
+      });
+      col.appendChild(ul); $('lggroups').appendChild(col);
+    });
     var inUse = function () {
       return bar.contains(document.activeElement) || (matchMedia('(hover: hover)').matches && bar.matches(':hover'));
     };
     var arm = function (ms) { clearTimeout(timer); timer = setTimeout(function () { if (inUse()) arm(5000); else tuck(); }, ms); };
     var tuck = function () { clearTimeout(timer); bar.classList.add('tucked'); tab.hidden = false; };
+    var show = function () { clearTimeout(timer); tab.hidden = true; bar.classList.remove('tucked'); };
     $('stathide').addEventListener('click', function () { tuck(); tab.focus({ preventScroll: true }); });
-    tab.addEventListener('click', function () { tab.hidden = true; bar.classList.remove('tucked'); arm(25000); });
-    arm(25000);
+    tab.addEventListener('click', show);
+    // an open filter menu needs the same space; on phones a tap on the map also puts the legend away
+    document.querySelectorAll('.typefilter').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) tuck(); }); });
+    $('map').addEventListener('pointerdown', function () { if (isPhone()) tuck(); });
+    if (isPhone()) tuck(); else { show(); arm(25000); }
   }
 
   function openFromHash() {
