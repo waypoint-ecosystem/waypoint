@@ -446,7 +446,15 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.activeElement !== q) clearSelection(); });
     var drops = ['typefilter', 'domainfilter', 'stagefilter', 'soldierfilter'].map($);
     document.addEventListener('click', function (e) { drops.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
-    drops.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) drops.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+    // size each open menu to the space that's actually there, so it always ends above the bottom bar
+    var fitMenu = function (d) {
+      var list = d.querySelector('.typelist'); if (!list || !d.open) return;
+      if (isPhone()) { list.style.maxHeight = ''; return; }
+      var bar = document.querySelector('.bottomleft').getBoundingClientRect().top || window.innerHeight;
+      list.style.maxHeight = Math.max(160, bar - list.getBoundingClientRect().top - 12) + 'px';
+    };
+    drops.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) { drops.forEach(function (o) { if (o !== d) o.open = false; }); fitMenu(d); } }); });
+    window.addEventListener('resize', function () { drops.forEach(fitMenu); });
     $('o-compare').addEventListener('click', function () { if (current) toggleCompare(current); });
     $('trayopen').addEventListener('click', function () { renderCompare(); $('compare').hidden = false; });
     $('trayclear').addEventListener('click', function () { compareIds = []; renderTray(); $('compare').hidden = true; if (current) showCard(byId[current]); });
