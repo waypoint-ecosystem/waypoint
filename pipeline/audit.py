@@ -31,7 +31,7 @@ queue = []
 for o in orgs:
     missing = [f for f in CORE if not o.get(f, '').strip()]
     nopoc = not (o.get('poc_name') or o.get('poc_email'))
-    ver = o.get('verified', '').strip().lower() in ('yes', 'true', '1')
+    ver = o.get('verified', '').strip().lower() in ('yes', 'true', '1') or bool(o.get('verified_date', '').strip())
     ls = links.get(o['id'], {}).get('link_status') or ''
     unproven = [f for (rt, rid, f), s in best.items() if rt == 'org' and rid == o['id'] and s['state'] != 'verified']
     pri = deg[o['id']] * 2 + len(missing) * 3 + (2 if nopoc else 0) + (4 if ls == 'dead' else 0) + (0 if ver else 3)
