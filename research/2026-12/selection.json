@@ -1,0 +1,352 @@
+{
+ "month": "2026-12",
+ "run_date": "2026-12-15",
+ "orgs": [
+  {
+   "id": "elem-X5vUBGVa",
+   "name": "3rd Infantry Division",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-BHb8JS55",
+   "name": "75th Innovation Command",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-alLKsSbt",
+   "name": "Army",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-wTZszp6M",
+   "name": "Army Applications Laboratory",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-OfDk3jXT",
+   "name": "Army Expeditionary Technology Search",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-i73fMCKH",
+   "name": "Army Futures Command",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-kmAfzoS8",
+   "name": "Army Rapid Capabilities and Critical Technologies Office (RCCTO)",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-OsdF7YUr",
+   "name": "Army Research Institute for Behavioral and Social Sciences",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-EKhrs313",
+   "name": "Army SBIR/STTR Program",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-GUynP0wf",
+   "name": "Artificial Intelligence Integration Center",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-IZOetwZi",
+   "name": "MCWL Current Technology Office",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-KIL0a9C9",
+   "name": "MCWL Experiment Division",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-GbIH2NG8",
+   "name": "MCWL Office of Science and Technology",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-hky0DoJt",
+   "name": "MCWL Rapid Capabilites Office",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-UbVS2nkZ",
+   "name": "MCWL S&T Futures Directorate",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-23JgxcU6",
+   "name": "MCWL S&T Office of Science and Technology Integration",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-VariKDeM",
+   "name": "MCWL Wargaming",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-cFw8cPhL",
+   "name": "Marine Corps",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-buYeSg4t",
+   "name": "Marine Corps Software Factory",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-x3INfnWP",
+   "name": "Marine Corps Systems Command",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-88YqEcSr",
+   "name": "309th Software Engineering Group",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-cLeNQZYk",
+   "name": "402nd Software Engineering Group",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-sWF3lmGG",
+   "name": "76th Software Engineering Group",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-bHtUXzfb",
+   "name": "AFLCMC Consortium Initiative (ACI)",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-R1aSGzrR",
+   "name": "AFLCMC Propulsion Directorate Consortium Initiative (PCI)",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-Lgfks3Ag",
+   "name": "AFRL OTAFI",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-gY1MuWoW",
+   "name": "AFRL Open System Acquisition Initiative (OSAI)",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-vcNmU7Em",
+   "name": "AFWERX",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-gAq0iGIL",
+   "name": "Aerospace Corporation",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-mjriOCXD",
+   "name": "Air Force",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-9nKZQXY0",
+   "name": "Chief Digital and Artifical Intelligence Office (CDAO)",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-5AyJ66WC",
+   "name": "Defense Digital Service",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-gST2ElUz",
+   "name": "Tradewind",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-CAT8v1Hq",
+   "name": "CENTCOM",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-29Z5N7A9",
+   "name": "CENTCOM Command Science Advisor/Innovation Cell",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-21ny1L71",
+   "name": "CYBERCOM",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-ssZmynZY",
+   "name": "Cyber Fusion Innovation Center (CYBERCOM)",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-msAZ5deH",
+   "name": "DreamPort",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-QRP0hRyp",
+   "name": "EUCOM",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-VwGmEzHV",
+   "name": "INDOPACOM",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-7rormn0X",
+   "name": "Defense Innovation Accelerator for the North Atlantic (DIANA)",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-5GuTKj9Z",
+   "name": "Advanced Technology International (ATI)",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-EDHWTHRp",
+   "name": "Consortium Management Group (CMG)",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-Me907mta",
+   "name": "Dimension Mill, Inc. (DMI)",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-aIIvQMru",
+   "name": "Indiana Innovation Institute (IN3)",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-6lWGCYJc",
+   "name": "Indiana University",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-TD9SL86J",
+   "name": "Ivy Tech Community College-Bloomington, IN",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-K1VF3QLD",
+   "name": "National Center for Manufacturing Sciences",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-vOV2o7w9",
+   "name": "National Security Technology Accelerator (NSTXL)",
+   "branch_group": "Partners"
+  },
+  {
+   "id": "elem-J6GS1mjM",
+   "name": "Office of Small Business Programs (OSBP)",
+   "branch_group": "Partners"
+  }
+ ],
+ "connections": [
+  "conn-08S28KIM",
+  "conn-13M0WAXN",
+  "conn-1DqEOSxc",
+  "conn-1peiMXtM",
+  "conn-2eXvPqUP",
+  "conn-2psrng8m",
+  "conn-30ewT2zD",
+  "conn-33t4neTL",
+  "conn-3QM1d58w",
+  "conn-65KBQC2W",
+  "conn-6y1u8Erl",
+  "conn-7DTxcXOh",
+  "conn-7enEfgEz",
+  "conn-7lAqW4va",
+  "conn-7zevX0V5",
+  "conn-88HS38Px",
+  "conn-8fZ7DBdR",
+  "conn-92Pk51hz",
+  "conn-9AKhckFV",
+  "conn-9KMvy6gn",
+  "conn-9XG80mM5",
+  "conn-9jA1lTBa",
+  "conn-Ak84HTVe",
+  "conn-BIaZYRey",
+  "conn-BvGr0gVp",
+  "conn-CNPHibuk",
+  "conn-Cb5ItdAt",
+  "conn-D6b7o7N0",
+  "conn-DhpYPj9Y",
+  "conn-Dy09ugHX",
+  "conn-FBh8SikG",
+  "conn-FcQofZWR",
+  "conn-GXYHprz1",
+  "conn-Gw3dGzzT",
+  "conn-Gx5QbOpu",
+  "conn-H5TEq4Tz",
+  "conn-HFB1ft8r",
+  "conn-HQYUyo7g",
+  "conn-HSOnjpK1",
+  "conn-ImZRrevB"
+ ],
+ "connection_orgs": [
+  "elem-jF6tKAHa",
+  "elem-WNzvbJ1i",
+  "elem-3rdD5iS3",
+  "elem-bPZYPUAw",
+  "elem-n8CSKWWh",
+  "elem-ay1VHYxv",
+  "elem-uPjwcnms",
+  "elem-fueWqnFi",
+  "elem-ExOpN8jS",
+  "elem-6GKgVE5A",
+  "elem-zojKLXwa",
+  "elem-1TB0YM9D",
+  "elem-Rq2C0fMy",
+  "elem-xVaiKWGq",
+  "elem-6hOW3eZy",
+  "elem-JXm8Y7QA",
+  "elem-3eZcmtax",
+  "elem-L8cVzCsC",
+  "elem-T5QrIqNY",
+  "elem-KL5BiaNR",
+  "elem-YRVIYTA0",
+  "elem-f60zqgHN",
+  "elem-fRcCDEWR",
+  "elem-1F6J2inO",
+  "elem-Pb5vsQK4",
+  "elem-A9WyN2FF",
+  "elem-ZTIJ203f",
+  "elem-dmhDWcXi",
+  "elem-9Ggjtdxy",
+  "elem-NuP2q6hK",
+  "elem-5IXBQI4Y",
+  "elem-Z9JaKLus",
+  "elem-4kLJjIid",
+  "elem-oxU6GVtV",
+  "elem-77MBwliC",
+  "elem-q9D9K7Gt",
+  "elem-CxIogOZ0",
+  "elem-88urSkc0",
+  "elem-e3JPDbjj",
+  "elem-zoOeiz4w",
+  "elem-c1dnGjOW",
+  "elem-q5h3m6s9",
+  "elem-AL96dPRU",
+  "elem-5JHB5WC0",
+  "elem-K7e2OHhh",
+  "elem-s3jJskVR",
+  "elem-v6Ek4BgL",
+  "elem-wmVdBTGC",
+  "elem-zWGIkW6T",
+  "elem-KnwmT4MD",
+  "elem-DkSjhKFu",
+  "elem-9RpNk24e"
+ ]
+}
