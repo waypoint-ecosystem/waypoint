@@ -21,5 +21,7 @@ Use the [suggestion form](https://github.com/waypoint-ecosystem/waypoint/issues/
 
 ## How it stays current
 - `pipeline/weekly_check.py` runs every Sunday night: checks every website, watches for renamed or moved pages, and scans news feeds for new innovation organizations.
-- It opens a pull request with a report. Nothing goes live until it's merged.
+- It opens a pull request with a report. A routine week (only link status changed: no newly dead links, no renamed pages, no possible new orgs) merges itself; anything else waits for review.
+- `pipeline/monthly_fetch.py` runs on the 1st of each month: it downloads the official pages and search results for that month's research batch (50 orgs, 40 connections) in one pass and saves them to the `research-cache` branch. Blocked sites fall back to the Internet Archive's copy, then a web search (Google if `GOOGLE_CSE_KEY`/`GOOGLE_CSE_ID` secrets are set, else DuckDuckGo/Bing).
+- The monthly update reads that saved batch and opens one pull request with all POCs, corrections and connection types. Ray merges it to publish.
 - Merging to `main` rebuilds and publishes the site automatically.

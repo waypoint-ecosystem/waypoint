@@ -1,0 +1,54 @@
+name: Monthly fetch
+# Downloads this month's research batch (50 orgs + 40 connections) in one pass and saves it to the research-cache branch.
+# The monthly update reads that branch and opens one pull request. This workflow never touches main or the live site.
+on:
+  schedule:
+    - cron: '17 6 1 * *'   # 1st of each month, 06:17 UTC (about 1:17 AM Eastern)
+  push:
+    branches: [main]
+    paths: ['pipeline/monthly_fetch.py']   # runs once right after this setup is merged
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: monthly-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.3
+      - id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: Fetch pages and search results
+        env:
+          MONTH: ${{ steps.month.outputs.month }}
+          OUT_DIR: ${{ runner.temp }}/research
+          GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+        run: python pipeline/monthly_fetch.py
+      - name: Save to research-cache branch
+        env:
+          MONTH: ${{ steps.month.outputs.month }}
+        run: |
+          git config user.name "waypoint-bot"
+          git config user.email "waypoint-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin research-cache; then
+            git fetch --depth 1 origin research-cache
+            git worktree add cache FETCH_HEAD
+            cd cache && git checkout -B research-cache
+          else
+            git worktree add --orphan -b research-cache cache
+            cd cache
+            printf '# research-cache\n\nRaw pages saved by the Monthly fetch workflow, one folder per month. Input for the monthly update; never published.\n' > README.md
+          fi
+          rm -rf "research/$MONTH" && mkdir -p research
+          cp -r "$RUNNER_TEMP/research/$MONTH" "research/$MONTH"
+          git add -A
+          git commit -q -m "Monthly fetch $MONTH" || echo "nothing new"
+          git push origin research-cache

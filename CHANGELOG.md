@@ -38,3 +38,9 @@
 - Added `poc_source`, `verified_by`, `review_notes` columns for the monthly research pass.
 - Display names: 119 orgs that showed as acronyms now use their common name (e.g. "Army Research Institute", not "ARI" or the full official title). Stored in `data/display_names.csv`; the full official name still shows on each org card. Search matches the common name, the official name and the acronym.
 - Weekly pull now writes its results to `data/link_status.csv` instead of `data/orgs.csv`, so the weekly and monthly PRs never edit the same file and can't conflict. The old link columns in orgs.csv are no longer used.
+
+## 2026-12-14: Automation: one-pass monthly fetch, weekly auto-merge
+- Added `pipeline/monthly_fetch.py` and the "Monthly fetch" workflow (1st of each month, 06:17 UTC; also runs once when this is merged). Pulls the whole monthly batch in one pass on GitHub's servers: each org's home page, leadership/about/contact pages and a leader/contact web search, saved to the `research-cache` branch (never published).
+- Fallbacks for sites that block bots (98 blocked and 48 timed out on the first weekly run): Internet Archive copy, then web search. Google search is used if `GOOGLE_CSE_KEY` and `GOOGLE_CSE_ID` repo secrets exist; otherwise DuckDuckGo, then Bing.
+- Monthly update now works from the saved batch and opens one PR, with live web lookups only to fill gaps.
+- Weekly pull auto-merges routine weeks (`pipeline/weekly_guard.py`): only when the PR touches nothing but link status, fingerprints and reports, with no newly dead links, no renamed/moved pages and no possible new orgs. Otherwise the PR stays open with a comment saying why. Decision: Ray, 2026-12-14 ("if GitHub has an auto feature why would we not do it").
