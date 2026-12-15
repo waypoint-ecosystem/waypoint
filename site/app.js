@@ -304,10 +304,13 @@
   }
 
   function buildChips() {
-    var wrap = $('chips');
+    var wrap = $('chips'), rows = [el('div', 'chiprow'), el('div', 'chiprow')];
+    rows[1].appendChild(el('span', 'chiplabel', 'Outside DoW'));
+    rows.forEach(function (r) { wrap.appendChild(r); });
     GROUPS.forEach(function (g) {
       var count = DATA.nodes.filter(function (n) { return n.group === g.name; }).length;
-      if (g.outside && !wrap.querySelector('.chiplabel')) wrap.appendChild(el('span', 'chiplabel', 'Outside DoW'));
+      // branches on the first row, everything outside DoW on its own row right under them
+      var row = rows[g.outside ? 1 : 0];
       var b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
       var dot = el('span', 'dot'); dot.style.background = g.color; dot.setAttribute('aria-hidden', 'true');
       b.appendChild(dot); b.appendChild(document.createTextNode(g.name)); b.appendChild(el('span', 'n', String(count)));
@@ -317,7 +320,7 @@
         if (on) hiddenGroups[g.name] = 1; else delete hiddenGroups[g.name];
         applyFilters();
       });
-      wrap.appendChild(b);
+      row.appendChild(b);
     });
   }
 
