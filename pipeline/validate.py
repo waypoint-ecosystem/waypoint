@@ -10,7 +10,7 @@ read = lambda p: list(csv.DictReader(open(D(p), encoding='utf-8-sig'))) if os.pa
 
 STATES = {'verified', 'unverified', 'stale', 'disputed', 'inferred', 'unknown'}
 CONF = {'', 'high', 'medium', 'low'}
-REL = {'reports to', 'partners with', 'oversees', 'funds', 'sponsors', 'administers', 'operates',
+REL = {'reports to', 'partners with', 'oversees', 'runs', 'feeds into', 'funds', 'sponsors', 'administers', 'operates',
        'collaborates with', 'provides testing to', 'provides facilities to',
        'provides engineering support to', 'owns requirements for', 'technical authority for',
        'transitions to', 'acquires', 'fields', 'sustains', 'is a component of', 'is overseen by'}
@@ -41,6 +41,26 @@ for s in srcs:
     if s['confidence'] not in CONF: errors.append(f'sources.csv {s["id"]}: confidence {s["confidence"]!r}')
     if not s['url'].startswith(('http://', 'https://')): errors.append(f'sources.csv {s["id"]}: url must be http(s)')
     if s['state'] == 'verified' and not s['checked']: errors.append(f'sources.csv {s["id"]}: verified with no checked date')
+
+# Phase 1 files
+YNCU = {'Yes', 'No', 'Conditional', 'Unknown'}
+doms = {d['id'] for d in read('domains.csv')}
+srcids = {x['id'] for x in srcs}
+for r in read('org_domains.csv'):
+    if r['org_id'] not in records['org']: errors.append(f'org_domains.csv: org {r["org_id"]} does not exist')
+    if r['domain_id'] not in doms: errors.append(f'org_domains.csv: domain {r["domain_id"]} is not in domains.csv')
+    if r['source_id'] and r['source_id'] not in srcids: errors.append(f'org_domains.csv: source {r["source_id"]} missing')
+for fname, cols in [('engagement.csv', ['soldier_ideas', 'unsolicited', 'endorsement_required']),
+                    ('capabilities.csv', ['research', 'engineering', 'prototyping', 'testing', 'funding', 'experimentation',
+                                          'requirements', 'acquisition', 'integration', 'sustainment'])]:
+    seen_org = set()
+    for r in read(fname):
+        if r['org_id'] not in records['org']: errors.append(f'{fname}: org {r["org_id"]} does not exist')
+        if r['org_id'] in seen_org: errors.append(f'{fname}: org {r["org_id"]} listed twice')
+        seen_org.add(r['org_id'])
+        for c in cols:
+            if r[c] not in YNCU: errors.append(f'{fname} {r["org_id"]}: {c} must be Yes/No/Conditional/Unknown, not {r[c]!r}')
+        if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{fname} {r["org_id"]}: source {r["source_id"]} missing')
 
 names = {}
 for o in orgs:

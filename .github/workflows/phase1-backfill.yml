@@ -1,0 +1,68 @@
+name: Phase 1 backfill
+# Daily until every org has domains, engagement answers and capabilities. Google Gemini reads each org's own pages;
+# plain code keeps only answers whose quote is on the cited page. Results pile up in one open PR (backfill-phase1)
+# that Ray can merge whenever; unmerged days carry forward. No Claude usage. Never merges itself.
+on:
+  schedule:
+    - cron: '43 9 * * *'
+  push:
+    branches: [main]
+    paths: ['pipeline/phase1_backfill.py']   # starts right after this is merged
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: phase1-backfill
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.3
+      - id: date
+        run: echo "today=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - name: Saved pages from the Monthly fetch (if any)
+        run: |
+          if git fetch --depth 1 origin research-cache 2>/dev/null; then git worktree add cache FETCH_HEAD; else mkdir -p cache/research; fi
+      - name: Yesterday's unmerged results (if any)
+        run: |
+          mkdir -p carry
+          if git fetch origin backfill-phase1 2>/dev/null; then
+            for f in org_domains.csv engagement.csv capabilities.csv sources.csv; do git show FETCH_HEAD:data/$f > carry/$f 2>/dev/null || true; done
+          fi
+      - name: Research with Gemini and keep only what the pages prove
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          BATCH: ${{ vars.BACKFILL_BATCH || '80' }}
+          RESEARCH_DIR: cache/research
+          CARRY_DIR: carry
+          GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+        run: python pipeline/phase1_backfill.py
+      - name: Check the data
+        run: python pipeline/validate.py
+      - name: Update the backfill pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: backfill-phase1
+          title: "Phase 1 backfill: domains, how to engage, capabilities"
+          commit-message: "Phase 1 backfill ${{ steps.date.outputs.today }}"
+          body-path: reports/backfill-latest.md
+          labels: backfill
+          add-paths: |
+            data/org_domains.csv
+            data/engagement.csv
+            data/capabilities.csv
+            data/sources.csv
+            reports/backfill-latest.md

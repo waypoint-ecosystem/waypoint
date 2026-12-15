@@ -26,13 +26,13 @@
 
 ## Defaults in use until Ray says otherwise (2026-12-14)
 
-- Domains: the brief's 10 (Communications, Sensors & ISR, Autonomy & robotics, AI/ML, Cyber, Electronic warfare, Power & energy, Manufacturing & materials, Logistics & sustainment, Human performance).
+- Domains (Ray, 2026-12-14): the brief's 10, plus Counter-UAS, Space and Medical (Ray), plus PNT & navigation, Software & DevSecOps, Training & simulation, Mobility & platforms, Weapons & effects, CBRN & force protection, and Quantum & microelectronics. 20 in all (`data/domains.csv`).
 - Navigator pilot domain: Communications.
-- Logos stay up, with a removal-on-request policy.
-- A daily Gemini backfill runs during Phase 1.
-- Funding sources: SBIR.gov and DSIP; SAM.gov only if Ray registers a free key on the project account.
-- Footer: "Independent project. Not affiliated with or endorsed by the U.S. Army or DoW."
-- One PR per phase, built straight through.
+- Logos: keep all (Ray). Removal on request.
+- Daily Gemini backfill in Phase 1: yes, "pump as much as you need" (Ray). It supports a second key (`GEMINI_API_KEY_2`) if a second Gemini account is set up.
+- Funding sources: SBIR.gov and DSIP, plus SAM.gov once Ray registers a free key on the project account (Phase 3).
+- Footer: "Independent project. Not affiliated with or endorsed by the U.S. Army or DoW." No names attached (Ray: "only an asshole puts their name on a hammer").
+- One PR per phase, built straight through. Claude alerts Ray whenever he has to act.
 
 ## Metrics (tracked from Phase 1)
 

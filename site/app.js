@@ -21,6 +21,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   var DATA, byId = {}, cy, hiddenGroups = {}, hiddenTypes = {}, current = null;
+  // Phase 1
+  var DOM = {}, pickDomains = {}, pickStages = {}, soldierMode = 'any', compareIds = [];
+  var ENGQ = [['soldier_ideas', 'Accepts Soldier ideas'], ['unsolicited', 'Unsolicited proposals'], ['endorsement_required', 'Needs endorsement or sponsor']];
+  var CAPS = [['research', 'Research'], ['engineering', 'Engineer'], ['prototyping', 'Prototype'], ['testing', 'Test'], ['funding', 'Fund'],
+    ['experimentation', 'Experiment'], ['requirements', 'Require\u00adments'], ['acquisition', 'Acquire'], ['integration', 'Integrate'], ['sustainment', 'Sustain']];
+  var STAGES = ['concept', 'prototype', 'demonstration', 'technical testing', 'operational experimentation', 'integration', 'transition', 'fielding'];
+  var cap1 = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
 
   fetch('data/waypoint.json').then(function (r) { return r.json(); }).then(init).catch(function () {
     $('map').textContent = 'The map data could not load. Try reloading the page.';
@@ -37,7 +44,8 @@
     });
     $('meta').textContent = data.meta.orgs + ' orgs · ' + data.meta.connections + ' links · ' +
       (data.meta.last_pull ? 'last pull ' + data.meta.last_pull : 'updated ' + data.meta.built);
-    buildChips(); buildTypes(); buildList(); buildGraph(); wireUi();
+    (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
+    buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi();
     document.body.classList.add('nodrawer');
     openFromHash();
   }
@@ -76,7 +84,12 @@
     fit();
   }
 
-  function fit() { cy.fit(cy.elements(':visible'), window.innerWidth < 860 ? 16 : 60); }
+  function fit() {
+    var small = window.innerWidth < 860, vis = DATA ? cy.nodes().filter(function (n) { return visible(byId[n.id()]); }) : cy.elements();
+    if (!vis.length) vis = cy.elements();
+    cy.fit(vis, small ? 16 : (vis.length < 30 ? 190 : 60));
+    if (!small && vis.length < 30) cy.panBy({ x: 0, y: 30 });
+  }
 
   function select(id, center) {
     var n = byId[id]; if (!n) return;
@@ -131,6 +144,9 @@
       if (n.poc_phone) box.appendChild(el('div', 'mono', n.poc_phone));
       add('POC', box, { node: true });
     } else add('POC', '', { empty: 'Not yet listed' });
+    renderPhase1(n);
+    var cb = $('o-compare'), inCmp = compareIds.indexOf(n.id) > -1;
+    cb.textContent = inCmp ? '✓ In compare' : '+ Compare'; cb.setAttribute('aria-pressed', inCmp ? 'true' : 'false');
     var fr = FRESH[n.fresh] || FRESH.unverified, b = $('o-fresh');
     b.className = 'badge ' + fr[0]; b.textContent = fr[1] + (n.verified_date ? ' ' + n.verified_date : '');
     $('o-suggest').href = suggestUrl(n);
@@ -182,7 +198,147 @@
     });
   }
 
-  function visible(n) { return !hiddenGroups[n.group] && !hiddenTypes[n.type]; }
+  function visible(n) {
+    if (hiddenGroups[n.group] || hiddenTypes[n.type]) return false;
+    var ds = Object.keys(pickDomains), ss = Object.keys(pickStages);
+    if (ds.length && !(n.domains || []).some(function (d) { return pickDomains[d]; })) return false;
+    if (ss.length && !((n.eng && n.eng.stages) || []).some(function (s) { return pickStages[s]; })) return false;
+    if (soldierMode !== 'any') {
+      var v = n.eng && n.eng.soldier_ideas;
+      if (!(v === 'Yes' || (soldierMode === 'yesc' && v === 'Conditional'))) return false;
+    }
+    return true;
+  }
+
+  // ---------- Phase 1: filters ----------
+  function researched() { return DATA.meta.researched || 0; }
+  function setSummary(id, text) { $(id).querySelector('summary b').textContent = text; }
+  function multiFilter(id, label, opts, picked) {
+    var box = $(id).querySelector('.typelist');
+    var sum = function () {
+      var k = Object.keys(picked);
+      setSummary(id, !k.length ? 'Any' : k.length === 1 ? opts.filter(function (o) { return o.key === k[0]; })[0].label : k.length + ' picked');
+    };
+    opts.forEach(function (o) {
+      var lab = el('label'), cb = el('input'); cb.type = 'checkbox';
+      cb.addEventListener('change', function () { if (cb.checked) picked[o.key] = 1; else delete picked[o.key]; sum(); applyFilters(); fit(); });
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(o.label)); lab.appendChild(el('span', 'n', String(o.count)));
+      box.appendChild(lab);
+    });
+    var clr = el('button', 'clear', 'Clear'); clr.type = 'button';
+    clr.addEventListener('click', function () { Object.keys(picked).forEach(function (k) { delete picked[k]; }); box.querySelectorAll('input').forEach(function (i) { i.checked = false; }); sum(); applyFilters(); fit(); });
+    box.appendChild(clr);
+    box.appendChild(el('p', 'fnote', 'Researched so far: ' + researched() + ' of ' + DATA.nodes.length + ' orgs. Orgs not researched yet are hidden while a ' + label + ' is picked.'));
+  }
+  function buildPhase1Filters() {
+    var dc = {}, sc = {}, yes = 0, yesc = 0;
+    DATA.nodes.forEach(function (n) {
+      (n.domains || []).forEach(function (d) { dc[d] = (dc[d] || 0) + 1; });
+      ((n.eng && n.eng.stages) || []).forEach(function (s) { sc[s] = (sc[s] || 0) + 1; });
+      var v = n.eng && n.eng.soldier_ideas; if (v === 'Yes') yes++; if (v === 'Yes' || v === 'Conditional') yesc++;
+    });
+    multiFilter('domainfilter', 'domain', (DATA.domains || []).map(function (d) { return { key: d.id, label: d.name, count: dc[d.id] || 0 }; }), pickDomains);
+    multiFilter('stagefilter', 'stage', STAGES.map(function (s) { return { key: s, label: cap1(s), count: sc[s] || 0 }; }), pickStages);
+    var box = $('soldierfilter').querySelector('.typelist');
+    [['any', 'Any', DATA.nodes.length], ['yes', 'Yes', yes], ['yesc', 'Yes or conditional', yesc]].forEach(function (o, i) {
+      var lab = el('label'), r = el('input'); r.type = 'radio'; r.name = 'soldier'; r.checked = i === 0;
+      r.addEventListener('change', function () { soldierMode = o[0]; setSummary('soldierfilter', o[1]); applyFilters(); fit(); });
+      lab.appendChild(r); lab.appendChild(document.createTextNode(o[1])); lab.appendChild(el('span', 'n', String(o[2])));
+      box.appendChild(lab);
+    });
+    box.appendChild(el('p', 'fnote', 'From each org\'s own pages. "Unknown" means no public page says, not "no".'));
+  }
+
+  // ---------- Phase 1: org card sections ----------
+  function proof(n, field) { return n.evidence && n.evidence[field]; }
+  function srcLink(ev) {
+    var a = el('a', null, ev.state === 'verified' ? 'source ✓' : 'source'); a.href = ev.url; a.target = '_blank'; a.rel = 'noopener';
+    a.title = (ev.quote ? '"' + ev.quote + '"\n' : '') + 'Checked ' + ev.checked + (ev.state === 'verified' ? ' · official page' : ' · not an official page');
+    return a;
+  }
+  function stBadge(v) { return el('span', 'st ' + (v || 'Unknown'), v || 'Unknown'); }
+  function renderPhase1(n) {
+    var box = $('o-p1'); box.textContent = '';
+    if (!n.domains && !n.eng && !n.caps) {
+      box.appendChild(el('p', 'pending', 'Domains, how to engage and what this org offers: not researched yet. It\'s in the queue; the daily research run fills these in from the org\'s own pages.'));
+      return;
+    }
+    if (n.domains) {
+      var s1 = el('div', 'sec'), h1 = el('div', 'sech'); h1.appendChild(el('span', null, 'Technology domains'));
+      h1.appendChild(el('span', 'src', 'tagged from its pages')); s1.appendChild(h1);
+      var tg = el('div', 'tags');
+      n.domains.forEach(function (d) {
+        if (!DOM[d]) return;
+        var t = el('button', 'tag', DOM[d].name); t.type = 'button'; t.title = 'Show all ' + DOM[d].name + ' orgs';
+        t.addEventListener('click', function () { var cb = [].filter.call($('domainfilter').querySelectorAll('label'), function (l) { return l.textContent.indexOf(DOM[d].name) === 0; })[0]; if (cb) { var i = cb.querySelector('input'); if (!i.checked) i.click(); } });
+        tg.appendChild(t);
+      });
+      s1.appendChild(tg); box.appendChild(s1);
+    }
+    if (n.eng) {
+      var e = n.eng, s2 = el('div', 'sec'), h2 = el('div', 'sech');
+      h2.appendChild(el('span', null, 'How to engage')); h2.appendChild(el('span', 'src', 'checked ' + e.researched)); s2.appendChild(h2);
+      var g = el('div', 'eng');
+      ENGQ.forEach(function (q) {
+        g.appendChild(el('span', null, q[1])); g.appendChild(stBadge(e[q[0]]));
+        var ev = proof(n, 'engagement.' + q[0]);
+        if (ev) { var nt = el('span', 'note'); nt.appendChild(srcLink(ev)); g.appendChild(nt); }
+      });
+      if (e.eligible) { var k1 = el('span', 'kv'); k1.appendChild(el('b', null, 'Who can engage: ')); k1.appendChild(document.createTextNode(e.eligible.map(cap1).join(', '))); g.appendChild(k1); }
+      if (e.stages) { var k2 = el('span', 'kv'); k2.appendChild(el('b', null, 'Stages supported: ')); k2.appendChild(document.createTextNode(e.stages.map(cap1).join(', '))); g.appendChild(k2); }
+      if (e.notes) g.appendChild(el('span', 'kv', e.notes));
+      s2.appendChild(g);
+      if (e.intake) {
+        var it = el('div', 'intake'); it.appendChild(el('span', null, 'Start here: ' + e.intake[0]));
+        var a = el('a', null, 'Official page ↗'); a.href = e.intake[1]; a.target = '_blank'; a.rel = 'noopener'; it.appendChild(a); s2.appendChild(it);
+      }
+      box.appendChild(s2);
+    }
+    if (n.caps) {
+      var s3 = el('div', 'sec'), h3 = el('div', 'sech'); h3.appendChild(el('span', null, 'What they offer')); s3.appendChild(h3);
+      var cg = el('div', 'capgrid');
+      CAPS.forEach(function (c) {
+        var cell = el('div', 'cap'); cell.innerHTML = c[1]; var v = n.caps[c[0]], ev = proof(n, 'capability.' + c[0]);
+        var badge = stBadge(v === 'Conditional' ? 'Conditional' : v); if (v === 'Conditional') badge.textContent = 'Cond.'; if (v === 'Unknown') badge.textContent = '?';
+        if (ev) { var a2 = srcLink(ev); a2.textContent = ''; a2.appendChild(badge); cell.appendChild(a2); } else cell.appendChild(badge);
+        cg.appendChild(cell);
+      });
+      s3.appendChild(cg); box.appendChild(s3);
+    }
+  }
+
+  // ---------- Phase 1: compare ----------
+  function toggleCompare(id) {
+    var i = compareIds.indexOf(id);
+    if (i > -1) compareIds.splice(i, 1); else { if (compareIds.length >= 4) compareIds.shift(); compareIds.push(id); }
+    renderTray(); if (current) showCard(byId[current]); if (!$('compare').hidden) renderCompare();
+  }
+  function renderTray() {
+    $('tray').hidden = !compareIds.length;
+    $('traylabel').textContent = compareIds.length + (compareIds.length === 1 ? ' org picked · add up to 3 more' : ' orgs picked');
+  }
+  function renderCompare() {
+    var t = $('cmptable'); t.textContent = '';
+    if (!compareIds.length) { $('compare').hidden = true; return; }
+    var orgs = compareIds.map(function (i) { return byId[i]; });
+    var head = el('thead'), hr = el('tr'); hr.appendChild(el('th'));
+    orgs.forEach(function (n) { var th = el('th', null, n.label), x = el('button', 'rm', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + n.label); x.addEventListener('click', function () { toggleCompare(n.id); }); th.appendChild(x); hr.appendChild(th); });
+    head.appendChild(hr); t.appendChild(head);
+    var body = el('tbody');
+    var grp = function (name) { var tr = el('tr', 'grp'), th = el('th', null, name); th.colSpan = orgs.length + 1; tr.appendChild(th); body.appendChild(tr); };
+    var row = function (label, fn) { var tr = el('tr'); tr.appendChild(el('th', null, label)); orgs.forEach(function (n) { var td = el('td'), v = fn(n); if (typeof v === 'string') td.textContent = v; else if (v) td.appendChild(v); tr.appendChild(td); }); body.appendChild(tr); };
+    grp('Basics');
+    row('Branch', function (n) { return n.group; }); row('Type', function (n) { return n.type; }); row('Location', function (n) { return n.location || '–'; });
+    row('Domains', function (n) { return (n.domains || []).map(function (d) { return DOM[d] ? DOM[d].name : d; }).join(', ') || 'Not researched yet'; });
+    grp('How to engage');
+    ENGQ.forEach(function (q) { row(q[1], function (n) { return n.eng ? stBadge(n.eng[q[0]]) : 'Not researched yet'; }); });
+    row('Who can engage', function (n) { return n.eng && n.eng.eligible ? n.eng.eligible.map(cap1).join(', ') : '–'; });
+    row('Stages', function (n) { return n.eng && n.eng.stages ? n.eng.stages.map(cap1).join(', ') : '–'; });
+    row('Start here', function (n) { if (!(n.eng && n.eng.intake)) return '–'; var a = el('a', null, n.eng.intake[0] + ' ↗'); a.href = n.eng.intake[1]; a.target = '_blank'; a.rel = 'noopener'; return a; });
+    grp('What they offer');
+    CAPS.forEach(function (c) { row(c[1].replace('­', ''), function (n) { return n.caps ? stBadge(n.caps[c[0]]) : 'Not researched yet'; }); });
+    t.appendChild(body);
+  }
 
   function applyFilters() {
     cy.batch(function () {
@@ -254,7 +410,13 @@
     $('listclose').addEventListener('click', function () { $('listbtn').click(); });
     $('suggestnew').href = CONFIG.googleForm || CONFIG.repo + '/issues/new?template=suggest-edit.yml&title=' + encodeURIComponent('New org: ');
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.activeElement !== q) clearSelection(); });
-    document.addEventListener('click', function (e) { var d = $('typefilter'); if (d.open && !d.contains(e.target)) d.open = false; });
+    var drops = ['typefilter', 'domainfilter', 'stagefilter', 'soldierfilter'].map($);
+    document.addEventListener('click', function (e) { drops.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
+    drops.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) drops.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+    $('o-compare').addEventListener('click', function () { if (current) toggleCompare(current); });
+    $('trayopen').addEventListener('click', function () { renderCompare(); $('compare').hidden = false; });
+    $('trayclear').addEventListener('click', function () { compareIds = []; renderTray(); $('compare').hidden = true; if (current) showCard(byId[current]); });
+    $('compareclose').addEventListener('click', function () { $('compare').hidden = true; });
     window.addEventListener('hashchange', openFromHash);
   }
 

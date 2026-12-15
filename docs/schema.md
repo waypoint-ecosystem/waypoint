@@ -12,7 +12,7 @@ All data lives in `data/` as CSV files (UTF-8). Every file is plain enough to op
 | org | `elem-` | orgs.csv | live (from Kumu) |
 | connection | `conn-` | connections.csv | live (from Kumu) |
 | source | `src-` | sources.csv | 0 |
-| domain | `dom-` | domains.csv | 1 |
+| domain | `dom-` (readable, e.g. `dom-comms`) | domains.csv | 1 |
 | facility | `fac-` | facilities.csv | 2 |
 | program | `prog-` | programs.csv | 3 |
 | mechanism | `mech-` | mechanisms.csv | 3 |
@@ -24,7 +24,7 @@ All data lives in `data/` as CSV files (UTF-8). Every file is plain enough to op
 
 **orgs.csv** holds one row per organization: name, owner/branch, type, parent, location, website, description, POC and review columns. Older link-check columns in this file are no longer used.
 
-**connections.csv** holds one row per link between two orgs: `from_id`, `to_id`, `relationship_type` and `relationship_source`. The allowed types are listed in `pipeline/validate.py` (reports to, partners with, funds, operates, provides testing to, transitions to, and others).
+**connections.csv** holds one row per link between two orgs: `from_id`, `to_id`, `relationship_type` and `relationship_source`. The allowed types are listed in `pipeline/validate.py` (reports to, partners with, funds, runs, feeds into, operates, provides testing to, transitions to, and others).
 
 **display_names.csv** gives the common name shown on the map (`id`, `display_name`). The official name stays in orgs.csv.
 
@@ -49,14 +49,22 @@ All data lives in `data/` as CSV files (UTF-8). Every file is plain enough to op
 
 A claim can have several source rows. The best state wins. Every Kumu-era claim starts as `unverified`, except the 111 untyped Kumu links, which are `inferred`. Only a real page check, by the monthly review or by Ray, can move a claim to `verified`. Automation never does it on its own.
 
-## Planned files (Phases 1–6)
+## Phase 1 files (live)
+
+**domains.csv** is the controlled list of 20 domains (`id`, `domain`, `includes`, `version`). A change to the list bumps `version`.
+
+**org_domains.csv** maps orgs to domains (`org_id`, `domain_id`, `source_id`), at most 5 per org. Domain tags are a judgement made from the org's pages, so their source state is `inferred`.
+
+**engagement.csv** has one row per researched org. `soldier_ideas`, `unsolicited` and `endorsement_required` are Yes / No / Conditional / Unknown. `eligible` and `stages` are `;`-separated lists from fixed vocabularies. The row also holds `intake_label`, `intake_url`, `notes`, `source_id` and `researched` (date).
+
+**capabilities.csv** has one row per researched org, with Yes / No / Conditional / Unknown for research, engineering, prototyping, testing, funding, experimentation, requirements, acquisition, integration and sustainment.
+
+Every answer other than Unknown has its own `sources.csv` row (`field` = `engagement.<question>` or `capability.<function>`). The row records the page and the exact quote that backs it, and it is `verified` only when that page is on an official site.
+
+## Planned files (Phases 2–6)
 
 | File | Holds | Phase |
 |---|---|---|
-| domains.csv | controlled technology domains and subdomains, versioned | 1 |
-| org_domains.csv | which orgs work in which domains (many-to-many) | 1 |
-| engagement.csv | per org: accepts Soldier ideas, unsolicited submissions, endorsement needed, eligible applicants, stages accepted, intake URL (Yes / No / Conditional / Unknown) | 1 |
-| capabilities.csv | per org: research, engineering, prototyping, testing, funding, experimentation, requirements, acquisition, integration, sustainment (Yes / No / Conditional / Unknown) | 1 |
 | facilities.csv, facility_tests.csv | labs, ranges, test sites, makerspaces; test types, access, request route, constraints | 2 |
 | programs.csv, mechanisms.csv, opportunities.csv | standing programs; funding/contracting instruments; specific calls with status and dates | 3 |
 | pathways.csv | development stages and the roles that handle each (requirements owner, technical authority, program office, ...) | 4 |

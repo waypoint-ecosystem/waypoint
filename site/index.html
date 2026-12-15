@@ -33,6 +33,9 @@
       <summary>Type</summary>
       <div class="typelist" id="typelist"></div>
     </details>
+    <details class="typefilter card" id="domainfilter"><summary>Domain: <b>Any</b></summary><div class="typelist"></div></details>
+    <details class="typefilter card" id="stagefilter"><summary>Stage: <b>Any</b></summary><div class="typelist"></div></details>
+    <details class="typefilter card" id="soldierfilter"><summary>Soldier ideas: <b>Any</b></summary><div class="typelist"></div></details>
     <button type="button" class="pill" id="listbtn" aria-pressed="false">List view</button>
   </div>
 </div>
@@ -49,9 +52,11 @@
     <img id="o-logo" class="orglogo" alt="" hidden>
     <p class="orgdesc" id="o-desc"></p>
     <dl class="fields" id="o-fields"></dl>
+    <div id="o-p1"></div>
     <div class="orgfoot">
       <span class="badge" id="o-fresh"></span>
-      <a id="o-suggest" class="footlink" target="_blank" rel="noopener">Suggest an edit</a>
+      <span class="footacts"><button type="button" class="linkbtn" id="o-compare">+ Compare</button>
+      <a id="o-suggest" class="footlink" target="_blank" rel="noopener">Suggest an edit</a></span>
     </div>
   </div>
   <div class="card conncard">
@@ -64,6 +69,18 @@
   <div class="listhead"><h2 class="cardtitle">All organizations <span class="count" id="listcount"></span></h2>
   <button type="button" class="iconbtn" id="listclose" aria-label="Close list view">✕</button></div>
   <ul id="listitems" class="listitems"></ul>
+</section>
+
+<div class="tray card" id="tray" hidden>
+  <span id="traylabel"></span>
+  <button type="button" class="pill on" id="trayopen">Compare</button>
+  <button type="button" class="iconbtn" id="trayclear" aria-label="Clear comparison">✕</button>
+</div>
+
+<section id="compare" class="compare card" aria-label="Compare organizations" hidden>
+  <div class="listhead"><h2 class="cardtitle">Compare</h2>
+  <button type="button" class="iconbtn" id="compareclose" aria-label="Close comparison">✕</button></div>
+  <div class="cmpwrap"><table class="cmp" id="cmptable"></table></div>
 </section>
 
 <div class="bottomleft card">
