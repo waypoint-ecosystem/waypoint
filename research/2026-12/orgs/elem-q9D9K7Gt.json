@@ -13,54 +13,107 @@
  ],
  "searches": [
   {
-   "query": "\"Air Force Chief Software Office\" official site",
+   "query": "\"Air Force Chief Software Office\" director OR commander OR chief OR president",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=dd5bf8eba8c87f71eaa2f49e86dfcd49ed9e6b42d0ea8433603b17c99e9f4d8fJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly93d3cuYWlyYm5iLmNvbS8&ntb=1",
-     "title": "Airbnb: Vacation Rentals, Cabins, Beach Houses, Unique Homes ...",
-     "snippet": "We’re sorry, some parts of the Airbnb website don’t work properly without JavaScript enabled.",
+     "url": "https://www.bing.com/ck/a?!&&p=37858c7e7bb1c55593e3fd80970ce4ac8c33266e710a6924c4ac04c45f265a7cJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly93d3cuYWlyYm5iLmNvbS8&ntb=1",
+     "title": "Airbnb | Vacation rentals, cabins, beach houses, & more",
+     "snippet": "Get an Airbnb for every kind of trip → 8 million vacation rentals → 2 million Guest Favorites → 220+ countries and regions worldwide",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=f2f17cafea8850f1689b2d30fb60439348e2212dd16717e17792866df50fc38dJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly9hcHAuYWlyLmluYy9sb2dpbg&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=536049ee7c1a4fec0988f83d152e7d5b33b9a6edc0e2bba2a664b6b8627472ecJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly9hcHAuYWlyLmluYy9sb2dpbg&ntb=1",
      "title": "Log in | Air",
-     "snippet": "Welcome back! New to Air? Log in to your Air account.",
+     "snippet": "Log in to your Air account.",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=0a059d5598708c605371608e7b9d2efe8751d4d3d08d346079b2e5a824ebeaecJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly9zaW1wbGUubS53aWtpcGVkaWEub3JnL3dpa2kvQWly&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=9566eb10d073dc5a19153a474a7145e3d6d74a617c2c51e626481334d4a64b0bJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly93d3cuYWlyLm9yZy8&ntb=1",
+     "title": "Home | American Institutes for Research",
+     "snippet": "For decades, AIR researchers and technical assistance professionals have partnered with the military and organizations that serve …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=9fed3a05ac88c89eecbe584b9d740ce484dc87b08b104028a0165e0da952131aJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly9zaW1wbGUud2lraXBlZGlhLm9yZy93aWtpL0Fpcg&ntb=1",
      "title": "Air - Simple English Wikipedia, the free encyclopedia",
-     "snippet": "Air is a mixture of many gases and tiny dust particles. It is the clear gas in which living things live and breathe. It has an indefinite …",
+     "snippet": "A fan moves air. (For the software, See Adobe AIR) Air is the Earth 's atmosphere. Air is a mixture of many gases and tiny dust …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=8f1f546317e41924b6840c4d69160f37614a9d33ea026cc3c58693e8bef99a7dJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly93d3cuYWlyYm5iLmNvbS9zdC1sb3Vpcy1tby9zdGF5cw&ntb=1",
-     "title": "St. Louis, MO Vacation Rentals (5 out of 5) - Airbnb",
-     "snippet": "Find unique vacation rentals in St. Louis, MO. Book homes, condos, and apartments with Airbnb.",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=9f7f98bbe9adf9d7bc9bf2beaebc6af95652b5e64691088da4f49d2fef7ad9e5JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly93d3cuYWlybm93Lmdvdi8&ntb=1",
-     "title": "AirNow.gov",
-     "snippet": "Our recently redesigned site highlights air quality in your local area first, while still providing air quality information at state, national, …",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=c3147c00aaebd4de56bba7b4294772603cc4580fa618b3bd907476ba9031ad66JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly93d3cubWVycmlhbS13ZWJzdGVyLmNvbS9kaWN0aW9uYXJ5L2Fpcg&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=6e2be387623a9eebe7fac4a1eef2dda3f0e9bce2c2628e426e2ab202f6d478b3JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly93d3cubWVycmlhbS13ZWJzdGVyLmNvbS9kaWN0aW9uYXJ5L2Fpcg&ntb=1",
      "title": "AIR Definition & Meaning - Merriam-Webster",
-     "snippet": "Dec 6, 2026 · pose, air, airs, affectation, mannerism mean an adopted way of speaking or behaving. pose implies an attitude …",
+     "snippet": "Dec 6, 2026 · The meaning of AIR is the mixture of invisible odorless tasteless gases (such as nitrogen and oxygen) that surrounds …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=3da217a85b104873de0503ddc60861dcf10e10f01e02584342c32ec096821563JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly9kbnIubW8uZ292L2Fpci9ob3dzLWFpci9jdXJyZW50LXF1YWxpdHk&ntb=1",
-     "title": "Current Air Quality | Missouri Department of Natural Resources",
-     "snippet": "Use the links below to access today's air quality forecast, tomorrow's forecast and real-time readings on EPA's Air Quality Index. …",
+     "url": "https://www.bing.com/ck/a?!&&p=2711b625b97a1590189bfa4256f47f30c2264d9becb79b45c987b87ca3892f7fJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly9haXIuaW5jLw&ntb=1",
+     "title": "Air | Your agent for creative tasks",
+     "snippet": "AI that understands your brand, organizes your library, and scales creative while keeping humans involved where they matter most.",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=0d62a0cc85d8abf589ed2ed882218a797768da530cac701bbd8f7671b087c113JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=35e7d36b-74f3-630c-1056-cb5b75de6271&u=a1aHR0cHM6Ly93d3cuYnJpdGFubmljYS5jb20vc2NpZW5jZS9haXI&ntb=1",
-     "title": "Air | Composition, Oxygen, Nitrogen | Britannica",
-     "snippet": "Nov 17, 2026 · Air, mixture of gases comprising the Earth’s atmosphere. The mixture contains a group of gases of nearly constant …",
+     "url": "https://www.bing.com/ck/a?!&&p=56a7ce1c85214f246dd04cc4885e0b0f6b1eff3e6a6a7c1fd9a8927311ac68f8JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly93d3cuYWlyYm5iLmNvbS9sb21wb2MtY2Evc3RheXM&ntb=1",
+     "title": "Lompoc, CA Vacation Rentals (5 out of 5) - Airbnb",
+     "snippet": "Find unique vacation rentals in Lompoc, CA. Book homes, condos, and apartments with Airbnb.",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=dcc5d2eb8f22058f8ae46fff7f2002c68b1c032de1432439bb0e63c9331e3eccJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=31806d13-06bd-6223-0194-752307c763a2&u=a1aHR0cHM6Ly9lZHVjYXRpb24ubmF0aW9uYWxnZW9ncmFwaGljLm9yZy9yZXNvdXJjZS9haXIv&ntb=1",
+     "title": "Air - National Geographic Society",
+     "snippet": "Oct 1, 2024 · Air is the invisible mixture of gases that surrounds Earth. Air contains important substances, such as oxygen and …Read more",
+     "engine": "bing"
+    }
+   ]
+  },
+  {
+   "query": "Air Force Chief Software Office contact email phone",
+   "results": [
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=e81ecf342d594f6ead251a3bc8c26919329cd50677755ac6ac6a21a8f38e8f3cJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly93d3cuYWlyYm5iLmNvbS8&ntb=1",
+     "title": "Airbnb | Vacation rentals, cabins, beach houses, & more",
+     "snippet": "Get an Airbnb for every kind of trip → 8 million vacation rentals → 2 million Guest Favorites → 220+ countries and regions worldwide",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=0e0458a56e4344a33c626f81ffb23e18d44a1f367423ccdfb2406148c7eb2045JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly9hcHAuYWlyLmluYy9sb2dpbg&ntb=1",
+     "title": "Log in | Air",
+     "snippet": "Log in to your Air account.",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=bda933ea7747a0c7697080d3676817318356eb8dcfc89c014bbe294556bb72eaJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly93d3cuYWlyLm9yZy8&ntb=1",
+     "title": "Home | American Institutes for Research",
+     "snippet": "For decades, AIR researchers and technical assistance professionals have partnered with the military and organizations that serve …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=f6ada885acc75348ecf1140f041925e65288e3f91790ecc074d36caca01d5dacJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly9zaW1wbGUud2lraXBlZGlhLm9yZy93aWtpL0Fpcg&ntb=1",
+     "title": "Air - Simple English Wikipedia, the free encyclopedia",
+     "snippet": "A fan moves air. (For the software, See Adobe AIR) Air is the Earth 's atmosphere. Air is a mixture of many gases and tiny dust …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=e06180b5f1d53306f90a452e8ad56e5541565b820af192f1fc635ed9f8d4f003JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly93d3cubWVycmlhbS13ZWJzdGVyLmNvbS9kaWN0aW9uYXJ5L2Fpcg&ntb=1",
+     "title": "AIR Definition & Meaning - Merriam-Webster",
+     "snippet": "Dec 6, 2026 · The meaning of AIR is the mixture of invisible odorless tasteless gases (such as nitrogen and oxygen) that surrounds …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=100511d9d5b162d3b3dea535495d27603ef05aaf967f2cd16646aeb9e634bf2aJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly9haXIuaW5jLw&ntb=1",
+     "title": "Air | Your agent for creative tasks",
+     "snippet": "AI that understands your brand, organizes your library, and scales creative while keeping humans involved where they matter most.",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=45072bc828cac3710b4496f4f4bf153fcd31d14428897bbeae4f2474efcb4265JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly93d3cuYWlyYm5iLmNvbS9sb21wb2MtY2Evc3RheXM&ntb=1",
+     "title": "Lompoc, CA Vacation Rentals (5 out of 5) - Airbnb",
+     "snippet": "Find unique vacation rentals in Lompoc, CA. Book homes, condos, and apartments with Airbnb.",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=dd5ade52c03ccdc20da91a380e1df59d8b2ceaa01170c5e0b4cb9bb81ccf1140JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2c937aa3-54ea-646a-3542-6293559065fc&u=a1aHR0cHM6Ly9lZHVjYXRpb24ubmF0aW9uYWxnZW9ncmFwaGljLm9yZy9yZXNvdXJjZS9haXIv&ntb=1",
+     "title": "Air - National Geographic Society",
+     "snippet": "Oct 1, 2024 · Air is the invisible mixture of gases that surrounds Earth. Air contains important substances, such as oxygen and …",
      "engine": "bing"
     }
    ]

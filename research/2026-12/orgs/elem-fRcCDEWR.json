@@ -5,8 +5,8 @@
  "website": "",
  "pages": [
   {
-   "url": "https://www.bing.com/ck/a?!&&p=17e630c58a7968a682da5d3a3b5cbefca88fdbcf39033c9282b0614e49ff67bfJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
-   "final_url": "https://www.bing.com/ck/a?!&&p=17e630c58a7968a682da5d3a3b5cbefca88fdbcf39033c9282b0614e49ff67bfJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
+   "url": "https://www.bing.com/ck/a?!&&p=b0f8297a781b537a2f4013e8163c6113df4303fc95131084683de366915009e5JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9wcmYub3JnLw&ntb=1",
+   "final_url": "https://www.bing.com/ck/a?!&&p=b0f8297a781b537a2f4013e8163c6113df4303fc95131084683de366915009e5JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9wcmYub3JnLw&ntb=1",
    "status": 200,
    "via": "direct",
    "title": "",
@@ -15,8 +15,18 @@
    "text": "Please click here if the page does not redirect automatically ..."
   },
   {
-   "url": "https://www.bing.com/ck/a?!&&p=664d7052d4ed1f5424b475feb31878c248599eb303e714c1a417d20890e27775JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
-   "final_url": "https://www.bing.com/ck/a?!&&p=664d7052d4ed1f5424b475feb31878c248599eb303e714c1a417d20890e27775JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
+   "url": "https://www.bing.com/ck/a?!&&p=25ebc52eed2ba28142ba1b4f81aeec21834ddba8a52c48a2173135db75efd19fJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
+   "final_url": "https://www.bing.com/ck/a?!&&p=25ebc52eed2ba28142ba1b4f81aeec21834ddba8a52c48a2173135db75efd19fJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
+   "status": 200,
+   "via": "direct",
+   "title": "",
+   "emails": [],
+   "phones": [],
+   "text": "Please click here if the page does not redirect automatically ..."
+  },
+  {
+   "url": "https://www.bing.com/ck/a?!&&p=12674f510ef52065c5a300c3050e2333fe029ac8adbb421963d85a7e1b750f18JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
+   "final_url": "https://www.bing.com/ck/a?!&&p=12674f510ef52065c5a300c3050e2333fe029ac8adbb421963d85a7e1b750f18JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
    "status": 200,
    "via": "direct",
    "title": "",
@@ -30,90 +40,143 @@
    "query": "\"Purdue Research Foundation\"",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=17e630c58a7968a682da5d3a3b5cbefca88fdbcf39033c9282b0614e49ff67bfJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
-     "title": "Purdue University",
-     "snippet": "Purdue University is a world-renowned, public research university that advances discoveries in science, technology, engineering and …",
+     "url": "https://www.bing.com/ck/a?!&&p=b0f8297a781b537a2f4013e8163c6113df4303fc95131084683de366915009e5JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9wcmYub3JnLw&ntb=1",
+     "title": "Home Page - Purdue Research Foundation",
+     "snippet": "Purdue University innovations can be found in all 50 U.S. states and in nearly 100 countries around the world. Millions of people …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=7ba6cf077310970f09133522a9780b2539e907f7bd55fb2d514557beaed1f968JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS8&ntb=1",
-     "title": "Purdue OWL® - Purdue OWL® - Purdue University",
-     "snippet": "The Purdue OWL offers global support through online reference materials and services for creating citations, cover letters, major …",
+     "url": "https://www.bing.com/ck/a?!&&p=9e0def708b234db8d4956aa98a163b3456856fbf27556872fae82a9c8b32a9efJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9wcmYub3JnL2Fib3V0Lw&ntb=1",
+     "title": "About - Purdue Research Foundation",
+     "snippet": "Established in 1930, the foundation accepts gifts; administers trusts; funds scholarships and grants; acquires property; protects …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=c1a35f9fa1aafefb268a6bfe04869d34df4cb6fcb47fbd116b453fd78037bb1dJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvUHVyZHVlX1VuaXZlcnNpdHk&ntb=1",
-     "title": "Purdue University - Wikipedia",
-     "snippet": "Purdue University is a public land-grant research university, with its main campus in West Lafayette, Indiana, United States, and an …",
+     "url": "https://www.bing.com/ck/a?!&&p=e73048b46bb09412fd6faf82f37125225f6e05a1cd4a1cd0d32139f35acd9393JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9wdXJkdWVyZXNlYXJjaHBhcmsuY29tLw&ntb=1",
+     "title": "Purdue Research Park - Home",
+     "snippet": "Since its inception in 1961, the park has been deliberately designed to attract top talent, retain workforce diversity, and ensure it …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=15979247cdf2ffbfab8f4a606f0eec7cad424281d468c4562d1ffb86dd513a10JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS9vd2wvcmVzZWFyY2hfYW5kX2NpdGF0aW9uL3Jlc291cmNlcy5odG1s&ntb=1",
-     "title": "Research and Citation Resources - Purdue OWL® - Purdue University",
-     "snippet": "These resources provide guidance on how to cite sources using American Medical Association (AMA) Style, 10th Ed., including …",
+     "url": "https://www.bing.com/ck/a?!&&p=2488819490f67908f55adafb414f32df474e9a81475a6cdac65904a4dbb754ceJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9jYXJlZXJzLnByZi5vcmcv&ntb=1",
+     "title": "Careers at Purdue Research Foundation",
+     "snippet": "Created on March 11, 2020, the Foundation deepens alumni ties to Purdue, drives and coordinates all alumni-related activities …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=39719729d0931e286eaf5c32d21ad8d2fd89a65883044c62fad0da7f513c02a7JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly9pdC5wdXJkdWUuZWR1L3NlcnZpY2VzL215cHVyZHVlLnBocA&ntb=1",
-     "title": "myPurdue | Purdue University IT",
-     "snippet": "myPurdue is the central online hub for students to connect with student services, financial aid, academics and more during their time …",
+     "url": "https://www.bing.com/ck/a?!&&p=2cb8cb056d41c90a6f6424e6d1fb4bf3a00e04c753bd7a1c0eb0b41829bed90cJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9hbGxpYW5jZXMucHJmLm9yZy9hYm91dC8&ntb=1",
+     "title": "About Us - Purdue Research Foundation",
+     "snippet": "The foundation accepts gifts, administers trusts, funds, scholarships and grants, acquires property, protects Purdue’s intellectual …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=4e4d873e1e95f4200c8406ea847e035b5db2cfc496f2aa3e0ff9b253887aee53JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly9jYW1wdXMucHVyZHVlZ2xvYmFsLmVkdS9sb2dpbi5hc3B4&ntb=1",
-     "title": "Purdue Global - Sign In",
-     "snippet": "Ensure your caps lock key is off. Use the \"SHOW\" button to see what you're typing. If you are still encountering issues, please …",
+     "url": "https://www.bing.com/ck/a?!&&p=7d527c91df033d12ebee133db1b981c80d4861b630c060db95670596864dc1c3JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly9zdG9yaWVzLnByZi5vcmcv&ntb=1",
+     "title": "Stories | Purdue Research Foundation",
+     "snippet": "Purdue Research Foundation enables inventors, entrepreneurs, and companies to solve the world’s most pressing problems. These …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=f16e0f9d53fcac1b2a87bcb1f15eb6e3ff6a6d3265af75a8b875bff3698ceb40JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=2fbe97c5-ae07-6e13-37ff-8ff5af6c6f9e&u=a1aHR0cHM6Ly93d3cucHVyZHVlZ2xvYmFsLmVkdS8&ntb=1",
-     "title": "Purdue Global - An Accredited Online University",
-     "snippet": "Purdue Global is 100% online so you can fit earning a degree into your busy life. Take undergraduate courses for 3 weeks with no …",
+     "url": "https://www.bing.com/ck/a?!&&p=67307917e9d813cb0534d19c4bfdefbc8cbc0a8d4404be32d1ad6c5fb4e23a07JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9uZXdzcm9vbS8yMDI1L1E0L3B1cmR1ZS1wdXJkdWUtcmVzZWFyY2gtZm91bmRhdGlvbi1tYXJrLXRyYW5zZm9ybWF0aXZlLXllYXItb2YtZ3Jvd3RoLWluZHVzdHJ5LXBhcnRuZXJzaGlwLw&ntb=1",
+     "title": "Purdue, Purdue Research Foundation mark transformative year of …",
+     "snippet": "Dec 10, 2025 · Major investments, new facilities, strategic collaborations across Discovery Park District and Purdue Research Park …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=1240401ae3b879694fe15f87d507233ba94941b6a539ada3e712d89b3020bcd4JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=18e68e6b-551e-6193-3c32-965b54cc60e1&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9uZXdzcm9vbS9kZXBhcnRtZW50L3Jlc2VhcmNoLWZvdW5kYXRpb24v&ntb=1",
+     "title": "Department: Research Foundation - News - Purdue University",
+     "snippet": "4 days ago · Purdue News Trustees approve named professorships and headships, distinguished professor, SIS/SLC merger, …Read more",
      "engine": "bing"
     }
    ]
   },
   {
-   "query": "\"Purdue Research Foundation\" official site",
+   "query": "\"Purdue Research Foundation\" director OR commander OR chief OR president",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=664d7052d4ed1f5424b475feb31878c248599eb303e714c1a417d20890e27775JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=25ebc52eed2ba28142ba1b4f81aeec21834ddba8a52c48a2173135db75efd19fJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
      "title": "Purdue University",
      "snippet": "Purdue University is a world-renowned, public research university that advances discoveries in science, technology, engineering and …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=1b64a0baa5e1c263162e41e98c6a608439964483e99108e6b35c8786ba5b75b0JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS8&ntb=1",
-     "title": "Purdue OWL® - Purdue OWL® - Purdue University",
-     "snippet": "The Purdue OWL offers global support through online reference materials and services for creating citations, cover letters, major …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=95bd8f9ba7c1e9aa8799fbe1f07973d9d76af936c02d801a84e800baab8c9934JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvUHVyZHVlX1VuaXZlcnNpdHk&ntb=1",
-     "title": "Purdue University - Wikipedia",
-     "snippet": "Purdue University is a public land-grant research university, with its main campus in West Lafayette, Indiana, United States, and an …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=92c48cbc5506f2af5c1a47efa7811c8f1dafe18fce017d3c08e2ddbce4c77b6eJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS9vd2wvcmVzZWFyY2hfYW5kX2NpdGF0aW9uL3Jlc291cmNlcy5odG1s&ntb=1",
-     "title": "Research and Citation Resources - Purdue OWL® - Purdue University",
-     "snippet": "These resources provide guidance on how to cite sources using American Medical Association (AMA) Style, 10th Ed., including …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=dc9eb01bbc3ad087fc337486ac126e254a1267e4d7a620ea1de99aa57fef00ffJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly9pdC5wdXJkdWUuZWR1L3NlcnZpY2VzL215cHVyZHVlLnBocA&ntb=1",
-     "title": "myPurdue | Purdue University IT",
-     "snippet": "myPurdue is the central online hub for students to connect with student services, financial aid, academics and more during their time …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=75a5d93a7909511c6de2b67663b5d5e6fe541e6ea494018391bf44eb5c30ff5eJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly9jYW1wdXMucHVyZHVlZ2xvYmFsLmVkdS9sb2dpbi5hc3B4&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=127c663c44573111bb6adf5147181d274938ca7f85b157baa1b61f3f3edaa604JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly9jYW1wdXMucHVyZHVlZ2xvYmFsLmVkdS9sb2dpbi5hc3B4&ntb=1",
      "title": "Purdue Global - Sign In",
      "snippet": "Ensure your caps lock key is off. Use the \"SHOW\" button to see what you're typing. If you are still encountering issues, please …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=e885b40a7f872ca875c4dbc294ffde3401f33ef100e11bbbbcd6a6e79d231045JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=223fe1e7-37b5-6e17-3292-f9d7363a6f27&u=a1aHR0cHM6Ly93d3cucHVyZHVlZ2xvYmFsLmVkdS8&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=f49320327fee478ce214066bcc49e07c7350ed64fe911e177e5d145a41336a62JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS8&ntb=1",
+     "title": "Purdue OWL® - Purdue OWL® - Purdue University",
+     "snippet": "The Purdue OWL offers global support through online reference materials and services for creating citations, cover letters, major …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=ef78d2647d905c3b930b6b77f27c8339e2892b5c5f1341f9e1c1138c10de8cbfJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvUHVyZHVlX1VuaXZlcnNpdHk&ntb=1",
+     "title": "Purdue University - Wikipedia",
+     "snippet": "Purdue University is a public land-grant research university, with its main campus in West Lafayette, Indiana, United States, and an …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=7c980322a18cdaeeb1def07f57f4006732e58eae7ef2daf5d4c3412e47ddbd99JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS9vd2wvcmVzZWFyY2hfYW5kX2NpdGF0aW9uL3Jlc291cmNlcy5odG1s&ntb=1",
+     "title": "Research and Citation Resources - Purdue OWL® - Purdue University",
+     "snippet": "These resources provide guidance on how to cite sources using American Medical Association (AMA) Style, 10th Ed., including …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=d348e33633a7a07dbf5fc962c2599d5826f900ab9d57f24a990cad823b491aa5JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly9pdC5wdXJkdWUuZWR1L3NlcnZpY2VzL215cHVyZHVlLnBocA&ntb=1",
+     "title": "myPurdue | Purdue University IT",
+     "snippet": "myPurdue is the central online hub for students to connect with student services, financial aid, academics and more during their time …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=9acf92e0a9da1fb1cc949a0e051b893f0869bdb1591a2f7dcc121deec80e4133JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=03185e9b-e849-6b57-3f14-46abe9ec6a69&u=a1aHR0cHM6Ly93d3cucHVyZHVlZ2xvYmFsLmVkdS8&ntb=1",
+     "title": "Purdue Global - An Accredited Online University",
+     "snippet": "Purdue Global is 100% online so you can fit earning a degree into your busy life. Take undergraduate courses for 3 weeks with no …Read more",
+     "engine": "bing"
+    }
+   ]
+  },
+  {
+   "query": "Purdue Research Foundation contact email phone",
+   "results": [
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=12674f510ef52065c5a300c3050e2333fe029ac8adbb421963d85a7e1b750f18JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly93d3cucHVyZHVlLmVkdS9ob21lLw&ntb=1",
+     "title": "Purdue University",
+     "snippet": "Purdue University is a world-renowned, public research university that advances discoveries in science, technology, engineering and …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=e87aa5b3059bee70f58d0b82756c4fb88b766be3c970e6560007507dda3fcacdJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly9jYW1wdXMucHVyZHVlZ2xvYmFsLmVkdS9sb2dpbi5hc3B4&ntb=1",
+     "title": "Purdue Global - Sign In",
+     "snippet": "Ensure your caps lock key is off. Use the \"SHOW\" button to see what you're typing. If you are still encountering issues, please …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=fd19846479fc0f63299e7250d6127789b59d611e6981c633ec66be59493e8647JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS8&ntb=1",
+     "title": "Purdue OWL® - Purdue OWL® - Purdue University",
+     "snippet": "The Purdue OWL offers global support through online reference materials and services for creating citations, cover letters, major …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=0a0226689c1328a2d667f96a11391ec69f4bc754e27152cffb033e77b5fbf7f2JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvUHVyZHVlX1VuaXZlcnNpdHk&ntb=1",
+     "title": "Purdue University - Wikipedia",
+     "snippet": "Purdue University is a public land-grant research university, with its main campus in West Lafayette, Indiana, United States, and an …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=8f27d00ab0290065adf4fdb9f85527957f168e24f53ddf857e1f8c4bbc9dae85JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly9vd2wucHVyZHVlLmVkdS9vd2wvcmVzZWFyY2hfYW5kX2NpdGF0aW9uL3Jlc291cmNlcy5odG1s&ntb=1",
+     "title": "Research and Citation Resources - Purdue OWL® - Purdue University",
+     "snippet": "These resources provide guidance on how to cite sources using American Medical Association (AMA) Style, 10th Ed., including …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=7ffc099150f1d337f29ac8b13e99f5fdf7b0c553c48aa6bdbadefb93b8919d0bJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly9pdC5wdXJkdWUuZWR1L3NlcnZpY2VzL215cHVyZHVlLnBocA&ntb=1",
+     "title": "myPurdue | Purdue University IT",
+     "snippet": "myPurdue is the central online hub for students to connect with student services, financial aid, academics and more during their time …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=a3df3841720f80c83bb18a5b0928d90a96034db8256e72af6e6cbda6cc960225JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=15e45ea3-1a4d-6cb4-3d63-46931b526d2d&u=a1aHR0cHM6Ly93d3cucHVyZHVlZ2xvYmFsLmVkdS8&ntb=1",
      "title": "Purdue Global - An Accredited Online University",
      "snippet": "Purdue Global is 100% online so you can fit earning a degree into your busy life. Take undergraduate courses for 3 weeks with no …Read more",
      "engine": "bing"
@@ -122,8 +185,8 @@
   }
  ],
  "stats": {
-  "pages": 2,
-  "ok": 2,
+  "pages": 3,
+  "ok": 3,
   "archive": 0,
   "emails": [],
   "phones": []
