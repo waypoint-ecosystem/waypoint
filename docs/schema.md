@@ -61,11 +61,22 @@ A claim can have several source rows. The best state wins. Every Kumu-era claim 
 
 Every answer other than Unknown has its own `sources.csv` row (`field` = `engagement.<question>` or `capability.<function>`). The row records the page and the exact quote that backs it, and it is `verified` only when that page is on an official site.
 
-## Planned files (Phases 2–6)
+## Phase 2 files (Resources)
+
+**facilities.csv** holds one row per facility an org operates: `id` (`fac-`), `name` (as the page prints it), `org_id` (the operating org, which must exist), `facility_type` (lab · range · test site · makerspace · proving ground · other), `location`, `website` (the page that shows it), `description`, `source_id`, `researched` and `review_notes`. An org can have several facilities; a facility has exactly one operating org.
+
+**facility_tests.csv** has one row per test capability: `facility_id`, `test_type` (environmental · electromagnetic and RF · ballistic and live fire · cyber · communications and network · mobility and vehicle · flight and UAS · power and energy · structures and materials · software and integration · human factors and user · CBRN · other), `who_can_use` (`;`-separated, same vocabulary as `engagement.eligible`), `access` (Yes / No / Conditional / Unknown: can an outside innovator use it), `request_label`, `request_url`, `constraints` and `source_id`. A facility lists a test type once.
+
+**facility_domains.csv** maps facilities to the same 20 domains as orgs (`facility_id`, `domain_id`, `source_id`), at most 5 per facility. Domain tags are `inferred`.
+
+**facility_research.csv** records which orgs have been checked (`org_id`, `facilities_found`, `researched`), including orgs where no facility was found, so the backfill knows when it is done.
+
+Every value other than Unknown has its own `sources.csv` row with `record_type` = `facility` and `field` = `facility.exists`, `facility_test.<test type>`, `facility_test.<test type>.access`, `.who_can_use`, `.constraints` or `.request_url`. The row records the page and the exact quote, and it is `verified` only when that page is on an official site. A facility or test is kept only if its quote is on the cited page word for word. A facility must be named on that page.
+
+## Planned files (Phases 3–6)
 
 | File | Holds | Phase |
 |---|---|---|
-| facilities.csv, facility_tests.csv | labs, ranges, test sites, makerspaces; test types, access, request route, constraints | 2 |
 | programs.csv, mechanisms.csv, opportunities.csv | standing programs; funding/contracting instruments; specific calls with status and dates | 3 |
 | pathways.csv | development stages and the roles that handle each (requirements owner, technical authority, program office, ...) | 4 |
 | case_studies.csv | publicly documented innovation journeys, every step sourced | 6 |

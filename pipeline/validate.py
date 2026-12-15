@@ -18,10 +18,11 @@ ID_RE = re.compile(r'^[a-z]+-[A-Za-z0-9_-]{6,}$')
 
 errors, warns = [], []
 orgs, conns, srcs = read('orgs.csv'), read('connections.csv'), read('sources.csv')
-records = {'org': {o['id'] for o in orgs}, 'connection': {c['id'] for c in conns}}
+facs = read('facilities.csv')
+records = {'org': {o['id'] for o in orgs}, 'connection': {c['id'] for c in conns}, 'facility': {f['id'] for f in facs}}
 
 allids = {}
-for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('sources.csv', srcs)]:
+for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('sources.csv', srcs), ('facilities.csv', facs)]:
     for r in rows:
         i = r.get('id', '')
         if not ID_RE.match(i): errors.append(f'{fname}: bad id {i!r}')
@@ -62,14 +63,55 @@ for fname, cols in [('engagement.csv', ['soldier_ideas', 'unsolicited', 'endorse
             if r[c] not in YNCU: errors.append(f'{fname} {r["org_id"]}: {c} must be Yes/No/Conditional/Unknown, not {r[c]!r}')
         if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{fname} {r["org_id"]}: source {r["source_id"]} missing')
 
+# Phase 2 files
+FAC_TYPES = {'lab', 'range', 'test site', 'makerspace', 'proving ground', 'other'}
+TEST_TYPES = {'environmental', 'electromagnetic and RF', 'ballistic and live fire', 'cyber', 'communications and network',
+              'mobility and vehicle', 'flight and UAS', 'power and energy', 'structures and materials',
+              'software and integration', 'human factors and user', 'CBRN', 'other'}
+ELIGIBLE = {'soldier', 'unit', 'dow civilian', 'small business', 'large business', 'university', 'nonprofit', 'individual', 'other government'}
+WEB = re.compile(r'^https?://[^\s"<>]+$', re.I)
+facts, fnames = {f['id'] for f in facs}, set()
+for f in facs:
+    if f['org_id'] not in records['org']: errors.append(f'facilities.csv {f["id"]}: org {f["org_id"]} does not exist')
+    if f['facility_type'] not in FAC_TYPES: errors.append(f'facilities.csv {f["id"]}: facility_type {f["facility_type"]!r} not in {sorted(FAC_TYPES)}')
+    if not f['name'].strip(): errors.append(f'facilities.csv {f["id"]}: name is empty')
+    if f['website'] and not WEB.match(f['website']): errors.append(f'facilities.csv {f["id"]}: website is not a web link')
+    if f['source_id'] and f['source_id'] not in srcids: errors.append(f'facilities.csv {f["id"]}: source {f["source_id"]} missing')
+    k = (f['org_id'], f['name'].strip().lower())
+    if k in fnames: errors.append(f'facilities.csv {f["id"]}: {f["name"]!r} listed twice for the same org')
+    fnames.add(k)
+seen_tests = set()
+for t in read('facility_tests.csv'):
+    tag = f'facility_tests.csv {t["facility_id"]}/{t["test_type"]}'
+    if t['facility_id'] not in facts: errors.append(f'{tag}: facility does not exist')
+    if t['test_type'] not in TEST_TYPES: errors.append(f'{tag}: test_type not in the allowed list')
+    if (t['facility_id'], t['test_type']) in seen_tests: errors.append(f'{tag}: listed twice')
+    seen_tests.add((t['facility_id'], t['test_type']))
+    if t['access'] not in YNCU: errors.append(f'{tag}: access must be Yes/No/Conditional/Unknown, not {t["access"]!r}')
+    for v in filter(None, t['who_can_use'].split(';')):
+        if v not in ELIGIBLE: errors.append(f'{tag}: who_can_use value {v!r} not allowed')
+    if t['request_url'] and not WEB.match(t['request_url']): errors.append(f'{tag}: request_url is not a web link')
+    if t['source_id'] and t['source_id'] not in srcids: errors.append(f'{tag}: source {t["source_id"]} missing')
+seen_fd = set()
+for r in read('facility_domains.csv'):
+    if r['facility_id'] not in facts: errors.append(f'facility_domains.csv: facility {r["facility_id"]} does not exist')
+    if r['domain_id'] not in doms: errors.append(f'facility_domains.csv: domain {r["domain_id"]} is not in domains.csv')
+    if r['source_id'] and r['source_id'] not in srcids: errors.append(f'facility_domains.csv: source {r["source_id"]} missing')
+    seen_fd.add(r['facility_id'])
+for f in seen_fd:
+    if sum(1 for r in read('facility_domains.csv') if r['facility_id'] == f) > 5: errors.append(f'facility_domains.csv: facility {f} has more than 5 domains')
+for r in read('facility_research.csv'):
+    if r['org_id'] not in records['org']: errors.append(f'facility_research.csv: org {r["org_id"]} does not exist')
+
 # Safety: no hidden code or script links anywhere in the published text
 TAG = re.compile(r'</?[a-zA-Z!]|javascript:|vbscript:|data:text/html|\bon[a-z]+\s*=', re.I)
 EMAIL = re.compile(r'^[^\s@<>"\'()]+@[^\s@<>"\'()]+\.[a-z]{2,}$', re.I)
 for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('display_names.csv', read('display_names.csv')),
-                    ('engagement.csv', read('engagement.csv')), ('domains.csv', read('domains.csv'))]:
+                    ('engagement.csv', read('engagement.csv')), ('domains.csv', read('domains.csv')),
+                    ('facilities.csv', facs), ('facility_tests.csv', read('facility_tests.csv'))]:
     for r in rows:
         for k, v in r.items():
-            if v and TAG.search(v): errors.append(f'{fname} {r.get("id") or r.get("org_id")}: {k} contains code or a script link')
+            if v and TAG.search(v): errors.append(f'{fname} {r.get("id") or r.get("org_id") or r.get("facility_id")}: {k} contains code or a script link')
             if k in ('description',) and v and len(v) > 2500: warns.append(f'{fname} {r.get("id")}: description is {len(v)} characters long')
 for o in orgs:
     e = o.get('poc_email', '').strip()
