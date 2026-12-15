@@ -1,1 +1,37 @@
 facility_id,test_type,who_can_use,access,request_label,request_url,constraints,source_id,researched
+fac-0PUAqtUZ,other,,Conditional,Appointment,https://www.fathomwerx.com/appointment,"Not open to the public; must contact FATHOMWERX to gain access.. Secure facility, not open to the public.",src-CCdertuf,2026-12-15
+fac-1RsTqaZR,flight and UAS,,Unknown,,,,src-mtw8hOgH,2026-12-15
+fac-305bLX8o,power and energy,small business;large business;university,Conditional,Contact us,https://bicindiana.com/,"Requires contacting the organization to initiate a project or collaboration.. None specified, though ITAR registration is noted for defense programs.",src-MlEM1QEq,2026-12-15
+fac-34gKsGuG,software and integration,,Unknown,,,,src-m3zWYGdE,2026-12-15
+fac-4tf2JjoN,other,,Conditional,Contact Us,https://www.armiusa.org/initiatives/biofab-startup-lab/about-biofab-startup-lab/,Priority access to lab spaces at partner facility is available for an additional fee.. Companies must meet specific program criteria including U.S. presence and alignment with biofabrication industry needs.,src-jZMmQa91,2026-12-15
+fac-7R6hmT4t,software and integration,,Conditional,Schedule a Consultation,https://www.blackpearl.us/,Requires contacting the organization to request access..,src-D0WTypou,2026-12-15
+fac-9ERsp0Nw,environmental,,Unknown,,,,src-Q4ZbMy2V,2026-12-15
+fac-AfcPcYfK,other,,Unknown,LEARN MORE,https://aal.army/,,src-VWErutqv,2026-12-15
+fac-AtYy532p,power and energy,,Unknown,,,,src-paJRWR15,2026-12-15
+fac-H5nvMmG1,software and integration,,Unknown,,,,src-bUmLpIsz,2026-12-15
+fac-I9LTcog3,flight and UAS,,Unknown,,,,src-Gud3c7vi,2026-12-15
+fac-J6q0httW,flight and UAS,,Unknown,,,,src-mTtKZ9Ye,2026-12-15
+fac-KjvX7sfs,environmental,small business;large business,Unknown,Contact Us,https://www.nextflex.us/,,src-R2byqGpK,2026-12-15
+fac-NGT6iqhA,other,large business;small business;university;nonprofit,Conditional,Become a member,https://www.mxdusa.org/,Access is provided through membership in the MxD network.. Membership is required to access hands-on workshops and collaborative project opportunities.,src-vrDHNyfQ,2026-12-15
+fac-NHspt1DH,software and integration,,Unknown,,,,src-HwUnQwGj,2026-12-15
+fac-NMFMgXY4,software and integration,,Unknown,,,,src-UEmWqHVO,2026-12-15
+fac-RUSv1PpD,other,,Conditional,Become a Member,https://www.biomade.org/partner-with-us,Requires membership in the BioMADE community.. Requires membership.,src-uo08i8CD,2026-12-15
+fac-Ycl1QhTv,other,,Yes,SUBMIT AN INQUIRY,https://www.aimphotonics.com/tap,,src-6IGeCMgr,2026-12-15
+fac-bHZcLKJe,cyber,,Unknown,Account Request,https://www.trmc.osd.mil/accounts/request-account/,,src-dOLQYEQF,2026-12-15
+fac-bgY3Ee5T,other,,Unknown,,,,src-uyunrFny,2026-12-15
+fac-d5Zr1UuQ,ballistic and live fire,,Unknown,,,,src-uyYnCF6u,2026-12-15
+fac-eyT7C5qz,other,,Unknown,Reserve Facility Space,https://misi.tech/index.php,,src-WnJttIq0,2026-12-15
+fac-fonsBRsP,software and integration,small business;large business;university;nonprofit,Conditional,Members Only site,https://www.cwmdconsortium.org/,Must be a CWMD Consortium member.. Registration is open to CWMD Consortium members on a rolling basis.,src-6qy7PlQ4,2026-12-15
+fac-g3Qwgvv2,structures and materials,,Conditional,Become a Member,https://lift.technology/facilities/,Requires membership in the LIFT network.. Membership required to access the network and facilities.,src-f6pt0mF2,2026-12-15
+fac-gvSIjFUE,communications and network,,Unknown,,,,src-N6mxa5LL,2026-12-15
+fac-gvSIjFUE,cyber,,Unknown,,,,src-EqH4qfC3,2026-12-15
+fac-i378mGQ4,software and integration,other government,Unknown,,,,src-LDlR8joW,2026-12-15
+fac-k0unLxa6,other,,Conditional,Request an Automation Assessment,https://arminstitute.org/manufacturing-hub/,Service is currently free for qualifying manufacturers in Southwest PA..,src-uLNdSBrA,2026-12-15
+fac-kVQoSoJ5,other,,Conditional,Contact Us,https://www.arl.psu.edu/contact-us/,Access is restricted to individuals conducting official business with ARL.. Official business with ARL required.,src-yjHsZdDp,2026-12-15
+fac-lCQbBEeQ,other,,Unknown,,,,src-yD1MRnpN,2026-12-15
+fac-lRCx0ZN1,software and integration,,Unknown,,,,src-BXow1gyT,2026-12-15
+fac-nPdJAUxr,flight and UAS,,Unknown,,,,src-DeKQwdgO,2026-12-15
+fac-ndGSB4yk,ballistic and live fire,,Unknown,,,,src-ihjyQnIr,2026-12-15
+fac-rvJ1pkvR,other,,Unknown,,,,src-LolkJRW4,2026-12-15
+fac-tgD53nVL,software and integration,university;small business;large business,Conditional,Call for Abstracts,https://ncsu-las.org/what-we-do/work-with-us/,Requires submission of an abstract and selection through a rigorous process for funding.. Government sponsor required for certain collaborative engagements.,src-f7neoSet,2026-12-15
+fac-xhPD2zJk,power and energy,,Unknown,,,,src-3WM2Ais8,2026-12-15
