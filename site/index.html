@@ -49,10 +49,12 @@
     <details class="typefilter card" id="stagefilter"><summary>Stage: <b>Any</b></summary><div class="typelist"></div></details>
     <details class="typefilter card" id="soldierfilter"><summary>Soldier ideas: <b>Any</b></summary><div class="typelist"></div></details>
     <button type="button" class="pill" id="listbtn" aria-pressed="false">List view</button>
-    <button type="button" class="pill" id="testbtn" aria-pressed="false">Where to test</button>
-    <button type="button" class="pill" id="fundbtn" aria-pressed="false">Funding</button>
-    <button type="button" class="pill" id="transbtn" aria-pressed="false">Transition</button>
-    <button type="button" class="pill" id="facbtn" aria-pressed="false" title="Ring the orgs that run a lab, range, test site or makerspace">Facilities layer</button>
+    <details class="typefilter card" id="resmenu"><summary>Resources <b></b></summary><div class="typelist menulist">
+      <button type="button" class="menuitem" id="testbtn" aria-pressed="false"><span>Where to test</span><small>Labs, ranges and test sites</small></button>
+      <button type="button" class="menuitem" id="fundbtn" aria-pressed="false"><span>Funding</span><small>Programs and open calls</small></button>
+      <button type="button" class="menuitem" id="transbtn" aria-pressed="false"><span>Transition</span><small>Routes and hand-offs by stage</small></button>
+      <button type="button" class="menuitem" id="facbtn" aria-pressed="false"><span>Facilities layer</span><small>Ring the orgs that run a lab, range, test site or makerspace</small></button>
+    </div></details>
   </div>
 </div>
 
@@ -141,13 +143,15 @@
   <div class="cmpwrap"><table class="cmp" id="cmptable"></table></div>
 </section>
 
-<div class="bottomleft card">
+<div class="bottomleft card" id="statbar">
   <span class="badge b-verified">✓ Verified</span>
   <span class="badge b-aging">Aging</span>
   <span class="badge b-stale">▲ Stale</span>
   <span class="badge b-unverified">○ Unverified</span>
   <span class="meta" id="meta"></span>
+  <button type="button" class="stathide" id="stathide" aria-label="Hide the legend" aria-expanded="true" aria-controls="statbar">‹</button>
 </div>
+<button type="button" class="stattab" id="stattab" aria-label="Show the legend" aria-expanded="false" aria-controls="statbar" hidden>Legend <span aria-hidden="true">›</span></button>
 
 <div class="zoom card">
   <button type="button" class="iconbtn" id="zin" aria-label="Zoom in">+</button>

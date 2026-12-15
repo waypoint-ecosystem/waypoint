@@ -86,6 +86,16 @@ a{color:var(--accent)}
 
 /* bottom */
 .bottomleft{position:fixed;left:24px;bottom:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--radius-standard);z-index:5}
+/* the legend shows on load, then slides off to the left and leaves a small tab */
+.bottomleft{transition:transform .35s ease,visibility 0s}
+.bottomleft.tucked{transform:translateX(calc(-100% - 32px));visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
+.stathide{width:24px;height:24px;margin-left:2px;padding:0;border:0;border-radius:var(--radius-small);background:transparent;color:var(--ink-muted);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.stathide:hover{background:var(--surface-sunken);color:var(--ink)}
+.stattab{position:fixed;left:0;bottom:20px;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 12px;border:0;border-radius:0 var(--radius-standard) var(--radius-standard) 0;background:var(--surface-raised);box-shadow:var(--shadow-medium);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;z-index:5}
+.stattab:hover{color:var(--accent)}
+/* laptop widths with a panel open: lift the zoom buttons clear of the legend */
+@media (min-width: 861px) and (max-width: 1440px){body:not(.nodrawer) .zoom{right:496px;bottom:78px}}
+@media (prefers-reduced-motion: reduce){.bottomleft,.bottomleft.tucked{transition:none}}
 .meta{margin-left:6px;font-size:11px;color:var(--ink-muted)}
 .zoom{position:fixed;right:448px;bottom:20px;display:flex;gap:2px;padding:4px;border-radius:var(--radius-standard);z-index:5}
 .foot{position:fixed;right:24px;bottom:20px;max-width:400px;padding:6px 10px;text-align:right;font-size:11px;color:var(--ink-muted);background:var(--surface-raised);border-radius:var(--radius-standard);box-shadow:var(--shadow-subtle);z-index:5}
@@ -141,14 +151,25 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
   body:not(.nodrawer) .zoom{display:none}
   .bottomleft{left:12px;bottom:12px;max-width:calc(100% - 150px)}
   .bottomleft .badge{display:none}
+  .bottomleft{flex-wrap:nowrap}
+  .stathide{width:32px;height:32px;flex:0 0 auto}
+  .stattab{bottom:12px;height:44px}
   .foot{display:none}
-  body:not(.nodrawer) .bottomleft{display:none}
+  body:not(.nodrawer) .bottomleft,body:not(.nodrawer) .stattab{display:none}
 }
 
 /* Phase 1: filters, engagement, capabilities, compare */
 .topleft:has(details[open]){z-index:8}
 .row2{flex-wrap:wrap}
 .typefilter summary b{font-weight:600;color:var(--accent)}
+.typefilter summary b:empty{display:none}
+.menulist{width:270px}
+.menuitem{display:block;width:100%;padding:8px 10px;border:0;border-radius:var(--radius-small);background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.menuitem:hover{background:var(--surface-sunken)}
+.menuitem small{display:block;font-size:11.5px;line-height:1.4;color:var(--ink-muted)}
+.menuitem[aria-pressed="true"]{background:var(--accent-soft)}
+.menuitem[aria-pressed="true"] span{color:var(--accent);font-weight:600}
+.menuitem[aria-pressed="true"] span::after{content:" ✓"}
 .typelist .fnote{margin:6px 8px 2px;font-size:11.5px;color:var(--ink-muted);line-height:1.4}
 .typelist .clear{display:block;margin:4px 8px 2px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:12px;cursor:pointer}
 .typelist input[type=radio]{accent-color:var(--accent);width:16px;height:16px}

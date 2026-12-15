@@ -2,6 +2,8 @@
 
 ## 2026-12-15: Outside DoW filters on their own row
 - Decision (owner): the "Outside DoW" filters (Industry & consortia, Academia, State & regional, Allies) sit right under the branch filters instead of running across the map on the same row. Desktop only; phones keep the single swipeable row.
+- Decision (owner): Where to test, Funding, Transition and Facilities layer move into one **Resources** menu. Its label shows which one is on.
+- Decision (owner): the legend bar (bottom left) shows for 25 seconds, then slides left into a small **Legend** tab that brings it back. It won't hide while the pointer or keyboard is on it, and the arrow hides it right away.
 
 ## 2026-12-15: Phase 4 Transition
 - Decision (owner): build order is 4, then 5, then 6, as separate PRs. The Navigator pilot (Communications) waits until the Funding and Transition data has landed.
