@@ -45,7 +45,7 @@
     $('meta').textContent = data.meta.orgs + ' orgs · ' + data.meta.connections + ' links · ' +
       (data.meta.last_pull ? 'last pull ' + data.meta.last_pull : 'updated ' + data.meta.built);
     (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
-    buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi();
+    buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet();
     document.body.classList.add('nodrawer');
     openFromHash();
   }
@@ -99,9 +99,38 @@
     cy.elements().not(hood).addClass('faded');
     node.connectedEdges().addClass('hot');
     hood.nodes().addClass('nbr'); node.addClass('sel');
-    if (center) cy.animate({ center: { eles: node }, zoom: Math.max(cy.zoom(), 0.9) }, { duration: 350 });
+    var mob = isPhone();
+    if (center || mob) {
+      // on a phone, park the org in the strip of map between the top bar and the sheet
+      var z = Math.max(cy.zoom(), 0.9), pos = node.position(), h = cy.height(), top = mob ? 190 : 0, bottom = mob ? h * 0.42 : 0;
+      var ty = mob ? top + (h - top - bottom) / 2 : h / 2;
+      cy.animate({ zoom: z, pan: { x: cy.width() / 2 - pos.x * z, y: ty - pos.y * z } }, { duration: 350 });
+    }
     showCard(n);
     if (location.hash !== '#/org/' + id) history.replaceState(null, '', '#/org/' + id);
+  }
+
+  function isPhone() { return window.innerWidth <= 860; }
+  function setSheet(full) {
+    $('drawer').classList.toggle('full', !!full);
+    $('sheethandle').setAttribute('aria-expanded', full ? 'true' : 'false');
+    $('sheethandle').setAttribute('aria-label', full ? 'Show less' : 'Show full details');
+  }
+  function wireSheet() {
+    var d = $('drawer'), h = $('sheethandle'), y0 = null;
+    h.addEventListener('click', function () { setSheet(!d.classList.contains('full')); });
+    var start = function (e) { y0 = (e.touches ? e.touches[0] : e).clientY; };
+    var end = function (e) {
+      if (y0 == null) return;
+      var dy = (e.changedTouches ? e.changedTouches[0] : e).clientY - y0; y0 = null;
+      if (dy < -40) setSheet(true);
+      else if (dy > 40) { if (d.classList.contains('full')) setSheet(false); else clearSelection(); }
+    };
+    h.addEventListener('touchstart', start, { passive: true }); h.addEventListener('touchend', end);
+    d.querySelector('.orghead').addEventListener('touchstart', start, { passive: true });
+    d.querySelector('.orghead').addEventListener('touchend', end);
+    // scrolling the short sheet opens it all the way
+    d.addEventListener('scroll', function () { if (isPhone() && !d.classList.contains('full') && d.scrollTop > 24) setSheet(true); });
   }
 
   function clearSelection() {
@@ -160,6 +189,7 @@
       li.appendChild(btn); list.appendChild(li);
     });
     $('drawer').hidden = false; $('drawer').scrollTop = 0; document.body.classList.remove('nodrawer');
+    setSheet(false);
   }
 
   function suggestUrl(n) {

@@ -47,6 +47,7 @@ a{color:var(--accent)}
 .typelist input{accent-color:var(--accent);width:16px;height:16px}
 
 /* drawer */
+.sheethandle{display:none}
 .drawer{position:fixed;top:24px;right:24px;bottom:100px;width:400px;display:flex;flex-direction:column;gap:12px;overflow:auto;z-index:6;scrollbar-width:thin}
 .orgcard,.conncard{padding:18px}
 .orghead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -160,4 +161,20 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
 }
 @media (max-width: 860px){
   .typelist{position:fixed;top:186px;left:12px;right:12px;width:auto;max-height:55vh;overflow:auto}
+}
+
+/* Phone: org card is a bottom sheet. Opens short so the map stays visible; swipe or tap the handle for the full card. */
+@media (max-width: 860px){
+  .drawer{left:0;right:0;bottom:0;top:auto;width:auto;max-height:none;height:42vh;gap:0;padding:0 4px 12px;
+    background:var(--surface-raised);border-radius:18px 18px 0 0;box-shadow:var(--shadow-overlay);
+    transition:height .25s ease;overscroll-behavior:contain;z-index:9}
+  .drawer.full{height:calc(100vh - 72px);height:calc(100dvh - 72px)}
+  .drawer .card{box-shadow:none;background:transparent;border-radius:0}
+  .drawer .conncard{border-top:1px solid var(--border-subtle)}
+  .orgcard{padding-top:4px}
+  .sheethandle{display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:2;flex:0 0 auto;
+    width:100%;height:26px;margin:0;padding:0;border:0;background:var(--surface-raised);cursor:grab;touch-action:none}
+  .sheethandle span{width:44px;height:5px;border-radius:3px;background:var(--ink-muted);opacity:.6}
+  .orgname{font-size:18px}
+  .orglogo{max-height:48px;max-width:96px;margin-top:10px}
 }
