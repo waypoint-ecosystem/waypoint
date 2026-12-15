@@ -1,5 +1,10 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Page check on the 11 flagged connections, monthly status task
+- Decision (owner): run the one-off Gemini page check on the 11 flagged connections (#18, #20, #23, #32, #33, #40, #44, #45, #50, #51, #60). The owner's decisions stay applied; the check only reports.
+- New `pipeline/connection_check.py` and `connection-check.yml` (manual start, Gemini, no Claude usage). It reads both orgs' pages and keeps a finding only if its quote is on the page word for word and the page names both orgs. It never edits data; it opens one report PR. Result per row: confirmed, different, or no proof ("no proof" is not "No").
+- Scheduled task created: **WayPoint monthly PR check**, 2nd of each month at 10:23 AM Eastern, light read-only status of open PRs and the Monthly fetch, Monthly update, Weekly and Deploy site runs. Only the monthly task, per the owner (no Monday one).
+
 ## 2026-12-15: Phase 3 Funding
 - Decision (owner): open calls are a clickable link to the page where each org lists its open calls, not individual calls.
 - Decision (owner): everything pulled for one org comes in one pull. One Gemini call per org returns its programs, funding mechanisms and its open-calls page together.
