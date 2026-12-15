@@ -49,6 +49,8 @@
     <details class="typefilter card" id="stagefilter"><summary>Stage: <b>Any</b></summary><div class="typelist"></div></details>
     <details class="typefilter card" id="soldierfilter"><summary>Soldier ideas: <b>Any</b></summary><div class="typelist"></div></details>
     <button type="button" class="pill" id="listbtn" aria-pressed="false">List view</button>
+    <button type="button" class="pill" id="testbtn" aria-pressed="false">Where to test</button>
+    <button type="button" class="pill" id="facbtn" aria-pressed="false" title="Ring the orgs that run a lab, range, test site or makerspace">Facilities layer</button>
   </div>
 </div>
 
@@ -66,6 +68,7 @@
     <p class="orgdesc" id="o-desc"></p>
     <dl class="fields" id="o-fields"></dl>
     <div id="o-p1"></div>
+    <div id="o-fac" class="orgfac" hidden></div>
     <div class="orgfoot">
       <span class="badge" id="o-fresh"></span>
       <span class="footacts"><button type="button" class="linkbtn" id="o-compare">+ Compare</button>
@@ -82,6 +85,20 @@
   <div class="listhead"><h2 class="cardtitle">All organizations <span class="count" id="listcount"></span></h2>
   <button type="button" class="iconbtn" id="listclose" aria-label="Close list view">✕</button></div>
   <ul id="listitems" class="listitems"></ul>
+</section>
+
+<section id="testview" class="listview testview card" aria-label="Where to test a prototype" hidden>
+  <div class="listhead"><h2 class="cardtitle">Where to test <span class="count" id="testcount"></span></h2>
+  <button type="button" class="iconbtn" id="testclose" aria-label="Close where to test">✕</button></div>
+  <p class="testlead">Labs, ranges, test sites and makerspaces that publish how to use them. Pick what you need to test; orgs that match are ringed on the map.</p>
+  <div class="testfilters">
+    <label class="sr" for="t-q">Search facilities</label><input id="t-q" type="search" autocomplete="off" placeholder="Search facilities">
+    <label class="sr" for="t-type">Test type</label><select id="t-type"></select>
+    <label class="sr" for="t-dom">Domain</label><select id="t-dom"></select>
+    <label class="sr" for="t-fac">Facility type</label><select id="t-fac"></select>
+    <label class="sr" for="t-acc">Access</label><select id="t-acc"></select>
+  </div>
+  <ul id="testitems" class="testitems"></ul>
 </section>
 
 <div class="tray card" id="tray" hidden>

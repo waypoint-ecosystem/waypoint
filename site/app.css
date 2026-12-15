@@ -102,6 +102,29 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
 .noscript{position:fixed;inset:40% 10% auto;text-align:center}
 
 /* phone and small tablet */
+/* Phase 2: Where to test + facilities layer */
+.testview{width:460px}
+.testlead{margin:8px 0 0;font-size:12.5px;color:var(--ink-muted)}
+.testfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.testfilters input,.testfilters select{height:34px;min-width:0;padding:0 8px;border:1px solid var(--border-subtle);border-radius:var(--radius-standard);background:var(--surface-raised);color:var(--ink);font:inherit;font-size:13px}
+.testfilters input{grid-column:1/-1}
+.testitems{list-style:none;margin:8px 0 0;padding:0;overflow:auto;flex:1 1 auto}
+.fcard{padding:12px 2px;border-top:1px solid var(--border-subtle)}
+.fcard .fname{display:block;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.fcard .fname:hover{color:var(--accent)}
+.fcard .fmeta{margin-top:2px;font-size:12px;color:var(--ink-muted)}
+.fcard .fdesc{margin:6px 0 0;font-size:13px;color:var(--ink-secondary)}
+.ftest{margin-top:8px;padding:8px 10px;border-radius:var(--radius-standard);background:var(--surface-raised);font-size:12.5px;color:var(--ink-secondary)}
+.ftest .trow{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ftest b{color:var(--ink);font-weight:600}
+.ftest .line{margin-top:4px}
+.ftest a,.fcard a{color:var(--accent)}
+.acc{display:inline-flex;padding:1px 7px;border-radius:var(--radius-small);font-size:11.5px;font-weight:600}
+.acc-yes{background:#24402f;color:#9ad8b0}.acc-cond{background:#44381c;color:#e6c97a}.acc-no{background:#4a2a2a;color:#e8a0a0}.acc-unk{background:#2a3238;color:#a9b4ba}
+.fsrc{margin-top:6px;font-size:11.5px;color:var(--ink-muted)}
+.orgfac{margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.orgfac h3{margin:0 0 4px;font-size:12px;font-weight:500;color:var(--ink-muted)}
+.orgfac .fcard:first-of-type{border-top:0}
 @media (max-width: 860px){
   .topleft{top:12px;left:12px;right:12px;max-width:none}
   .brandbar{width:auto;gap:10px;padding:8px 10px}
