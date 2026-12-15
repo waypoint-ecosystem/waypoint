@@ -5,7 +5,7 @@
     repo: 'https://github.com/waypoint-ecosystem/waypoint',
     googleForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeY2B34UiSTSNofHdKAoMF0EGXqBSnXF1rICU6DTNqK1G4u9Q/viewform', // project Gmail's suggestion form
     // Visitor counts (GoatCounter, free, no cookies, no personal data). Counts page loads and which org cards get opened.
-    counter: 'https://waypoint-ecosystem.goatcounter.com/count'
+    counter: 'https://waypoint-eco.goatcounter.com/count'
   };
   var counted = {};
   function count(path, title) {
