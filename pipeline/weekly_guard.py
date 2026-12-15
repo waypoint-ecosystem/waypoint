@@ -3,7 +3,7 @@ Merge when the week is routine; otherwise leave the PR open with a comment sayin
 A merge made with the workflow's own token does not trigger other workflows, so this starts the site deploy itself."""
 import json, os, subprocess, sys, time
 
-ALLOWED = {'data/link_status.csv', 'data/page_fingerprints.json'}
+ALLOWED = {'data/link_status.csv', 'data/page_fingerprints.json', 'reports/audit-queue.csv'}
 pr, repo = os.environ['PR'], os.environ['GITHUB_REPOSITORY']
 
 def gh(*a):

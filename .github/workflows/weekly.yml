@@ -20,6 +20,8 @@ jobs:
         run: echo "today=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
       - name: Check links, page changes and news feeds
         run: python pipeline/weekly_check.py
+      - name: Refresh data audit and work queue
+        run: python pipeline/audit.py
       - name: Open review pull request
         id: cpr
         uses: peter-evans/create-pull-request@v7
@@ -34,6 +36,7 @@ jobs:
             data/link_status.csv
             data/page_fingerprints.json
             reports/*.md
+            reports/audit-queue.csv
       - name: Auto-merge routine weeks
         # Merges on its own only when the PR touches nothing but link status, fingerprints and reports, and the week found
         # no newly dead links, no renamed or moved pages and no possible new orgs. Otherwise it stays open for Ray.

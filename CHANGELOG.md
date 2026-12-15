@@ -1,5 +1,15 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Phase 0, foundation for the roadmap
+- Decision (Ray): build all roadmap phases, 0–6 (`docs/roadmap.md`), from the product assessment brief. Defaults in use until changed: the brief's 10 domains, Communications as the Navigator pilot, logos stay up (removal on request), daily Gemini backfill in Phase 1, SBIR.gov/DSIP for funding, one PR per phase.
+- `data/sources.csv`: evidence for every claim (record, field, URL, source type, checked date, state, confidence). Seeded with 3,092 rows tagging every Kumu-era claim as `unverified`, and the 111 untyped links as `inferred`. Nothing is marked verified by automation.
+- `pipeline/ids.py`: new IDs for every record type (`elem-`, `conn-`, `src-`, `prog-`, `fac-`, ...), checked against all data files so none repeat.
+- `pipeline/validate.py` runs before every deploy and stops it on duplicate IDs, links to missing records, or bad states/types.
+- `pipeline/audit.py` writes `reports/audit-latest.md` and the work list `reports/audit-queue.csv` (highest priority first). It refreshes with every weekly pull.
+- Audit findings: 0 of 350 orgs verified; 111 placeholder connections; no POCs yet; 46 orgs missing a core field; 7 orgs had the word "none" as their website (now treated as no website on the map); 3 possible duplicate pairs; 26 orgs share a website with another org (e.g. DEVCOM C5ISR Center lists the Armaments Center's site).
+- Footer now says: independent project, not affiliated with or endorsed by the U.S. Army or DoW; public sources only, never submit CUI. The GitHub suggestion form carries the same CUI warning.
+- Added `docs/schema.md`, `docs/data-policy.md`, `docs/roadmap.md`.
+
 ## 2026-12-14: v1 seed pulled from Kumu
 - Source: Kumu "Innovation Ecosystem" map by kumu.io/ZoicLabs (embed 7f88755d98bce85a79766bfb5f5a92c3). Last edits in source: 2023-07-27.
 - Pulled 359 elements, 438 connections, 337 logos, plus map settings.

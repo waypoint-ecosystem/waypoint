@@ -4,7 +4,7 @@ labels: [suggestion]
 body:
   - type: markdown
     attributes:
-      value: "Thanks for helping keep WayPoint current. Every suggestion is reviewed before it goes live."
+      value: "Thanks for helping keep WayPoint current. Every suggestion is reviewed before it goes live.\n\n**Public information only.** This form is public. Do not submit classified information, CUI, FOUO, internal briefings, or anyone's private contact details. Link to the official public page that backs up your change."
   - type: dropdown
     id: kind
     attributes:
