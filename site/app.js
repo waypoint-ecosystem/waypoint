@@ -62,7 +62,7 @@
     $('meta').textContent = data.meta.orgs + ' orgs · ' + data.meta.connections + ' links · ' +
       (data.meta.last_pull ? 'last pull ' + data.meta.last_pull : 'updated ' + data.meta.built);
     (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
-    data.facilities = data.facilities || []; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); data.facilities = data.facilities || []; initTest();
+    data.facilities = data.facilities || []; data.funding = data.funding || {}; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); initTest(); initFund();
     document.body.classList.add('nodrawer');
     count('/', 'WayPoint map');
     openFromHash();
@@ -277,7 +277,7 @@
       if (n.poc_phone) box.appendChild(el('div', 'mono', n.poc_phone));
       add('POC', box, { node: true });
     } else add('POC', '', { empty: 'Not yet listed' });
-    renderPhase1(n); renderOrgFac(n);
+    renderPhase1(n); renderOrgFac(n); renderOrgFund(n);
     var cb = $('o-compare'), inCmp = compareIds.indexOf(n.id) > -1;
     cb.textContent = inCmp ? '✓ In compare' : '+ Compare'; cb.setAttribute('aria-pressed', inCmp ? 'true' : 'false');
     var fr = FRESH[n.fresh] || FRESH.unverified, b = $('o-fresh');
@@ -583,7 +583,7 @@
     $('t-q').addEventListener('input', function () { tf.q = this.value.trim().toLowerCase(); renderTest(true); });
     $('testbtn').addEventListener('click', function () {
       testOpen = $('testview').hidden; $('testview').hidden = !testOpen; this.setAttribute('aria-pressed', testOpen ? 'true' : 'false');
-      if (testOpen) { $('listview').hidden = true; $('listbtn').setAttribute('aria-pressed', 'false'); $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTest(); }
+      if (testOpen) { $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; $('listview').hidden = true; $('listbtn').setAttribute('aria-pressed', 'false'); $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTest(); }
       else { if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer'); paintLayer(); }
     });
     $('testclose').addEventListener('click', function () { $('testbtn').click(); });
@@ -597,6 +597,84 @@
     box.hidden = false;
     box.appendChild(el('h3', null, 'Facilities and test capabilities (' + fl.length + ')'));
     var ul = el('ul', 'connlist'); fl.forEach(function (f) { ul.appendChild(facCard(f, true)); }); box.appendChild(ul);
+  }
+
+  // ---------- Phase 3: funding ----------
+  var ff = { q: '', mech: '', who: '', stage: '', calls: '' }, fundOpen = false;
+  function fundCard(oid, inCard) {
+    var F = DATA.funding[oid], o = byId[oid], li = el('li', 'fcard');
+    if (!inCard) {
+      var nm = el('button', 'fname', o.label); nm.type = 'button';
+      nm.addEventListener('click', function () { fundOpen = false; $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); select(oid, true); });
+      li.appendChild(nm); li.appendChild(el('div', 'fmeta', [o.group, o.type].filter(Boolean).join(' · ')));
+    }
+    if (F.calls && safeUrl(F.calls.url)) { var a = linkTo(li, F.calls.url, 'Open calls page'); a.className = 'callslink'; }
+    else li.appendChild(el('div', 'nofund', 'Open calls page: not found yet'));
+    (F.progs || []).forEach(function (p) {
+      var b = el('div', 'ftest'), r = el('div', 'trow'); r.appendChild(el('b', null, p.name)); b.appendChild(r);
+      if (p.desc) b.appendChild(el('div', 'line', p.desc));
+      if (p.web && safeUrl(p.web)) { var l = el('div', 'line'); linkTo(l, p.web, 'Program page'); b.appendChild(l); }
+      li.appendChild(b);
+    });
+    (F.mechs || []).forEach(function (m) {
+      var b = el('div', 'ftest'), r = el('div', 'trow'); r.appendChild(el('b', null, m.type));
+      var pg = (F.progs || []).filter(function (p) { return p.id === m.prog; })[0]; if (pg) r.appendChild(el('span', 'acc acc-unk', pg.name));
+      b.appendChild(r);
+      if (m.who) b.appendChild(el('div', 'line', 'Who can apply: ' + m.who.map(function (w) { return WHO[w] || w; }).join(', ')));
+      if (m.stage) b.appendChild(el('div', 'line', 'Stage: ' + m.stage.join(', ')));
+      if (m.amount) b.appendChild(el('div', 'line', 'Amount: ' + m.amount));
+      if (m.apply && safeUrl(m.apply)) { var l2 = el('div', 'line', 'How to apply: '); linkTo(l2, m.apply, 'Apply page'); b.appendChild(l2); }
+      li.appendChild(b);
+    });
+    var st = FRESH[(F.calls && F.calls.state === 'verified') || (F.progs || []).some(function (p) { return p.state === 'verified'; }) ? 'verified' : 'unverified'];
+    var when = (F.calls && F.calls.checked) || ((F.progs || [])[0] || {}).checked || ((F.mechs || [])[0] || {}).checked || '';
+    li.appendChild(el('div', 'fsrc', st[1] + (when ? ' ' + when : '') + ' · quoted from the org\'s own pages'));
+    return li;
+  }
+  function fundMatches(oid) {
+    var F = DATA.funding[oid], o = byId[oid]; if (!o) return false;
+    var ms = F.mechs || [];
+    if (ff.mech && !ms.some(function (m) { return m.type === ff.mech; })) return false;
+    if (ff.who && !ms.some(function (m) { return (m.who || []).indexOf(ff.who) > -1; })) return false;
+    if (ff.stage && !ms.some(function (m) { return (m.stage || []).indexOf(ff.stage) > -1; })) return false;
+    if (ff.calls === 'yes' && !F.calls) return false;
+    if (ff.q) { var hay = [o.label, o.name].concat((F.progs || []).map(function (p) { return p.name + ' ' + (p.desc || ''); })).join(' ').toLowerCase(); if (hay.indexOf(ff.q) < 0) return false; }
+    return true;
+  }
+  function renderFund() {
+    var ul = $('fundlist'); ul.textContent = '';
+    var ids = Object.keys(DATA.funding).filter(fundMatches).sort(function (a, b) { return byId[a].label.localeCompare(byId[b].label); });
+    $('fundcount').textContent = ids.length + ' of ' + Object.keys(DATA.funding).length;
+    if (!ids.length) ul.appendChild(el('li', 'fcard', 'No org matches. Try clearing a filter. Orgs not researched yet are not listed.'));
+    ids.forEach(function (id) { ul.appendChild(fundCard(id, false)); });
+  }
+  function initFund() {
+    var mc = {}, wc = {}, sc = {}, nc = 0;
+    Object.keys(DATA.funding).forEach(function (id) {
+      var F = DATA.funding[id]; if (F.calls) nc++;
+      (F.mechs || []).forEach(function (m) { mc[m.type] = (mc[m.type] || 0) + 1; (m.who || []).forEach(function (w) { wc[w] = (wc[w] || 0) + 1; }); (m.stage || []).forEach(function (g) { sc[g] = (sc[g] || 0) + 1; }); });
+    });
+    var ks = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }); };
+    fillSelect('f-mech', 'Route', ks(mc).map(function (k) { return [k, k + ' (' + mc[k] + ')']; }));
+    fillSelect('f-who', 'Who', ks(wc).map(function (k) { return [k, cap1(WHO[k] || k) + ' (' + wc[k] + ')']; }));
+    fillSelect('f-stage', 'Stage', ks(sc).map(function (k) { return [k, cap1(k) + ' (' + sc[k] + ')']; }));
+    fillSelect('f-calls', 'Open calls', [['yes', 'Has an open-calls page (' + nc + ')']]);
+    [['f-mech', 'mech'], ['f-who', 'who'], ['f-stage', 'stage'], ['f-calls', 'calls']].forEach(function (p) { $(p[0]).addEventListener('change', function () { ff[p[1]] = this.value; renderFund(); }); });
+    $('f-q').addEventListener('input', function () { ff.q = this.value.trim().toLowerCase(); renderFund(); });
+    $('fundbtn').addEventListener('click', function () {
+      fundOpen = $('fundview').hidden; $('fundview').hidden = !fundOpen; this.setAttribute('aria-pressed', fundOpen ? 'true' : 'false');
+      if (fundOpen) {
+        ['testview', 'listview'].forEach(function (id) { $(id).hidden = true; }); $('testbtn').setAttribute('aria-pressed', 'false'); $('listbtn').setAttribute('aria-pressed', 'false'); testOpen = false; paintLayer();
+        $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderFund();
+      } else if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer');
+    });
+    $('fundclose').addEventListener('click', function () { $('fundbtn').click(); });
+  }
+  function renderOrgFund(n) {
+    var box = $('o-fund'); box.textContent = '';
+    if (!DATA.funding[n.id]) { box.hidden = true; return; }
+    box.hidden = false; box.appendChild(el('h3', null, 'Funding'));
+    var ul = el('ul', 'connlist'); ul.appendChild(fundCard(n.id, true)); box.appendChild(ul);
   }
 
   function search(q) {
@@ -639,7 +717,7 @@
     $('zout').addEventListener('click', function () { cy.zoom({ level: cy.zoom() / 1.3, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } }); });
     $('zfit').addEventListener('click', fit);
     $('listbtn').addEventListener('click', function () {
-      var open = $('listview').hidden;
+      var open = $('listview').hidden; if (open) { $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; }
       $('listview').hidden = !open; this.setAttribute('aria-pressed', open ? 'true' : 'false');
       if (open) { $('drawer').hidden = true; document.body.classList.remove('nodrawer'); }
       else if (current) { $('drawer').hidden = false; } else document.body.classList.add('nodrawer');

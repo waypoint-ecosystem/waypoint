@@ -1,5 +1,13 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Phase 3 Funding
+- Decision (owner): open calls are a clickable link to the page where each org lists its open calls, not individual calls.
+- Decision (owner): everything pulled for one org comes in one pull. One Gemini call per org returns its programs, funding mechanisms and its open-calls page together.
+- Consequence: no weekly SBIR.gov / DSIP / SAM.gov feed is built, so no `SAM_API_KEY` is needed. Open-calls links are covered by the same page checks as other links.
+- New data files: `programs.csv`, `mechanisms.csv`, `opportunities.csv` (one open-calls link per org), `funding_research.csv`. Validator checks, schema section and `sources.csv` rows for every value. Same quote rule as before: a value without its quote on the cited page is left blank.
+- New `pipeline/phase3_backfill.py` and `phase3-backfill.yml` (daily, Gemini, both keys, one open PR `backfill-phase3`, stops when every org is checked; starts right after this merges). Offline fake-Gemini test: an invented program, a bad mechanism type, a bad who value and a bad stage quote were all dropped.
+- New **Funding** button: orgs with funding info, each with an **Open calls page** link, programs and routes (route, who can apply, stage, amount, how to apply). Filters: search, route, who, stage, has an open-calls page. Funding also shows on the org card. The tab is empty until the first backfill PR is merged.
+
 ## 2026-12-15: Phase 2 data cleanup
 - Decision (owner): fix the questionable Phase 2 facility rows now.
 - Removed Scranton and Iowa Army Ammunition Plants: the cited page was the generic army.mil home page with no facility or test information. Their domain tags and source rows went with them. 91 facilities remain.

@@ -82,3 +82,17 @@ Every value other than Unknown has its own `sources.csv` row with `record_type` 
 | case_studies.csv | publicly documented innovation journeys, every step sourced | 6 |
 
 Each value in these files gets a `sources.csv` row. "Unknown" means no authoritative public answer was found, and it is never turned into "No".
+
+## Phase 3 files (funding)
+
+One Gemini pull per org returns all of that org's funding facts together. Open calls are NOT tracked one by one (owner decision 2026-12-15): each org gets at most one link to the page where it lists its open calls.
+
+**programs.csv** (`prog-` IDs): `id`, `name`, `org_id`, `description` (30 words max), `website`, `source_id`, `researched`, `review_notes`. A named program, fund or office the org itself runs.
+
+**mechanisms.csv** (`mech-` IDs): `id`, `org_id`, `program_id` (blank for an org-level route), `mechanism_type` (SBIR, STTR, OTA / prototype agreement, BAA, grant, cooperative agreement, CRADA, prize or challenge, contract, consortium membership, other), `who_can_apply` (`;` list from the eligible values), `stage` (`;` list from the stage values), `amount` (as printed), `apply_url`, `source_id`, `researched`. Who, stage, amount and apply link are blank unless they have their own quote on the page.
+
+**opportunities.csv** (`opp-` IDs): `id`, `org_id`, `label`, `url`, `source_id`, `researched`. One row per org at most: the page where that org lists its open calls.
+
+**funding_research.csv**: `org_id`, `programs_found`, `researched`. Which orgs have been checked, so the daily backfill knows what is left.
+
+Every value has a `sources.csv` row (record_type `program`, `mechanism` or `opportunity`) with the page quote. A value with no proof is left blank (Unknown), never turned into No.

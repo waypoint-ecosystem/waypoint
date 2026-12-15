@@ -19,7 +19,7 @@
 | **0 Foundation** | sources.csv evidence file, ID generator, validator on every deploy, data audit and work queue (refreshed weekly), CUI warnings, independence disclaimer, schema/policy docs | The owner merges; audit shows the real baseline |
 | **1 Discovery** | domain taxonomy, org-to-domain tags, engagement fields, capability matrix, domain/stage/Soldier-ideas filters, compare view, daily Gemini backfill until filled | priority orgs have domains and engagement answers with sources |
 | **2 Resources** | facilities and test capabilities, access and request routes, a facilities layer on the map, Resources tab (**Where to test**, shipped 2026-12-15) | a user can find where to test a prototype |
-| **3 Funding** | programs, mechanisms, individual opportunities with status and deadlines, weekly checks of SBIR.gov / DSIP (SAM.gov if a key is registered), Funding tab | open calls are separate from standing programs |
+| **3 Funding** | programs, mechanisms, individual opportunities with status and deadlines, one Gemini pull per org, an open-calls link per org (not individual calls), Funding tab (built 2026-12-15; data fills in through the daily backfill) | open calls are separate from standing programs |
 | **4 Transition** | transition relationship types, pathways by stage, Transition tab | a user can see who takes it past prototype |
 | **5 Navigator** | guided intake, transparent ranked matching, next steps, PDF export; piloted on one domain first | the pilot domain gives sensible paths |
 | **6 Learn** | case studies, anonymous "where did you get stuck" form, aggregate trends | the first sourced case studies are live |
@@ -30,7 +30,7 @@
 - Navigator pilot domain: Communications.
 - Logos: keep all (owner). Removal on request.
 - Daily Gemini backfill in Phase 1: yes, "pump as much as you need" (owner). It supports a second key (`GEMINI_API_KEY_2`) if a second Gemini account is set up.
-- Funding sources: SBIR.gov and DSIP, plus SAM.gov once the owner registers a free key on the project account (Phase 3).
+- Funding (owner, 2026-12-15): each org's own pages are the source. Open calls are a link to the org's open-calls page, not individual calls. Everything about one org comes in one pull. No SBIR.gov, DSIP or SAM.gov feeds, so no SAM key is needed.
 - Footer: "Independent project. Not affiliated with or endorsed by the U.S. Army or DoW." No names attached.
 - One PR per phase, built straight through. Claude alerts the owner whenever he has to act.
 

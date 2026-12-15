@@ -19,10 +19,12 @@ ID_RE = re.compile(r'^[a-z]+-[A-Za-z0-9_-]{6,}$')
 errors, warns = [], []
 orgs, conns, srcs = read('orgs.csv'), read('connections.csv'), read('sources.csv')
 facs = read('facilities.csv')
-records = {'org': {o['id'] for o in orgs}, 'connection': {c['id'] for c in conns}, 'facility': {f['id'] for f in facs}}
+progs, mechs, opps = read('programs.csv'), read('mechanisms.csv'), read('opportunities.csv')
+records = {'org': {o['id'] for o in orgs}, 'connection': {c['id'] for c in conns}, 'facility': {f['id'] for f in facs},
+           'program': {r['id'] for r in progs}, 'mechanism': {r['id'] for r in mechs}, 'opportunity': {r['id'] for r in opps}}
 
 allids = {}
-for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('sources.csv', srcs), ('facilities.csv', facs)]:
+for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('sources.csv', srcs), ('facilities.csv', facs), ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps)]:
     for r in rows:
         i = r.get('id', '')
         if not ID_RE.match(i): errors.append(f'{fname}: bad id {i!r}')
@@ -103,12 +105,51 @@ for f in seen_fd:
 for r in read('facility_research.csv'):
     if r['org_id'] not in records['org']: errors.append(f'facility_research.csv: org {r["org_id"]} does not exist')
 
+# Phase 3 files: programs, mechanisms, open-calls pages
+MECHS = {'SBIR', 'STTR', 'OTA / prototype agreement', 'BAA', 'grant', 'cooperative agreement', 'CRADA', 'prize or challenge', 'contract', 'consortium membership', 'other'}
+STAGES3 = {'concept', 'prototype', 'demonstration', 'technical testing', 'operational experimentation', 'integration', 'transition', 'fielding'}
+pnames, pids3 = set(), {r['id']: r for r in progs}
+for r in progs:
+    tag = f'programs.csv {r["id"]}'
+    if r['org_id'] not in records['org']: errors.append(f'{tag}: org {r["org_id"]} does not exist')
+    if not r['name'].strip(): errors.append(f'{tag}: name is empty')
+    if r['website'] and not WEB.match(r['website']): errors.append(f'{tag}: website is not a web link')
+    if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{tag}: source {r["source_id"]} missing')
+    k = (r['org_id'], r['name'].strip().lower())
+    if k in pnames: errors.append(f'{tag}: {r["name"]!r} listed twice for the same org')
+    pnames.add(k)
+seen_m = set()
+for r in mechs:
+    tag = f'mechanisms.csv {r["id"]}'
+    if r['org_id'] not in records['org']: errors.append(f'{tag}: org {r["org_id"]} does not exist')
+    if r['program_id'] and (r['program_id'] not in pids3 or pids3[r['program_id']]['org_id'] != r['org_id']): errors.append(f'{tag}: program {r["program_id"]} does not exist for this org')
+    if r['mechanism_type'] not in MECHS: errors.append(f'{tag}: mechanism_type {r["mechanism_type"]!r} not allowed')
+    if (r['org_id'], r['program_id'], r['mechanism_type']) in seen_m: errors.append(f'{tag}: listed twice')
+    seen_m.add((r['org_id'], r['program_id'], r['mechanism_type']))
+    for v in filter(None, r['who_can_apply'].split(';')):
+        if v not in ELIGIBLE: errors.append(f'{tag}: who_can_apply value {v!r} not allowed')
+    for v in filter(None, r['stage'].split(';')):
+        if v not in STAGES3: errors.append(f'{tag}: stage value {v!r} not allowed')
+    if r['apply_url'] and not WEB.match(r['apply_url']): errors.append(f'{tag}: apply_url is not a web link')
+    if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{tag}: source {r["source_id"]} missing')
+opp_orgs = set()
+for r in opps:
+    tag = f'opportunities.csv {r["id"]}'
+    if r['org_id'] not in records['org']: errors.append(f'{tag}: org {r["org_id"]} does not exist')
+    if r['org_id'] in opp_orgs: errors.append(f'{tag}: more than one open-calls page for the org (one link per org)')
+    opp_orgs.add(r['org_id'])
+    if not WEB.match(r['url']): errors.append(f'{tag}: url is not a web link')
+    if r['source_id'] and r['source_id'] not in srcids: errors.append(f'{tag}: source {r["source_id"]} missing')
+for r in read('funding_research.csv'):
+    if r['org_id'] not in records['org']: errors.append(f'funding_research.csv: org {r["org_id"]} does not exist')
+
 # Safety: no hidden code or script links anywhere in the published text
 TAG = re.compile(r'</?[a-zA-Z!]|javascript:|vbscript:|data:text/html|\bon[a-z]+\s*=', re.I)
 EMAIL = re.compile(r'^[^\s@<>"\'()]+@[^\s@<>"\'()]+\.[a-z]{2,}$', re.I)
 for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('display_names.csv', read('display_names.csv')),
                     ('engagement.csv', read('engagement.csv')), ('domains.csv', read('domains.csv')),
-                    ('facilities.csv', facs), ('facility_tests.csv', read('facility_tests.csv'))]:
+                    ('facilities.csv', facs), ('facility_tests.csv', read('facility_tests.csv')),
+                    ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps)]:
     for r in rows:
         for k, v in r.items():
             if v and TAG.search(v): errors.append(f'{fname} {r.get("id") or r.get("org_id") or r.get("facility_id")}: {k} contains code or a script link')

@@ -125,6 +125,10 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
 .orgfac{margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle)}
 .orgfac h3{margin:0 0 4px;font-size:12px;font-weight:500;color:var(--ink-muted)}
 .orgfac .fcard:first-of-type{border-top:0}
+/* Phase 3: Funding */
+.callslink{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border-radius:var(--radius-standard);background:var(--surface-raised);font-size:13px;font-weight:600}
+.callslink::after{content:"↗";font-weight:400}
+.nofund{margin-top:6px;font-size:12.5px;color:var(--ink-muted);font-style:italic}
 @media (max-width: 860px){
   .topleft{top:12px;left:12px;right:12px;max-width:none}
   .brandbar{width:auto;gap:10px;padding:8px 10px}

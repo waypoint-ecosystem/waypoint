@@ -50,6 +50,7 @@
     <details class="typefilter card" id="soldierfilter"><summary>Soldier ideas: <b>Any</b></summary><div class="typelist"></div></details>
     <button type="button" class="pill" id="listbtn" aria-pressed="false">List view</button>
     <button type="button" class="pill" id="testbtn" aria-pressed="false">Where to test</button>
+    <button type="button" class="pill" id="fundbtn" aria-pressed="false">Funding</button>
     <button type="button" class="pill" id="facbtn" aria-pressed="false" title="Ring the orgs that run a lab, range, test site or makerspace">Facilities layer</button>
   </div>
 </div>
@@ -69,6 +70,7 @@
     <dl class="fields" id="o-fields"></dl>
     <div id="o-p1"></div>
     <div id="o-fac" class="orgfac" hidden></div>
+    <div id="o-fund" class="orgfac" hidden></div>
     <div class="orgfoot">
       <span class="badge" id="o-fresh"></span>
       <span class="footacts"><button type="button" class="linkbtn" id="o-compare">+ Compare</button>
@@ -99,6 +101,20 @@
     <label class="sr" for="t-acc">Access</label><select id="t-acc"></select>
   </div>
   <ul id="testitems" class="testitems"></ul>
+</section>
+
+<section id="fundview" class="listview testview card" aria-label="Funding" hidden>
+  <div class="listhead"><h2 class="cardtitle">Funding <span class="count" id="fundcount"></span></h2>
+  <button type="button" class="iconbtn" id="fundclose" aria-label="Close funding">✕</button></div>
+  <p class="testlead">Programs and funding routes each org publishes. "Open calls page" goes to the page where that org lists its current calls, not to a single call.</p>
+  <div class="testfilters">
+    <label class="sr" for="f-q">Search funding</label><input id="f-q" type="search" autocomplete="off" placeholder="Search orgs and programs">
+    <label class="sr" for="f-mech">Funding route</label><select id="f-mech"></select>
+    <label class="sr" for="f-who">Who can apply</label><select id="f-who"></select>
+    <label class="sr" for="f-stage">Stage</label><select id="f-stage"></select>
+    <label class="sr" for="f-calls">Open calls</label><select id="f-calls"></select>
+  </div>
+  <ul id="fundlist" class="testitems"></ul>
 </section>
 
 <div class="tray card" id="tray" hidden>
