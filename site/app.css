@@ -47,7 +47,7 @@ a{color:var(--accent)}
 .typelist input{accent-color:var(--accent);width:16px;height:16px}
 
 /* drawer */
-.drawer{position:fixed;top:24px;right:24px;bottom:72px;width:400px;display:flex;flex-direction:column;gap:12px;overflow:auto;z-index:6;scrollbar-width:thin}
+.drawer{position:fixed;top:24px;right:24px;bottom:100px;width:400px;display:flex;flex-direction:column;gap:12px;overflow:auto;z-index:6;scrollbar-width:thin}
 .orgcard,.conncard{padding:18px}
 .orghead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--identity)}
@@ -89,7 +89,7 @@ body.nodrawer .zoom{right:24px;bottom:78px}
 body.nodrawer .topleft{max-width:calc(100vw - 48px)}
 
 /* list view */
-.listview{position:fixed;top:24px;right:24px;bottom:72px;width:400px;padding:18px;display:flex;flex-direction:column;z-index:7}
+.listview{position:fixed;top:24px;right:24px;bottom:100px;width:400px;padding:18px;display:flex;flex-direction:column;z-index:7}
 .listhead{display:flex;justify-content:space-between;align-items:center}
 .listitems{list-style:none;margin:10px 0 0;padding:0;overflow:auto;flex:1 1 auto}
 .listitems .grp{margin-top:14px;font-family:var(--font-ibmplex-mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--identity)}
