@@ -1,5 +1,12 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Phase 2 (Resources), data and research
+- Decision (Ray): Phase 2 ships as two PRs. This is the first, data and research with no site changes. The facilities map layer and the Resources tab follow in a second PR.
+- New data files: `facilities.csv`, `facility_tests.csv`, `facility_domains.csv` and `facility_research.csv` (which orgs have been checked). Facility types: lab, range, test site, makerspace, proving ground, other ("proving ground" added by Ray). See `docs/schema.md`.
+- New "Phase 2 backfill" workflow (`phase2-backfill.yml`, daily 5:43 AM ET, and right after this is merged). Gemini reads each org's own pages for facilities the org operates and what can be tested there. Same quote rule as Phase 1: a facility is kept only if its quote is on the cited page word for word and the page names the facility; a test, its access, who can use it and its constraints each need their own quote, otherwise they stay Unknown. Orgs with testing capabilities go first. Results pile up in one PR (`backfill-phase2`). It stops when every org has been checked.
+- `validate.py` now checks the Phase 2 files: known orgs, facilities and domains, allowed values, existing sources, web-only links, and no code in text.
+- No facilities are in the data yet. The 2023 Kumu seed has none, so every facility comes from the backfill.
+
 ## 2026-12-14: Cleanup, faster connection review, link preview, visitor counts, Partners split
 - **Partners split (Ray: "I don't want it misunderstood as WayPoint partners").** The 18 non-DoW orgs are now in four filters under an "Outside DoW" label: Industry & consortia (7), Academia (5), State & regional (5) and Allies (1, NATO DIANA). Where these orgs had no org type, one was filled in from general knowledge and flagged for confirmation. The monthly research treats the four as one pool.
 - **Duplicates merged** (`pipeline/merge_orgs.py`): Indiana Innovation Institute, Office of Small Business Programs and Systems Engineering Research Center each had an empty second copy. Connections were moved to the kept record. There are now 347 orgs.
