@@ -1,7 +1,7 @@
 # Waypoint seed data: changelog
 
 ## 2026-12-14: Project email signature
-- Signature for waypoint.ecosystem@gmail.com: logo, "WayPoint / DoW innovation ecosystem map", site link, "Suggest an edit" link, "Public information only. Never send CUI to this address.", and the independence line. No personal name, by Ray's call. The HTML is in `brand/email-signature.html`, and the logo is served from the site at `assets/email/waypoint-signature-logo.png`, so Gmail can load it by link.
+- Signature for waypoint.ecosystem@gmail.com: logo, "WayPoint / Innovation ecosystem map", site link and "Suggest an edit" link. Kept minimal by Ray's call: no personal name, no "DoW", no CUI or independence lines. The HTML is in `brand/email-signature.html`, and the logo is served from the site at `assets/email/waypoint-signature-logo.png`, so Gmail can load it by link.
 
 ## 2026-12-14: Security hardening
 - Browser lockdown (Content Security Policy): the site only runs its own scripts and loads its own fonts, images and data. Nothing from other sites can run in the page.
