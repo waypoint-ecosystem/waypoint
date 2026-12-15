@@ -1,6 +1,6 @@
 name: Monthly update
 # Runs right after each successful Monthly fetch. Google Gemini reads the saved batch, plain-code checks keep only what the
-# saved official pages back up word for word, and one pull request is opened for Ray. No Claude usage. Never merges itself.
+# saved official pages back up word for word, and one pull request is opened for the owner. No Claude usage. Never merges itself.
 on:
   workflow_run:
     workflows: ['Monthly fetch']

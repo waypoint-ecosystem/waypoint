@@ -1,7 +1,7 @@
 name: Phase 2 backfill
 # Runs both Gemini keys at once, as far as their daily limits allow, daily until every org has been checked for facilities and what they can test. Google Gemini reads each org's own pages;
 # plain code keeps only answers whose quote is on the cited page. Results pile up in one open PR (backfill-phase2)
-# that Ray can merge whenever; unmerged days carry forward. No Claude usage. Never merges itself.
+# that the owner can merge whenever; unmerged days carry forward. No Claude usage. Never merges itself.
 on:
   schedule:
     - cron: '43 10 * * *'

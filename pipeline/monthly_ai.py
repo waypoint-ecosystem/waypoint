@@ -4,7 +4,7 @@ each org's saved official pages, then applies only what passes plain-code checks
   - every POC name, email and phone must appear word for word on the saved page it cites, or it is dropped;
   - an org is verified only if Gemini confirms it from a saved page on an official domain;
   - parent_org must be an existing org name; a new website must be a page that actually loaded; a new name must appear
-    on the cited page and is always listed for Ray's review.
+    on the cited page and is always listed for the owner's review.
 Writes data/*.csv in one pass, appends CHANGELOG.md, and writes reports/monthly-<YYYY-MM>.md (the PR body).
 Needs GEMINI_API_KEY. Optional GEMINI_MODEL; otherwise the newest Flash model the key can use is picked automatically."""
 import csv, json, os, re, sys, time, datetime, urllib.parse as up
@@ -292,7 +292,7 @@ def main():
     L += ['', '## (b) Corrections (%d)' % len(rep['fixes']), ''] + ['- **%s** · %s: "%s" → "%s" ([source](%s))' % (n, f, (old[:80] + '…') if len(old) > 80 else old, (new[:120] + '…') if len(new) > 120 else new, s) for n, f, old, new, s in rep['fixes']] or ['None.']
     L += ['', '## Connections typed (%d)' % len(rep['conn_typed']), ''] + ['- %s **%s** %s ([source](%s))' % x for x in rep['conn_typed']] or ['None.']
     L += ['', '## Display names added (%d)' % len(rep['dn']), ''] + ['- %s → **%s**' % (n, d) for n, d, _ in rep['dn']] or ['None.']
-    L += ['', '## (c) Needs Ray\'s judgment', '', '**Renames, mergers, moves:**', ''] + (['- **%s**: %s' % x for x in rep['judge']] or ['None.'])
+    L += ['', '## (c) Needs the owner\'s judgment', '', '**Renames, mergers, moves:**', ''] + (['- **%s**: %s' % x for x in rep['judge']] or ['None.'])
     L += ['', '**Questionable connections:**', ''] + (['- %s → %s: %s' % x for x in rep['conn_q']] or ['None.'])
     L += ['', '**Not verified this month:**', ''] + (['- %s: %s' % x for x in rep['unverified']] or ['None.'])
     L += ['', '<details><summary>POC values dropped by the word-for-word check (%d)</summary>' % len(rep['dropped']), ''] + ['- %s · %s: %s' % x for x in rep['dropped']] + ['', '</details>']

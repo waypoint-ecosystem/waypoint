@@ -2,7 +2,7 @@
 
 Every claim that came from the 2023 Kumu map gets a source row saying so,
 marked unverified. Connections Kumu never typed get 'inferred'. Nothing is
-marked verified here: only the monthly review (with a real page) or Ray can do that.
+marked verified here: only the monthly review (with a real page) or the owner can do that.
 Safe to re-run: existing rows are kept and only missing seed rows are added.
 """
 import csv, os, sys

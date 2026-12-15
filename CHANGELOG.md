@@ -1,5 +1,11 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Name cleanup, unconnected orgs at hub size, last four connection decisions
+- Decision (owner): remove every personal name from the repo text. Docs, workflow comments, pipeline messages and reports now say "the owner". Data files are untouched. Past commits and merged PR text still carry the name, because the "Protect main" ruleset forbids rewriting history.
+- Decision (owner): orgs with no connections stay unconnected but are drawn at hub size (same on the build side and in the browser, so label boxes still match). Now JRAC joins DIANA and OrthoWorx in that row below the map.
+- Applied the four held connection decisions: #18 removed NASC-CMG and added ATI runs NASC; #20 now SOSSEC runs SCCI; #44 now DASD(TRAC) sponsors Geophysical Detection of Nuclear Proliferation; #51 removed JRAC-USD(R&E). Each new or changed claim is an `unverified` owner-decision row in `sources.csv`. 424 connections.
+- Rows #23, #32, #33, #40, #45, #50, #60 stay "partners with".
+
 ## 2026-12-15: Floating map (like the original Kumu map)
 - Decision (owner): the map should behave like the Kumu original: a round "moving globe" where you can click, hold and drag an org out of the way. Settle and stop (no constant drifting), and a dropped org stays where it is released.
 - Drag any org and the orgs it is linked to follow, as if the links were springs. Label boxes push each other apart, so labels still don't overlap. About 6 seconds after you let go everything is still and the animation stops.
@@ -23,27 +29,27 @@
 - Layout fix: the collision pass that keeps labels from overlapping stopped after 3,000 rounds, which was not enough once the connections changed (123 overlaps). It now allows up to 12,000 rounds and still stops as soon as nothing overlaps (0 overlaps, about 18 seconds).
 
 ## 2026-12-15: Phase 2 (Resources), data and research
-- Decision (Ray): Phase 2 ships as two PRs. This is the first, data and research with no site changes. The facilities map layer and the Resources tab follow in a second PR.
-- New data files: `facilities.csv`, `facility_tests.csv`, `facility_domains.csv` and `facility_research.csv` (which orgs have been checked). Facility types: lab, range, test site, makerspace, proving ground, other ("proving ground" added by Ray). See `docs/schema.md`.
+- Decision (owner): Phase 2 ships as two PRs. This is the first, data and research with no site changes. The facilities map layer and the Resources tab follow in a second PR.
+- New data files: `facilities.csv`, `facility_tests.csv`, `facility_domains.csv` and `facility_research.csv` (which orgs have been checked). Facility types: lab, range, test site, makerspace, proving ground, other ("proving ground" added by the owner). See `docs/schema.md`.
 - New "Phase 2 backfill" workflow (`phase2-backfill.yml`, daily 5:43 AM ET, and right after this is merged). Gemini reads each org's own pages for facilities the org operates and what can be tested there. Same quote rule as Phase 1: a facility is kept only if its quote is on the cited page word for word and the page names the facility; a test, its access, who can use it and its constraints each need their own quote, otherwise they stay Unknown. Orgs with testing capabilities go first. Results pile up in one PR (`backfill-phase2`). It stops when every org has been checked.
 - `validate.py` now checks the Phase 2 files: known orgs, facilities and domains, allowed values, existing sources, web-only links, and no code in text.
 - No facilities are in the data yet. The 2023 Kumu seed has none, so every facility comes from the backfill.
 
 ## 2026-12-14: Cleanup, faster connection review, link preview, visitor counts, Partners split
-- **Partners split (Ray: "I don't want it misunderstood as WayPoint partners").** The 18 non-DoW orgs are now in four filters under an "Outside DoW" label: Industry & consortia (7), Academia (5), State & regional (5) and Allies (1, NATO DIANA). Where these orgs had no org type, one was filled in from general knowledge and flagged for confirmation. The monthly research treats the four as one pool.
+- **Partners split (owner: "I don't want it misunderstood as WayPoint partners").** The 18 non-DoW orgs are now in four filters under an "Outside DoW" label: Industry & consortia (7), Academia (5), State & regional (5) and Allies (1, NATO DIANA). Where these orgs had no org type, one was filled in from general knowledge and flagged for confirmation. The monthly research treats the four as one pool.
 - **Duplicates merged** (`pipeline/merge_orgs.py`): Indiana Innovation Institute, Office of Small Business Programs and Systems Engineering Research Center each had an empty second copy. Connections were moved to the kept record. There are now 347 orgs.
 - **Websites.** 7 orgs that had "none" as their website are now blank and flagged for research. DEVCOM C5ISR Center now points to c5isrcenter.devcom.army.mil instead of the Armaments Center's site. 24 orgs that share a website with another org are flagged in `review_notes` for the monthly research.
 - **Connection review sped up.** The Monthly fetch can now be run by hand with bigger batches ("Run workflow" in Actions: orgs per group, connections). The run right after this change is merged retypes every remaining placeholder connection (71) in one pass, then the monthly update opens its PR as usual.
 - **Navy news feed fixed.** It now uses navy.mil's current feed address (Site=1067), taken from the Navy's RSS page.
 - **Link preview.** Pasting the WayPoint link into Teams, Outlook, Signal or a text now shows the logo, title and "Who's who in DoW innovation, and how to reach them."
 - **Visitor counts (GoatCounter).** Free, no cookies, no personal data. It counts page loads and which org cards get opened, skips browsers with "Do Not Track" on, and sends to the `waypoint-eco` GoatCounter account.
-- Decision (Ray): WayPoint gets unveiled once every phase is complete.
+- Decision (owner): WayPoint gets unveiled once every phase is complete.
 
 ## 2026-12-14: Filter menus fit the screen
-- The Domain, Stage, Soldier-ideas and Type menus now stop above the bottom of the screen and scroll inside, instead of running off the page on shorter screens (Ray had to zoom out to 90% to reach the bottom). Each menu is sized to the space actually available when it opens, so it works when the filter row wraps onto two lines in narrower windows.
+- The Domain, Stage, Soldier-ideas and Type menus now stop above the bottom of the screen and scroll inside, instead of running off the page on shorter screens (the owner had to zoom out to 90% to reach the bottom). Each menu is sized to the space actually available when it opens, so it works when the filter row wraps onto two lines in narrower windows.
 
 ## 2026-12-14: Project email signature
-- Signature for waypoint.ecosystem@gmail.com: logo, "WayPoint / Innovation ecosystem map", site link and "Suggest an edit" link. Kept minimal by Ray's call: no personal name, no "DoW", no CUI or independence lines. The HTML is in `brand/email-signature.html`, and the logo is served from the site at `assets/email/waypoint-signature-logo.png`, so Gmail can load it by link.
+- Signature for waypoint.ecosystem@gmail.com: logo, "WayPoint / Innovation ecosystem map", site link and "Suggest an edit" link. Kept minimal by the owner's call: no personal name, no "DoW", no CUI or independence lines. The HTML is in `brand/email-signature.html`, and the logo is served from the site at `assets/email/waypoint-signature-logo.png`, so Gmail can load it by link.
 
 ## 2026-12-14: Security hardening
 - Browser lockdown (Content Security Policy): the site only runs its own scripts and loads its own fonts, images and data. Nothing from other sites can run in the page.
@@ -52,17 +58,17 @@
 - `validate.py` stops a deploy if any published text holds HTML tags, script links (`javascript:`), event handlers, a malformed POC email, or a non-web intake link. Tested with a planted `<img onerror>`: the deploy was blocked.
 
 ## 2026-12-14: Updates show up right away on phones
-- Ray's iPhone kept showing the old layout after the phone fix went live. Every deploy now stamps the page's style and script links with that deploy's version, and the map data is always fetched fresh, so browsers can't keep showing an old copy.
+- The owner's iPhone kept showing the old layout after the phone fix went live. Every deploy now stamps the page's style and script links with that deploy's version, and the map data is always fetched fresh, so browsers can't keep showing an old copy.
 
 ## 2026-12-14: Phone layout, org card as a bottom sheet
-- Ray: on phones the org card covered almost the whole screen. Now, on screens 860 px wide or less, it opens as a short sheet (42% of the screen) with the map still visible above it, and the selected org is parked in the visible strip of map. Swipe up, tap the handle, or scroll the card to open it fully. Swipe down to shrink it, then swipe down again to close. Desktop is unchanged.
+- The owner: on phones the org card covered almost the whole screen. Now, on screens 860 px wide or less, it opens as a short sheet (42% of the screen) with the map still visible above it, and the selected org is parked in the visible strip of map. Swipe up, tap the handle, or scroll the card to open it fully. Swipe down to shrink it, then swipe down again to close. Desktop is unchanged.
 
 ## 2026-12-14: Phase 1 backfill at full speed
-- Decision (Ray): "have those geminis both run to fill as much as they can now."
+- Decision (owner): "have those geminis both run to fill as much as they can now."
 - Both Gemini keys now work at the same time, each paced on its own, while org pages download 8 at a time. There's no daily batch cap: each run keeps going until every org is done, both keys hit Google's daily limit, or a 320-minute time budget runs out. Whatever is left continues on the next daily run.
 
 ## 2026-12-14: Phase 1, discovery (domains, how to engage, what each org offers)
-- Domains (Ray): 20 in `data/domains.csv`. These are the brief's 10, plus Counter-UAS, Space and Medical, plus PNT & navigation, Software & DevSecOps, Training & simulation, Mobility & platforms, Weapons & effects, CBRN & force protection, and Quantum & microelectronics.
+- Domains (owner): 20 in `data/domains.csv`. These are the brief's 10, plus Counter-UAS, Space and Medical, plus PNT & navigation, Software & DevSecOps, Training & simulation, Mobility & platforms, Weapons & effects, CBRN & force protection, and Quantum & microelectronics.
 - New data files: `org_domains.csv`, `engagement.csv` (accepts Soldier ideas, unsolicited proposals, endorsement needed, who can engage, stages, where to start) and `capabilities.csv` (10 functions). Every answer is Yes / No / Conditional / Unknown. Unknown is never turned into No.
 - "Phase 1 backfill" workflow runs daily (09:43 UTC) and starts as soon as this is merged. Gemini reads each org's own pages (saved Monthly fetch pages, plus "work with us / industry / submit" pages on the org's site, plus one web search). Plain code keeps an answer only if Gemini quotes the cited page and the quote is on that page word for word. 80 orgs a day in audit-queue order, adjustable with repo variable `BACKFILL_BATCH`. A second key (`GEMINI_API_KEY_2`) is used when the first hits its daily limit. Results pile up in one PR (`backfill-phase1`) that carries forward until merged. It stops when every org is done.
 - Map: new Domain, Stage and Soldier-ideas filters (with "researched so far" counts). The map refits to the filtered orgs.
@@ -73,7 +79,7 @@
 - Both suggestion forms (Google Form and GitHub) now lead with a bold "PUBLIC INFORMATION ONLY. NEVER SUBMIT CUI." warning and end with a required "public information only" confirmation box.
 
 ## 2026-12-14: Phase 0, foundation for the roadmap
-- Decision (Ray): build all roadmap phases, 0–6 (`docs/roadmap.md`), from the product assessment brief. Defaults in use until changed: the brief's 10 domains, Communications as the Navigator pilot, logos stay up (removal on request), daily Gemini backfill in Phase 1, SBIR.gov/DSIP for funding, one PR per phase.
+- Decision (owner): build all roadmap phases, 0–6 (`docs/roadmap.md`), from the product assessment brief. Defaults in use until changed: the brief's 10 domains, Communications as the Navigator pilot, logos stay up (removal on request), daily Gemini backfill in Phase 1, SBIR.gov/DSIP for funding, one PR per phase.
 - `data/sources.csv`: evidence for every claim (record, field, URL, source type, checked date, state, confidence). Seeded with 3,092 rows tagging every Kumu-era claim as `unverified`, and the 111 untyped links as `inferred`. Nothing is marked verified by automation.
 - `pipeline/ids.py`: new IDs for every record type (`elem-`, `conn-`, `src-`, `prog-`, `fac-`, ...), checked against all data files so none repeat.
 - `pipeline/validate.py` runs before every deploy and stops it on duplicate IDs, links to missing records, or bad states/types.
@@ -99,7 +105,7 @@
 - Branch filter: OSD offices (R&E, A&S, I&S, CDAO, etc.) roll up into "OSD / Joint" at the top level; detail stays on each org card.
 - Relationship types: reports to, funds, runs, partners with, feeds into.
 - POC research order: no branch priority.
-- Weekly pull: Sunday night. Approver: Ray only.
+- Weekly pull: Sunday night. Approver: the owner only.
 - Suggestions: Google Form on the project Gmail plus a GitHub issue form.
 - Background: option F, three-quarter topographic contours with a faint map grid on soft black (upper left left open for the title and search). Modern full-screen map layout with floating panels.
 
@@ -125,11 +131,11 @@
 - Added `pipeline/monthly_fetch.py` and the "Monthly fetch" workflow (1st of each month, 06:17 UTC; also runs once when this is merged). Pulls the whole monthly batch in one pass on GitHub's servers: each org's home page, leadership/about/contact pages and a leader/contact web search, saved to the `research-cache` branch (never published).
 - Fallbacks for sites that block bots (98 blocked and 48 timed out on the first weekly run): Internet Archive copy, then web search. Google search is used if `GOOGLE_CSE_KEY` and `GOOGLE_CSE_ID` repo secrets exist; otherwise DuckDuckGo, then Bing.
 - Monthly update now works from the saved batch and opens one PR, with live web lookups only to fill gaps.
-- Weekly pull auto-merges routine weeks (`pipeline/weekly_guard.py`): only when the PR touches nothing but link status, fingerprints and reports, with no newly dead links, no renamed/moved pages and no possible new orgs. Otherwise the PR stays open with a comment saying why. Decision: Ray, 2026-12-14 ("if GitHub has an auto feature why would we not do it").
+- Weekly pull auto-merges routine weeks (`pipeline/weekly_guard.py`): only when the PR touches nothing but link status, fingerprints and reports, with no newly dead links, no renamed/moved pages and no possible new orgs. Otherwise the PR stays open with a comment saying why. Decision: the owner, 2026-12-14 ("if GitHub has an auto feature why would we not do it").
 
 ## 2026-12-14: Monthly update runs on Gemini in GitHub Actions
 - New "Monthly update" workflow runs right after each Monthly fetch: Google Gemini (free tier, newest Flash model the key can use; set repo variable `GEMINI_MODEL` to pin one) reads the saved pages and returns POCs, corrections, connection types and display names. No Claude usage.
-- Checks in plain code before anything is written: every POC name, email and phone must appear word for word on the saved page it cites (if the named person fails, the whole POC is dropped); verified only when an official page confirms the core details; parent must be an existing org; a new website must have loaded; name changes are always listed for Ray. Reversed-direction links are marked questionable, not flipped.
+- Checks in plain code before anything is written: every POC name, email and phone must appear word for word on the saved page it cites (if the named person fails, the whole POC is dropped); verified only when an official page confirms the core details; parent must be an existing org; a new website must have loaded; name changes are always listed for the owner. Reversed-direction links are marked questionable, not flipped.
 - Opens one PR (`monthly-update-YYYY-MM`). Never merges itself.
 - Note: Gemini's free tier may use what's sent to improve Google products. Only public web pages and this public dataset are sent.
 - Fixed `data/display_names.csv`: 4 names with commas were not quoted, so the map showed "Army Acquisition" and "Energy" instead of the full names.
