@@ -378,8 +378,9 @@ def main():
         rows['capabilities.csv'] = [r for r in rows['capabilities.csv'] if r['org_id'] != oid] + [cap]
         print('%-60s pages=%d domains=%d' % (o['name'][:60], len(pages), len(picked)))
 
-    for f, cols in COLS.items():
-        write(D(f), cols, sorted(rows[f], key=lambda r: (r['org_id'], r.get('domain_id', ''))))
+    for f, cols in COLS.items():  # drop rows for orgs that were merged or removed since they were researched
+        write(D(f), cols, sorted([r for r in rows[f] if r['org_id'] in orgs], key=lambda r: (r['org_id'], r.get('domain_id', ''))))
+    srcs = [x for x in srcs if x['record_type'] != 'org' or x['record_id'] in orgs]
     write(D('sources.csv'), SRC_COLS, srcs)
     left = len([i for i in queue if i not in {r['org_id'] for r in rows['engagement.csv']}])
     L = ['# Phase 1 backfill · %s' % TODAY, '',

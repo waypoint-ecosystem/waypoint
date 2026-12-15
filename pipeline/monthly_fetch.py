@@ -17,8 +17,10 @@ import requests
 D = 'data/'
 MONTH = os.environ.get('MONTH') or datetime.date.today().strftime('%Y-%m')
 OUT = os.environ.get('OUT_DIR', 'research') + '/' + MONTH + '/'
-PER_GROUP, N_CONN = 10, 40
-GROUPS = ['Army', 'Navy / USMC', 'Air Force / Space Force', 'OSD / Joint', 'Partners']
+PER_GROUP = int(os.environ.get('ORGS_PER_GROUP') or 10)
+N_CONN = int(os.environ.get('N_CONNECTIONS') or 40)
+GROUPS = ['Army', 'Navy / USMC', 'Air Force / Space Force', 'OSD / Joint', 'Non-DoW']
+NON_DOW = {'Industry & consortia', 'Academia', 'State & regional', 'Allies'}   # researched as one pool
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 WayPointBot/1.0 (+https://github.com/waypoint-ecosystem/waypoint)',
       'Accept-Language': 'en-US,en;q=0.9'}
 KEYWORDS = re.compile(r'leader|leadership|about|contact|staff|director|commander|command-team|team|biograph|bios?\b|people|who-we-are|org(anization)?-?chart|headquarters|points?-of-contact|poc', re.I)
@@ -168,7 +170,7 @@ def main():
     byid = {o['id']: o for o in orgs}
     sel = []
     for g in GROUPS:
-        pool = [o for o in orgs if o['branch_group'] == g]
+        pool = [o for o in orgs if o['branch_group'] == g or (g == 'Non-DoW' and o['branch_group'] in NON_DOW)]
         pool.sort(key=lambda o: (o['verified_date'] != '', o['verified_date']))   # blank first, then oldest; file order breaks ties
         sel += pool[:PER_GROUP]
     conns = [c for c in csv.DictReader(open(D + 'connections.csv', encoding='utf-8-sig')) if c['relationship_source'].startswith('auto: default')][:N_CONN]

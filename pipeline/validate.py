@@ -78,6 +78,10 @@ for r in read('engagement.csv'):
     u = r.get('intake_url', '').strip()
     if u and not re.match(r'^https?://[^\s"<>]+$', u, re.I): errors.append(f'engagement.csv {r["org_id"]}: intake_url is not a web link')
 
+GROUPS = {'Army', 'Navy / USMC', 'Air Force / Space Force', 'OSD / Joint', 'Industry & consortia', 'Academia', 'State & regional', 'Allies'}
+for o in orgs:
+    if o.get('branch_group') not in GROUPS: errors.append(f'orgs.csv {o["id"]}: branch_group {o.get("branch_group")!r} is not one of {sorted(GROUPS)}')
+
 names = {}
 for o in orgs:
     w = o.get('website', '').strip()

@@ -4,7 +4,7 @@ D = 'data/'
 orgs = list(csv.DictReader(open(D + 'orgs.csv', encoding='utf-8-sig')))
 conns = list(csv.DictReader(open(D + 'connections.csv', encoding='utf-8-sig')))
 GROUP = {'Army': 'Army', 'Navy': 'Navy / USMC', 'Marine Corps': 'Navy / USMC', 'Air Force': 'Air Force / Space Force',
-         'Space Force': 'Air Force / Space Force', 'Partner / non-DoW': 'Partners', 'NATO': 'Partners'}
+         'Space Force': 'Air Force / Space Force', 'Partner / non-DoW': 'Industry & consortia', 'NATO': 'Allies'}  # non-DoW orgs are then sorted by hand into Industry & consortia, Academia, State & regional, Allies
 for o in orgs:
     if not o.get('branch_group'):
         o['branch_group'] = GROUP.get(o['branch_or_owner'], 'OSD / Joint')

@@ -1,5 +1,15 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Cleanup, faster connection review, link preview, visitor counts, Partners split
+- **Partners split (Ray: "I don't want it misunderstood as WayPoint partners").** The 18 non-DoW orgs are now in four filters under an "Outside DoW" label: Industry & consortia (7), Academia (5), State & regional (5) and Allies (1, NATO DIANA). Where these orgs had no org type, one was filled in from general knowledge and flagged for confirmation. The monthly research treats the four as one pool.
+- **Duplicates merged** (`pipeline/merge_orgs.py`): Indiana Innovation Institute, Office of Small Business Programs and Systems Engineering Research Center each had an empty second copy. Connections were moved to the kept record. There are now 347 orgs.
+- **Websites.** 7 orgs that had "none" as their website are now blank and flagged for research. DEVCOM C5ISR Center now points to c5isrcenter.devcom.army.mil instead of the Armaments Center's site. 24 orgs that share a website with another org are flagged in `review_notes` for the monthly research.
+- **Connection review sped up.** The Monthly fetch can now be run by hand with bigger batches ("Run workflow" in Actions: orgs per group, connections). The run right after this change is merged retypes every remaining placeholder connection (71) in one pass, then the monthly update opens its PR as usual.
+- **Navy news feed fixed.** It now uses navy.mil's current feed address (Site=1067), taken from the Navy's RSS page.
+- **Link preview.** Pasting the WayPoint link into Teams, Outlook, Signal or a text now shows the logo, title and "Who's who in DoW innovation, and how to reach them."
+- **Visitor counts (GoatCounter).** Free, no cookies, no personal data. It counts page loads and which org cards get opened, skips browsers with "Do Not Track" on, and does nothing until the `waypoint-ecosystem` GoatCounter account exists.
+- Decision (Ray): WayPoint gets unveiled once every phase is complete.
+
 ## 2026-12-14: Filter menus fit the screen
 - The Domain, Stage, Soldier-ideas and Type menus now stop above the bottom of the screen and scroll inside, instead of running off the page on shorter screens (Ray had to zoom out to 90% to reach the bottom). Each menu is sized to the space actually available when it opens, so it works when the filter row wraps onto two lines in narrower windows.
 
