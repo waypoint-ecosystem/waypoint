@@ -24,6 +24,9 @@ jobs:
         run: |
           python pipeline/validate.py
           python pipeline/build_site_data.py
+          # every deploy gets new file names in the page, so phones and browsers can't keep showing an old version
+          V=${GITHUB_SHA::8}
+          sed -i "s#href=\"app.css\"#href=\"app.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#; s#href=\"assets/tokens.css\"#href=\"assets/tokens.css?v=$V\"#" site/index.html
           rm -rf site/logos && cp -r data/logos site/logos && rm -f site/logos/logo_manifest.csv
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

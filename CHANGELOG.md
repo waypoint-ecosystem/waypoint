@@ -1,5 +1,8 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Updates show up right away on phones
+- Ray's iPhone kept showing the old layout after the phone fix went live. Every deploy now stamps the page's style and script links with that deploy's version, and the map data is always fetched fresh, so browsers can't keep showing an old copy.
+
 ## 2026-12-14: Phone layout, org card as a bottom sheet
 - Ray: on phones the org card covered almost the whole screen. Now, on screens 860 px wide or less, it opens as a short sheet (42% of the screen) with the map still visible above it, and the selected org is parked in the visible strip of map. Swipe up, tap the handle, or scroll the card to open it fully. Swipe down to shrink it, then swipe down again to close. Desktop is unchanged.
 
