@@ -11,7 +11,7 @@ import csv, glob, os, secrets, string, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREFIX = {
     'org': 'elem', 'connection': 'conn', 'source': 'src', 'program': 'prog',
-    'mechanism': 'mech', 'opportunity': 'opp', 'facility': 'fac',
+    'mechanism': 'mech', 'opportunity': 'opp', 'facility': 'fac', 'pathway': 'path',
     'domain': 'dom', 'case': 'case', 'pathway': 'path',
 }
 ALPHABET = string.ascii_letters + string.digits
