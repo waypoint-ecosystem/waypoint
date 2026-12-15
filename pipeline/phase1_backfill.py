@@ -380,7 +380,8 @@ def main():
 
     for f, cols in COLS.items():  # drop rows for orgs that were merged or removed since they were researched
         write(D(f), cols, sorted([r for r in rows[f] if r['org_id'] in orgs], key=lambda r: (r['org_id'], r.get('domain_id', ''))))
-    srcs = [x for x in srcs if x['record_type'] != 'org' or x['record_id'] in orgs]
+    conn_ids = {c['id'] for c in read(D('connections.csv'))}
+    srcs = [x for x in srcs if (x['record_type'] != 'org' or x['record_id'] in orgs) and (x['record_type'] != 'connection' or x['record_id'] in conn_ids)]
     write(D('sources.csv'), SRC_COLS, srcs)
     left = len([i for i in queue if i not in {r['org_id'] for r in rows['engagement.csv']}])
     L = ['# Phase 1 backfill · %s' % TODAY, '',
