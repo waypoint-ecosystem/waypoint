@@ -5,6 +5,7 @@
 - New data files `pathways.csv` and `transition_research.csv`, validator checks, schema section, `path-` IDs, and `sources.csv` rows for every value. Same quote rule: no quote on the page means blank.
 - New `pipeline/phase4_backfill.py` and `phase4-backfill.yml` (daily 6:43 AM ET, Gemini, both keys, PR `backfill-phase4`, one pull per org, stops when every org is checked). Orgs that already have a hand-off link go first. Offline fake-Gemini test: an invented stage, a stage with no quote and a name not on the page were all dropped.
 - New **Transition** button: pick your stage to see routes that start there, or see the 9 hand-offs already on the map. Opening one panel closes the others.
+- Fix: the first connection page check (PR #38) reported all 11 rows as "no proof" because Gemini key 1 hit its daily limit and nothing was answered. The script now reports such rows as "not checked", and that report is marked void. It must be rerun after the daily limit resets.
 - Fix: `phase3-backfill.yml` pointed its PR body and add-paths at the Phase 2 report (`backfill2-latest.md`); now `backfill3-latest.md`. The run already in progress started with the old file, so its PR may carry the Phase 2 report as its body.
 
 ## 2026-12-15: Page check on the 11 flagged connections, monthly status task
