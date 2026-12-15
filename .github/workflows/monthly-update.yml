@@ -1,0 +1,58 @@
+name: Monthly update
+# Runs right after each successful Monthly fetch. Google Gemini reads the saved batch, plain-code checks keep only what the
+# saved official pages back up word for word, and one pull request is opened for Ray. No Claude usage. Never merges itself.
+on:
+  workflow_run:
+    workflows: ['Monthly fetch']
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['pipeline/monthly_ai.py']   # runs once right after this setup is merged
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: monthly-update
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.3
+      - id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: Get the saved batch
+        run: |
+          git fetch --depth 1 origin research-cache
+          git worktree add cache FETCH_HEAD
+      - name: Research with Gemini and apply checked changes
+        env:
+          MONTH: ${{ steps.month.outputs.month }}
+          RESEARCH_DIR: cache/research
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python pipeline/monthly_ai.py
+      - name: Open the monthly pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: monthly-update-${{ steps.month.outputs.month }}
+          delete-branch: true
+          title: "Monthly update – ${{ steps.month.outputs.month }}"
+          commit-message: "Monthly update ${{ steps.month.outputs.month }} (Gemini, checked against saved official pages)"
+          body-path: reports/monthly-${{ steps.month.outputs.month }}.md
+          labels: monthly-update
+          add-paths: |
+            data/orgs.csv
+            data/connections.csv
+            data/display_names.csv
+            CHANGELOG.md
+            reports/monthly-*.md
