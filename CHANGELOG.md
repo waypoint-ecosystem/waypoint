@@ -1,5 +1,10 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Map layout fix for orgs with no connections
+- Problem: after the connection review, DIANA and OrthoWorx had no connections left. The spring layout throws unconnected nodes to the far edges, and the map was scaled to fit them, so the other 345 orgs were squeezed into a narrow vertical column.
+- Fix: orgs with no connections are left out of the spring layout and placed in a row below the map. With none unconnected the layout is the same as before. The label-overlap check still passes (0 overlaps).
+- Open (owner): DIANA and OrthoWorx still need a connection, or are left unconnected on purpose.
+
 ## 2026-12-15: Connection review applied (54 of 65), Rogue Blue spelling
 - Decision (owner): applied from the connection review sheet. 54 of the 65 questionable connections are settled in this PR. The other 11 are held for a Gemini page check: #18, #20, #23, #32, #33, #40, #44, #45, #50, #51, #60. Record of every change: `reports/connection-decisions-2026-12-15.csv`.
 - **Reversed and typed** (29): 13 accepted from the monthly update's suggestion, 9 manager-runs-consortium links (ATI, DefenseWERX, SOSSEC run their consortia and hubs), and 7 where the sponsor sponsors the lab or center (ARL:UT, ARLIS, IDA, Aerospace, CNA, AIRC and the NGA consortium).

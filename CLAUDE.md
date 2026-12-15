@@ -48,7 +48,7 @@ Phases 0–6 are in `docs/roadmap.md`: Foundation and Discovery (live), then Res
 ## Lessons learned (don't repeat these)
 
 - **Changelog conflicts:** two open PRs that both add a top entry to `CHANGELOG.md` conflict. Rebase the second PR after each merge, or build it on top of the first so they merge in either order.
-- **Label overlaps:** after any change to connections or names, run `python pipeline/build_site_data.py` and check it prints `label overlaps left: 0`. A layout that does not settle must not deploy.
+- **Label overlaps:** after any change to connections or names, run `python pipeline/build_site_data.py` and check it prints `label overlaps left: 0`. A layout that does not settle must not deploy. Also look at the map itself: an org with no connections used to squeeze everyone else into a thin column, so check that `python pipeline/audit.py` reports no unconnected orgs, or that they are intended.
 - **Stale views after deploys:** GitHub Pages caches for up to 10 minutes. After a deploy, tell the owner to wait about 10 minutes and hard refresh.
 - **Research branches go stale:** research that started before a data cleanup can carry rows for merged-away orgs or removed connections. Re-check before merging.
 - **Archive copies age:** a POC taken from a `web.archive.org` copy older than 6 months should be treated as aging, not verified, and rechecked against the live page.
