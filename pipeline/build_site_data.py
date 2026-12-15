@@ -19,7 +19,10 @@ def freshness(o):
 G = nx.Graph()
 for o in orgs: G.add_node(o['id'])
 for c in conns: G.add_edge(c['from_id'], c['to_id'])
-pos = nx.spring_layout(G, k=1.6 / math.sqrt(len(orgs)), iterations=300, seed=7)
+# Orgs with no connections are left out of the spring layout (it flings them to the far edges, which squeezes everyone
+# else into a narrow column) and are placed in a row below the map instead.
+iso_ids = {n for n in G if G.degree(n) == 0}
+pos = nx.spring_layout(G.subgraph([n for n in G if n not in iso_ids]), k=1.6 / math.sqrt(len(orgs)), iterations=300, seed=7)
 # --- spread the layout, then push nodes and their labels apart until nothing overlaps ---
 import numpy as np
 ids = [o['id'] for o in orgs]
@@ -32,7 +35,10 @@ lens = np.array([len(label_of(o)) * CHAR for o in orgs])
 lines = np.ceil(np.maximum(lens, 1) / WRAP)
 w = np.maximum(size, np.minimum(lens, WRAP)) + 18               # box around node + label
 h = size + 8 + lines * LINE + 10
-P = np.array([pos[i] for i in ids]); P = (P - P.min(0)) / (P.max(0) - P.min(0)) * np.array([6400.0, 4400.0])
+core = [i for i in ids if i not in iso_ids]
+Pc = np.array([pos[i] for i in core]); Pc = (Pc - Pc.min(0)) / (Pc.max(0) - Pc.min(0)) * np.array([6400.0, 4400.0])
+P = np.zeros((len(ids), 2)); P[[ids.index(i) for i in core]] = Pc
+for k, i in enumerate(sorted(iso_ids)): P[ids.index(i)] = [3200 + (k - (len(iso_ids) - 1) / 2) * 400, 4400 + 400]
 cy = P[:, 1] + (h - size) / 2                                   # label sits under the node: centre the box lower
 B = np.stack([P[:, 0], cy], 1)
 B += np.random.default_rng(3).normal(0, 2, B.shape)
