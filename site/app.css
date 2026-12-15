@@ -85,18 +85,37 @@ a{color:var(--accent)}
 .b-unverified{color:var(--status-neutral);background:var(--status-neutral-soft)}
 
 /* bottom */
-.bottomleft{position:fixed;left:24px;bottom:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--radius-standard);z-index:5}
-/* the legend shows on load, then slides off to the left and leaves a small tab */
+.bottomleft{position:fixed;left:24px;bottom:20px;width:368px;max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px);display:flex;flex-direction:column;padding:12px 14px;z-index:5}
+.lghead{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;margin-bottom:6px}
+.lgbody{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;font-size:12px;line-height:1.4;color:var(--ink)}
+.lgcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.lgsub{margin:0 0 5px;font-family:var(--font-ibmplex-mono,monospace);font-size:11px;font-weight:400;letter-spacing:.04em;color:var(--ink-muted)}
+.lgcols ul,.lgrows{margin:0;padding:0;list-style:none}
+.lgcols li{display:flex;align-items:center;gap:8px;padding:2px 0}
+.lgcols .dot{width:10px;height:10px;flex:0 0 auto;border-radius:50%}
+.lgrows,.lgstat{margin:9px 0;padding-top:9px;border-top:1px solid var(--border-subtle)}
+.lgbody>.lgsub{margin-top:9px;padding-top:9px;border-top:1px solid var(--border-subtle)}
+.lgbody>.lgsub+.lgstat{margin-top:0;padding-top:0;border-top:0}
+.lgrows li{display:flex;align-items:flex-start;gap:10px;padding:2px 0}
+.lgkey{display:flex;align-items:center;justify-content:center;gap:3px;flex:0 0 28px;height:17px}
+.lgdot{width:6px;height:6px;border-radius:50%;background:var(--ink-secondary)}
+.lgdot.l{width:14px;height:14px}
+.lgdot.r{width:15px;height:15px;border:3px solid #e8c26a}
+.lgline{width:26px;height:2px;background:var(--ink-muted)}
+.lgstat{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center}
+.lgstat dt,.lgstat dd{margin:0}
+.lgstat .badge{font-size:11.5px}
+/* desktop: the legend shows on load, then slides off to the left and leaves a small tab. Phones start with the tab. */
 .bottomleft{transition:transform .35s ease,visibility 0s}
 .bottomleft.tucked{transform:translateX(calc(-100% - 32px));visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
 .stathide{width:24px;height:24px;margin-left:2px;padding:0;border:0;border-radius:var(--radius-small);background:transparent;color:var(--ink-muted);font:inherit;font-size:16px;line-height:1;cursor:pointer}
 .stathide:hover{background:var(--surface-sunken);color:var(--ink)}
 .stattab{position:fixed;left:0;bottom:20px;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 12px;border:0;border-radius:0 var(--radius-standard) var(--radius-standard) 0;background:var(--surface-raised);box-shadow:var(--shadow-medium);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;z-index:5}
 .stattab:hover{color:var(--accent)}
-/* laptop widths with a panel open: lift the zoom buttons clear of the legend */
-@media (min-width: 861px) and (max-width: 1440px){body:not(.nodrawer) .zoom{right:496px;bottom:78px}}
+/* small laptop windows with a panel open: no room for the legend beside the zoom buttons */
+@media (min-width: 861px) and (max-width: 1240px){body:not(.nodrawer) .bottomleft,body:not(.nodrawer) .stattab{display:none}}
 @media (prefers-reduced-motion: reduce){.bottomleft,.bottomleft.tucked{transition:none}}
-.meta{margin-left:6px;font-size:11px;color:var(--ink-muted)}
+.meta{margin:0;font-size:11px;color:var(--ink-muted)}
 .zoom{position:fixed;right:448px;bottom:20px;display:flex;gap:2px;padding:4px;border-radius:var(--radius-standard);z-index:5}
 .foot{position:fixed;right:24px;bottom:20px;max-width:400px;padding:6px 10px;text-align:right;font-size:11px;color:var(--ink-muted);background:var(--surface-raised);border-radius:var(--radius-standard);box-shadow:var(--shadow-subtle);z-index:5}
 .foot a{color:var(--ink-secondary)}
@@ -151,10 +170,8 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
   .zoom,body.nodrawer .zoom{right:12px;bottom:12px}
   body.nodrawer .topleft{max-width:none}
   body:not(.nodrawer) .zoom{display:none}
-  .bottomleft{left:12px;bottom:64px;max-width:calc(100% - 24px)}
-  body:has(.tray:not([hidden])) .bottomleft{bottom:124px}
-  .bottomleft .badge{display:none}
-  .bottomleft{flex-wrap:nowrap}
+  .bottomleft{left:12px;bottom:64px;width:auto;max-width:min(360px,calc(100% - 24px));max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px)}
+  body:has(.tray:not([hidden])) .bottomleft{bottom:124px;max-height:calc(100vh - 300px);max-height:calc(100dvh - 300px)}
   .stathide{width:32px;height:32px;flex:0 0 auto}
   .stattab{bottom:12px;height:44px}
   .foot{display:none}
