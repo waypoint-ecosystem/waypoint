@@ -29,7 +29,7 @@
   var STAGES = ['concept', 'prototype', 'demonstration', 'technical testing', 'operational experimentation', 'integration', 'transition', 'fielding'];
   var cap1 = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
 
-  fetch('data/waypoint.json').then(function (r) { return r.json(); }).then(init).catch(function () {
+  fetch('data/waypoint.json?v=' + Date.now().toString(36)).then(function (r) { return r.json(); }).then(init).catch(function () {
     $('map').textContent = 'The map data could not load. Try reloading the page.';
   });
 
