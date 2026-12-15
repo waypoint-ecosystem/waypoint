@@ -9,6 +9,7 @@
 - Compare: "+ Compare" on any card, up to 4 orgs, in a side-by-side table.
 - `validate.py` now checks the Phase 1 files: known orgs and domains, allowed values, and existing sources.
 - Drawer and list view end above the taller footer.
+- Both suggestion forms (Google Form and GitHub) now lead with a bold "PUBLIC INFORMATION ONLY. NEVER SUBMIT CUI." warning and end with a required "public information only" confirmation box.
 
 ## 2026-12-14: Phase 0, foundation for the roadmap
 - Decision (Ray): build all roadmap phases, 0–6 (`docs/roadmap.md`), from the product assessment brief. Defaults in use until changed: the brief's 10 domains, Communications as the Navigator pilot, logos stay up (removal on request), daily Gemini backfill in Phase 1, SBIR.gov/DSIP for funding, one PR per phase.
