@@ -101,6 +101,8 @@ def main():
         if k in res:
             pages, links, ans, err = res[k]
             if err: notes.append('row %d: %s' % (n, err))
+            if not isinstance(ans, dict): verdict = 'not checked'; notes.append('row %d: Gemini gave no usable answer (daily limit on both keys?). Run again tomorrow.' % n)
+            elif ans.get('found') is None and not ans: verdict = 'not checked'
             if isinstance(ans, dict) and ans.get('found') and ans.get('relationship_type') in REL:
                 proof, _, by = p2.make_checker(pages, links, A.get('website', ''))
                 pr = proof(ans.get('url'), ans.get('quote'))
@@ -110,7 +112,7 @@ def main():
                         rel, url, quote, official = ans['relationship_type'], pr[0], pr[1], pr[2]
                         verdict = 'confirmed' if cur and rel == cur else 'different'
             elif not pages: notes.append('row %d: no page could be loaded' % n)
-        else: notes.append('row %d: not researched (keys out for the day?)' % n)
+        else: verdict = 'not checked'; notes.append('row %d: not researched (keys out for the day?)' % n)
         out.append([n, A['name'], cur or '(removed)', B['name'], note, verdict, rel, url, quote, 'official site' if official else ''])
         print(n, A['name'], '|', cur or 'removed', '|', B['name'], '->', verdict, rel)
     os.makedirs(os.path.join(ROOT, 'reports'), exist_ok=True)
@@ -120,7 +122,7 @@ def main():
     c = lambda v: sum(1 for r in out if r[5] == v)
     L = ['# Connection page check · %s' % TODAY, '',
          "Gemini read both orgs' pages for each of the 11 rows. A finding counts only if its quote is on the cited page word for word and that page names both orgs. Nothing in the data was changed.", '',
-         '- Confirmed by a page: **%d** · A page shows something different: **%d** · No page proves any relationship: **%d**' % (c('confirmed'), c('different'), c('no proof')), '',
+         '- Confirmed by a page: **%d** · A page shows something different: **%d** · No page proves any relationship: **%d** · Not checked (Gemini limit or error): **%d**' % (c('confirmed'), c('different'), c('no proof'), c('not checked')), '',
          '"No proof" is not "No": the link stays as the owner decided.', '', '| Row | From | In data now | To | Page check | Page says | Quote |', '|---|---|---|---|---|---|---|']
     for r in out: L.append('| %d | %s | %s | %s | %s | %s | %s |' % (r[0], r[1], r[2], r[3], r[5], (r[6] + (' ([page](%s))' % r[7] if r[7] else '')) if r[6] else '', ('"' + r[8][:160] + '"') if r[8] else ''))
     if notes: L += ['', '## Notes', ''] + ['- ' + x for x in notes]
