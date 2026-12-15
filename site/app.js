@@ -777,7 +777,18 @@
     $('listclose').addEventListener('click', function () { $('listbtn').click(); });
     $('suggestnew').href = CONFIG.googleForm || CONFIG.repo + '/issues/new?template=suggest-edit.yml&title=' + encodeURIComponent('New org: ');
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.activeElement !== q) clearSelection(); });
-    var drops = ['typefilter', 'domainfilter', 'stagefilter', 'soldierfilter'].map($);
+    var drops = ['typefilter', 'domainfilter', 'stagefilter', 'soldierfilter', 'resmenu'].map($);
+    // Resources menu: shows what is on in its own label, and closes after a pick
+    var resItems = ['testbtn', 'fundbtn', 'transbtn', 'facbtn'].map($);
+    var resLabel = function () {
+      var on = resItems.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      setSummary('resmenu', !on.length ? '' : on.length === 1 ? on[0].querySelector('span').textContent : on.length + ' on');
+    };
+    resItems.forEach(function (b) {
+      new MutationObserver(resLabel).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
+      b.addEventListener('click', function () { $('resmenu').open = false; });
+    });
+    wireLegend();
     document.addEventListener('click', function (e) { drops.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
     // size each open menu to the space that's actually there, so it always ends above the bottom bar
     var fitMenu = function (d) {
@@ -793,6 +804,19 @@
     $('trayclear').addEventListener('click', function () { compareIds = []; renderTray(); $('compare').hidden = true; if (current) showCard(byId[current]); });
     $('compareclose').addEventListener('click', function () { $('compare').hidden = true; });
     window.addEventListener('hashchange', openFromHash);
+  }
+
+  // The legend is up for 25 seconds, then tucks into a tab on the left edge. Never while it is being used.
+  function wireLegend() {
+    var bar = $('statbar'), tab = $('stattab'), timer;
+    var inUse = function () {
+      return bar.contains(document.activeElement) || (matchMedia('(hover: hover)').matches && bar.matches(':hover'));
+    };
+    var arm = function (ms) { clearTimeout(timer); timer = setTimeout(function () { if (inUse()) arm(5000); else tuck(); }, ms); };
+    var tuck = function () { clearTimeout(timer); bar.classList.add('tucked'); tab.hidden = false; };
+    $('stathide').addEventListener('click', function () { tuck(); tab.focus({ preventScroll: true }); });
+    tab.addEventListener('click', function () { tab.hidden = true; bar.classList.remove('tucked'); arm(25000); });
+    arm(25000);
   }
 
   function openFromHash() {
