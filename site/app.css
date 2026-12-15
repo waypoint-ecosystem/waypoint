@@ -30,6 +30,7 @@ a{color:var(--accent)}
 .results .r-sub{font-size:12px;color:var(--ink-muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip,.pill,.typefilter summary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:var(--radius-standard);background:var(--surface-raised);box-shadow:var(--shadow-subtle);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.chiplabel{display:inline-flex;align-items:center;height:36px;padding:0 2px 0 6px;font-family:var(--font-ibmplex-mono,monospace);font-size:11px;letter-spacing:.04em;color:var(--ink-muted)}
 .chip .dot{width:10px;height:10px;border-radius:50%}
 .chip .n{font-family:var(--font-ibmplex-mono,monospace);font-size:11px;color:var(--ink-muted)}
 .chip[aria-pressed="false"]{opacity:.45}

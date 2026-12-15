@@ -3,15 +3,29 @@
   'use strict';
   var CONFIG = {
     repo: 'https://github.com/waypoint-ecosystem/waypoint',
-    googleForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeY2B34UiSTSNofHdKAoMF0EGXqBSnXF1rICU6DTNqK1G4u9Q/viewform' // project Gmail's suggestion form
+    googleForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeY2B34UiSTSNofHdKAoMF0EGXqBSnXF1rICU6DTNqK1G4u9Q/viewform', // project Gmail's suggestion form
+    // Visitor counts (GoatCounter, free, no cookies, no personal data). Counts page loads and which org cards get opened.
+    counter: 'https://waypoint-ecosystem.goatcounter.com/count'
   };
+  var counted = {};
+  function count(path, title) {
+    if (!CONFIG.counter || counted[path] || navigator.doNotTrack === '1' || /^(localhost|127\.)/.test(location.hostname)) return;
+    counted[path] = 1;
+    var q = 'p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title || document.title) +
+      '&r=' + encodeURIComponent(document.referrer || '') + '&s=' + screen.width + '&rnd=' + Math.random().toString(36).slice(2);
+    var img = new Image(); img.referrerPolicy = 'no-referrer'; img.src = CONFIG.counter + '?' + q;
+  }
   // Applied Systems dark-theme chart colors, one per branch group (canvas cannot read CSS variables)
   var GROUPS = [
     { name: 'Army', color: '#9fb39a' },
     { name: 'Navy / USMC', color: '#86afd0' },
     { name: 'Air Force / Space Force', color: '#e0b166' },
     { name: 'OSD / Joint', color: '#aab3ae' },
-    { name: 'Partners', color: '#ee9a9a' }
+    // outside DoW: these are organizations innovators can work with, not partners of WayPoint
+    { name: 'Industry & consortia', color: '#ee9a9a', outside: true },
+    { name: 'Academia', color: '#7fc4b8', outside: true },
+    { name: 'State & regional', color: '#c8a27c', outside: true },
+    { name: 'Allies', color: '#c9a4d6', outside: true }
   ];
   var COLOR = {}; GROUPS.forEach(function (g) { COLOR[g.name] = g.color; });
   var FRESH = {
@@ -50,6 +64,7 @@
     (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
     buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet();
     document.body.classList.add('nodrawer');
+    count('/', 'WayPoint map');
     openFromHash();
   }
 
@@ -110,6 +125,7 @@
       cy.animate({ zoom: z, pan: { x: cy.width() / 2 - pos.x * z, y: ty - pos.y * z } }, { duration: 350 });
     }
     showCard(n);
+    count('/org/' + id, n.label);
     if (location.hash !== '#/org/' + id) history.replaceState(null, '', '#/org/' + id);
   }
 
@@ -206,6 +222,7 @@
     var wrap = $('chips');
     GROUPS.forEach(function (g) {
       var count = DATA.nodes.filter(function (n) { return n.group === g.name; }).length;
+      if (g.outside && !wrap.querySelector('.chiplabel')) wrap.appendChild(el('span', 'chiplabel', 'Outside DoW'));
       var b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
       var dot = el('span', 'dot'); dot.style.background = g.color; dot.setAttribute('aria-hidden', 'true');
       b.appendChild(dot); b.appendChild(document.createTextNode(g.name)); b.appendChild(el('span', 'n', String(count)));

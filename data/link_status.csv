@@ -1,4 +1,4 @@
-﻿id,link_status,link_checked,link_fail_count,final_url
+id,link_status,link_checked,link_fail_count,final_url
 elem-88YqEcSr,unreachable,2026-12-14,0,
 elem-cLeNQZYk,unreachable,2026-12-14,0,
 elem-sWF3lmGG,unreachable,2026-12-14,0,
@@ -332,12 +332,10 @@ elem-9KmQzcij,ok,2026-12-14,0,https://hypersonics.tamu.edu/
 elem-5GuTKj9Z,ok,2026-12-14,0,https://www.ati.org/
 elem-EDHWTHRp,ok,2026-12-14,0,https://cmgnetworks.org/
 elem-Me907mta,,2026-12-14,0,
-elem-aIIvQMru,,2026-12-14,0,
 elem-6lWGCYJc,,2026-12-14,0,
 elem-TD9SL86J,,2026-12-14,0,
 elem-K1VF3QLD,,2026-12-14,0,
 elem-vOV2o7w9,ok,2026-12-14,0,https://nstxl.org/
-elem-J6GS1mjM,,2026-12-14,0,
 elem-K27GjfXG,,2026-12-14,0,
 elem-fRcCDEWR,,2026-12-14,0,
 elem-VqdPTVMA,,2026-12-14,0,
@@ -345,7 +343,6 @@ elem-KZeh2tXJ,,2026-12-14,0,
 elem-ay1VHYxv,ok,2026-12-14,0,https://www.sae-itc.com/
 elem-oxU6GVtV,ok,2026-12-14,0,https://sossecinc.com/
 elem-Hpi3aBXk,,2026-12-14,0,
-elem-L43OULq2,,2026-12-14,0,
 elem-r0AmKg51,ok,2026-12-14,0,https://tees.tamu.edu/
 elem-dqYHf490,,2026-12-14,0,
 elem-xVaiKWGq,ok,2026-12-14,0,https://www.uspae.org/

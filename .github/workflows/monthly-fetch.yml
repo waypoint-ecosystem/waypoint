@@ -8,6 +8,13 @@ on:
     branches: [main]
     paths: ['pipeline/monthly_fetch.py']   # runs once right after this setup is merged
   workflow_dispatch:
+    inputs:
+      orgs_per_group:
+        description: 'Orgs to research per branch group (5 groups)'
+        default: '10'
+      connections:
+        description: 'Placeholder connections to retype'
+        default: '40'
 permissions:
   contents: write
 concurrency:
@@ -29,6 +36,9 @@ jobs:
         env:
           MONTH: ${{ steps.month.outputs.month }}
           OUT_DIR: ${{ runner.temp }}/research
+          # a manual run can ask for bigger batches; the run right after a change to monthly_fetch.py retypes every placeholder connection
+          ORGS_PER_GROUP: ${{ inputs.orgs_per_group || '10' }}
+          N_CONNECTIONS: ${{ inputs.connections || (github.event_name == 'push' && '500') || '40' }}
           GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }}
           GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
         run: python pipeline/monthly_fetch.py
