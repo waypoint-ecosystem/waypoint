@@ -44,3 +44,10 @@
 - Fallbacks for sites that block bots (98 blocked and 48 timed out on the first weekly run): Internet Archive copy, then web search. Google search is used if `GOOGLE_CSE_KEY` and `GOOGLE_CSE_ID` repo secrets exist; otherwise DuckDuckGo, then Bing.
 - Monthly update now works from the saved batch and opens one PR, with live web lookups only to fill gaps.
 - Weekly pull auto-merges routine weeks (`pipeline/weekly_guard.py`): only when the PR touches nothing but link status, fingerprints and reports, with no newly dead links, no renamed/moved pages and no possible new orgs. Otherwise the PR stays open with a comment saying why. Decision: Ray, 2026-12-14 ("if GitHub has an auto feature why would we not do it").
+
+## 2026-12-14: Monthly update runs on Gemini in GitHub Actions
+- New "Monthly update" workflow runs right after each Monthly fetch: Google Gemini (free tier, newest Flash model the key can use; set repo variable `GEMINI_MODEL` to pin one) reads the saved pages and returns POCs, corrections, connection types and display names. No Claude usage.
+- Checks in plain code before anything is written: every POC name, email and phone must appear word for word on the saved page it cites (if the named person fails, the whole POC is dropped); verified only when an official page confirms the core details; parent must be an existing org; a new website must have loaded; name changes are always listed for Ray. Reversed-direction links are marked questionable, not flipped.
+- Opens one PR (`monthly-update-YYYY-MM`). Never merges itself.
+- Note: Gemini's free tier may use what's sent to improve Google products. Only public web pages and this public dataset are sent.
+- Fixed `data/display_names.csv`: 4 names with commas were not quoted, so the map showed "Army Acquisition" and "Energy" instead of the full names.
