@@ -76,3 +76,15 @@
 - Opens one PR (`monthly-update-YYYY-MM`). Never merges itself.
 - Note: Gemini's free tier may use what's sent to improve Google products. Only public web pages and this public dataset are sent.
 - Fixed `data/display_names.csv`: 4 names with commas were not quoted, so the map showed "Army Acquisition" and "Energy" instead of the full names.
+
+## 2026-12-15: Monthly update
+- Orgs researched: 50
+- Orgs verified: 22
+- POCs added: 13
+- Data corrections: 27
+- Connections typed: 18
+- Questionable connections: 22
+- Display names added: 45
+- POC values dropped (not on page): 1
+- Orgs not verified: 28
+- Done by Gemini (`gemini-3.5-flash-lite`) in GitHub Actions from the saved batch; details in `reports/monthly-2026-12.md`.
