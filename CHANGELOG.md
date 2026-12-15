@@ -1,5 +1,7 @@
 # Waypoint seed data: changelog
 
+## 2026-12-14: Phone layout, org card as a bottom sheet
+- Ray: on phones the org card covered almost the whole screen. Now, on screens 860 px wide or less, it opens as a short sheet (42% of the screen) with the map still visible above it, and the selected org is parked in the visible strip of map. Swipe up, tap the handle, or scroll the card to open it fully. Swipe down to shrink it, then swipe down again to close. Desktop is unchanged.
 ## 2026-12-14: Phase 1 backfill at full speed
 - Decision (Ray): "have those geminis both run to fill as much as they can now."
 - Both Gemini keys now work at the same time, each paced on its own, while org pages download 8 at a time. There's no daily batch cap: each run keeps going until every org is done, both keys hit Google's daily limit, or a 320-minute time budget runs out. Whatever is left continues on the next daily run.
