@@ -58,7 +58,7 @@ for o in orgs:
         'id': o['id'], 'name': o['name'].strip(), 'label': label, 'acronym': o['acronym'].strip(),
         'group': o['branch_group'], 'owner': o['branch_or_owner'], 'type': o['org_type'] or 'Other',
         'parent': o['parent_org'], 'managing': o['managing_org'], 'year': o['year_established'],
-        'location': o['location'], 'website': o['website'], 'description': o['description'],
+        'location': o['location'], 'website': o['website'] if o['website'].strip().lower().startswith(('http://', 'https://')) else '', 'description': o['description'],
         'logo': ('logos/' + os.path.basename(o['logo_file'])) if o['logo_file'] else '',
         'poc_name': o['poc_name'], 'poc_title': o['poc_title'], 'poc_email': o['poc_email'], 'poc_phone': o['poc_phone'],
         'verified_date': o['verified_date'], 'fresh': freshness(o), 'deg': G.degree(o['id']),

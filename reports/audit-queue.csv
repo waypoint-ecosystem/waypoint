@@ -1,0 +1,351 @@
+id,label,group,connections,verified,missing,no_poc,link_status,unproven_fields,priority
+elem-lGNogSqJ,DCTO(S&T),OSD / Joint,27,no,,yes,not checked,7,59
+elem-f60zqgHN,Secretary of Defense,OSD / Joint,21,no,location,yes,not checked,7,50
+elem-bPZYPUAw,USD(R&E),OSD / Joint,21,no,location,yes,not checked,7,50
+elem-kJLXLkDO,Air Force Research Laboratory,Air Force / Space Force,22,no,,yes,not checked,8,49
+elem-1TB0YM9D,Navy,Navy / USMC,19,no,location,yes,not checked,7,46
+elem-1F6J2inO,NSWC Crane,Navy / USMC,19,no,,yes,not checked,8,43
+elem-5GuTKj9Z,Advanced Technology International,Partners,15,no,parent_org; org_type,yes,not checked,6,41
+elem-alLKsSbt,Army,Army,16,no,location,yes,not checked,7,40
+elem-q9D9K7Gt,Air Force Chief Software Office,Air Force / Space Force,17,no,,yes,not checked,8,39
+elem-hN8hYXNe,Naval Sea Systems Command (NAVSEA),Navy / USMC,17,no,,yes,not checked,8,39
+elem-q5h3m6s9,USD(A&S),OSD / Joint,14,no,location,yes,not checked,7,36
+elem-mjriOCXD,Air Force,Air Force / Space Force,11,no,location,yes,not checked,7,30
+elem-u5zYYqQs,DEVCOM,Army,12,no,,yes,not checked,8,29
+elem-oxU6GVtV,SOSSEC,Partners,9,no,parent_org; org_type,yes,not checked,6,29
+elem-lqtLqHs1,ManTech,OSD / Joint,11,no,,yes,not checked,8,27
+elem-J6GS1mjM,Office of Small Business Programs (OSBP),Partners,2,no,website; description; parent_org; location; org_type,yes,not checked,2,24
+elem-L43OULq2,System Engineering Research Center,Partners,2,no,website; description; parent_org; location; org_type,yes,not checked,2,24
+elem-dmhDWcXi,National Guard Bureau,OSD / Joint,7,no,location,yes,not checked,7,22
+elem-rnnsJToa,USD(I&S),OSD / Joint,7,no,location,yes,not checked,7,22
+elem-Me907mta,"Dimension Mill, Inc. (DMI)",Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-aIIvQMru,Indiana Innovation Institute (IN3),Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-6lWGCYJc,Indiana University,Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-TD9SL86J,"Ivy Tech Community College-Bloomington, IN",Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-K1VF3QLD,National Center for Manufacturing Sciences,Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-K27GjfXG,"OrthoWorx, LLC.",Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-fRcCDEWR,Purdue Research Foundation,Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-VqdPTVMA,Purdue University,Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-KZeh2tXJ,Radius Indiana,Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-Hpi3aBXk,State of Indiana,Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-dqYHf490,The Growth Alliance For Greater Evansville (GAGE),Partners,1,no,website; description; parent_org; location; org_type,yes,not checked,2,22
+elem-i73fMCKH,Army Futures Command,Army,8,no,,yes,not checked,8,21
+elem-dVzpVKpr,Office of Naval Research,Navy / USMC,8,no,,yes,not checked,8,21
+elem-WNzvbJ1i,National Security Agency (NSA),OSD / Joint,8,no,,yes,not checked,8,21
+elem-Lku0DJPT,Air Force Life Cycle Management Center,Air Force / Space Force,7,no,,yes,not checked,8,19
+elem-88urSkc0,DefenseWERX,OSD / Joint,7,no,,yes,not checked,8,19
+elem-EDHWTHRp,Consortium Management Group (CMG),Partners,4,no,parent_org; org_type,yes,not checked,6,19
+elem-X5vUBGVa,3rd Infantry Division,Army,2,no,website; description; location,yes,not checked,4,18
+elem-4mWUx0gJ,FORSCOM,Army,2,no,website; description; location,yes,not checked,4,18
+elem-cFw8cPhL,Marine Corps,Navy / USMC,5,no,location,yes,not checked,7,18
+elem-h5gbt51R,Space Force,Air Force / Space Force,5,no,location,yes,not checked,7,18
+elem-0ThQmeBW,Air Force Materiel Command,Air Force / Space Force,6,no,,yes,not checked,8,17
+elem-IxyNPOyt,Marine Corps Warfighting Lab,Navy / USMC,6,no,,yes,not checked,8,17
+elem-7GVzZV9B,Naval Air Warfare Center Aircraft,Navy / USMC,6,no,,yes,not checked,8,17
+elem-gXKLeXoT,Naval Postgraduate School,Navy / USMC,6,no,,yes,not checked,8,17
+elem-DkSjhKFu,NavalX,Navy / USMC,6,no,,yes,not checked,8,17
+elem-vOV2o7w9,National Security Technology Accelerator,Partners,3,no,parent_org; org_type,yes,not checked,6,17
+elem-24iYp8Rn,Air Force Strategic Development Planning,Air Force / Space Force,1,no,website; description; location,yes,not checked,6,16
+elem-87sZhWC1,"Army Acquisition, Logistics & Technology",Army,5,no,,yes,not checked,8,15
+elem-Ydl0a8Wo,SOCOM,OSD / Joint,5,no,,yes,not checked,8,15
+elem-1etp19Up,Defense Logistics Agency,OSD / Joint,5,no,,yes,not checked,8,15
+elem-Z9JaKLus,Miltech,OSD / Joint,5,no,,yes,not checked,8,15
+elem-6hOW3eZy,Rouge Blue,Air Force / Space Force,4,no,,yes,not checked,8,13
+elem-21ny1L71,CYBERCOM,OSD / Joint,4,no,,yes,not checked,8,13
+elem-T2qBYtK3,STRATCOM,OSD / Joint,4,no,,yes,not checked,8,13
+elem-JXm8Y7QA,Joint Staff,OSD / Joint,4,no,,yes,not checked,8,13
+elem-WBNVIDgn,NSWC Indian Head,Navy / USMC,4,no,,yes,not checked,8,13
+elem-LJkofuo9,Naval Air Systems Command (NAVAIR),Navy / USMC,4,no,,yes,not checked,8,13
+elem-dyvGIxON,Naval Information Warfare Systems Command,Navy / USMC,4,no,,yes,not checked,7,13
+elem-6GKgVE5A,National Geospatial-Intelligence Agency (NGA),OSD / Joint,4,no,,yes,not checked,8,13
+elem-4kLJjIid,DCTO(MC),OSD / Joint,4,no,,yes,not checked,7,13
+elem-tYhSon0H,Defense Innovation Unit,OSD / Joint,4,no,,yes,not checked,8,13
+elem-fueWqnFi,Techlink,OSD / Joint,4,no,,yes,not checked,8,13
+elem-ay1VHYxv,SAE Industry Technologies Consortia,Partners,1,no,parent_org; org_type,yes,not checked,6,13
+elem-r0AmKg51,Texas A&M Engineering Experiment Station,Partners,1,no,parent_org; org_type,yes,not checked,6,13
+elem-xVaiKWGq,U.S. Partnership for Assured Electronics,Partners,1,no,parent_org; org_type,yes,not checked,6,13
+elem-iyqwwUIG,USD(P&R),OSD / Joint,2,no,location,yes,not checked,7,12
+elem-vcNmU7Em,AFWERX,Air Force / Space Force,3,no,,yes,not checked,8,11
+elem-JnKyntAb,Air Force Strike Command,Air Force / Space Force,3,no,,yes,not checked,8,11
+elem-5L4v3usb,SAF/AQ,Air Force / Space Force,3,no,,yes,not checked,7,11
+elem-ePdgPp9T,Virginia Tech Applied Research,Air Force / Space Force,3,no,,yes,not checked,8,11
+elem-83YVkIhI,C5 Consortium,Army,3,no,,yes,not checked,8,11
+elem-bmS3QERt,DEVCOM Army Research Laboratory,Army,3,no,,yes,not checked,8,11
+elem-E56tQLiv,Ground Vehicle Systems Center,Army,3,no,,yes,not checked,8,11
+elem-GUvUZRWy,Engineer Research and Development Center,Army,3,no,,yes,not checked,8,11
+elem-9nKZQXY0,Chief Digital and AI Office,OSD / Joint,3,no,,yes,not checked,8,11
+elem-CheZdFpc,Joint PEO for CBRN Defense,OSD / Joint,3,no,,yes,not checked,8,11
+elem-GbIH2NG8,MCWL Office of Science and Technology,Navy / USMC,3,no,,yes,not checked,8,11
+elem-ZTIJ203f,ARCWERX,OSD / Joint,3,no,,yes,not checked,8,11
+elem-FvKIgmXH,NUWC Newport,Navy / USMC,3,no,,yes,not checked,8,11
+elem-EV5GPi5Q,S2MARTS,Navy / USMC,3,no,,yes,not checked,8,11
+elem-zodyxQd5,AFRL New Mexico Tech Engagement Office,Air Force / Space Force,3,no,,yes,not checked,8,11
+elem-IGr6ryQt,NewSpace New Mexico,Air Force / Space Force,3,no,,yes,not checked,8,11
+elem-xVUd6dlS,Center for Rapid Innovation,Air Force / Space Force,1,no,website,yes,not checked,8,10
+elem-29Z5N7A9,CENTCOM Command Science Advisor/Innovation Cell,OSD / Joint,1,no,website,yes,not checked,8,10
+elem-Fa2dR4yK,"INDOPACOM J8 Requirements and Resources Directorate Mission (J81, J82, J85)",OSD / Joint,1,no,website,yes,not checked,8,10
+elem-V7hJslTQ,SOCOM Capability Development Directorate,OSD / Joint,1,no,website,yes,not checked,8,10
+elem-2kfPaVp0,Joint Staff Innovation Group (J8),OSD / Joint,1,no,website,yes,not checked,8,10
+elem-IZOetwZi,MCWL Current Technology Office,Navy / USMC,1,no,description,yes,not checked,7,10
+elem-7rormn0X,NATO DIANA,Partners,1,no,parent_org,yes,not checked,7,10
+elem-IOElCNb7,Strategic Capabilites Office (SCO),OSD / Joint,1,no,website,yes,not checked,8,10
+elem-t0T68Yiw,USSF Innovation & Digital Transformation,Air Force / Space Force,1,no,location,yes,not checked,7,10
+elem-u20sigeV,Laboratory for Advanced Cybersecurity,OSD / Joint,1,no,location,yes,not checked,7,10
+elem-RPyqK9iO,SBIR/STTR Program,OSD / Joint,1,no,description,yes,not checked,7,10
+elem-7iSEyE9L,Small Business & Technology Partnerships,OSD / Joint,1,no,description,yes,not checked,7,10
+elem-bHtUXzfb,AFLCMC Consortium Initiative (ACI),Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-R1aSGzrR,Propulsion Consortium Initiative,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-Lgfks3Ag,AFRL OTAFI,Air Force / Space Force,2,no,,yes,not checked,7,9
+elem-gY1MuWoW,AFRL Open Systems Acquisition Initiative,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-gAq0iGIL,Aerospace Corporation,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-wmVdBTGC,Air Mobility Command,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-dwfq0DiX,Black Label,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-VntTgaTR,Catalyst Campus,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-v6Ek4BgL,Conjure,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-zoOeiz4w,Doolittle Institute,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-23EYXarb,Hangar 18,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-yYbpgwdm,MGMWERX,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-rINDh2qn,Purdue Foundry,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-XBBFOJOw,RAND Project Air Force,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-K7e2OHhh,Supply Chain Consortium,Air Force / Space Force,2,no,,yes,not checked,7,9
+elem-fiqdFeSQ,Wright Brothers Institute,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-9RpNk24e,Aviation & Missile Technology Consortium,Army,2,no,,yes,not checked,8,9
+elem-3Yir50LX,"Energy, Environment & Demilitarization Consortium",Army,2,no,,yes,not checked,8,9
+elem-ljpCcqHK,Cyberspace Operations Agreement,Army,2,no,,yes,not checked,8,9
+elem-gX08uq5d,DEVCOM Aviation and Missile Center,Army,2,no,,yes,not checked,8,9
+elem-xMXumdEc,DEVCOM Chemical Biological Center,Army,2,no,,yes,not checked,8,9
+elem-Q7xSbv8s,DEVCOM C5ISR Center,Army,2,no,,yes,not checked,8,9
+elem-n8CSKWWh,Defense Automotive Technologies Consortium,Army,2,no,,yes,not checked,8,9
+elem-CxIogOZ0,ERDCWERX,Army,2,no,,yes,not checked,8,9
+elem-gTv3IdCg,Engineer Research and Development Center Consortium,Army,2,no,,yes,not checked,7,9
+elem-1XDQiWKs,Georgia Tech Research Institute (GTRI),Army,2,no,,yes,not checked,8,9
+elem-yYyFTD9x,"HQDA G-1, Personnel",Army,2,no,,yes,not checked,7,9
+elem-T5QrIqNY,Institute for Collaborative Biotechnologies (UCSB),Army,2,no,,yes,not checked,8,9
+elem-KS3KNUys,Institute for Creatives Technologies (USC),Army,2,no,,yes,not checked,8,9
+elem-uPjwcnms,Institute for Soldier Nanotechnologies,Army,2,no,,yes,not checked,8,9
+elem-lvJ1oCeQ,Army Medical Research and Development Command,Army,2,no,,yes,not checked,8,9
+elem-5JHB5WC0,Medical Technologies Consortium,Army,2,no,,yes,not checked,8,9
+elem-7Azfxmf6,PEO Enterprise Information Systems,Army,2,no,,yes,not checked,8,9
+elem-AZMGmBtW,Rand Arroyo Center,Army,2,no,,yes,not checked,8,9
+elem-PErCI1tK,"Sensors, Communications & Electronics Consortium",Army,2,no,,yes,not checked,7,9
+elem-5IXBQI4Y,Training and Readiness Accelerator,Army,2,no,,yes,not checked,8,9
+elem-v7SFpR1l,US Army Corps of Engineers (ACE),Army,2,no,,yes,not checked,8,9
+elem-BXKEjtjX,Army Space and Missile Defense Command,Army,2,no,,yes,not checked,8,9
+elem-CAT8v1Hq,CENTCOM,OSD / Joint,2,no,,yes,not checked,8,9
+elem-ssZmynZY,Cyber Fusion Innovation Center,OSD / Joint,2,no,,yes,not checked,8,9
+elem-msAZ5deH,DreamPort,OSD / Joint,2,no,,yes,not checked,8,9
+elem-QRP0hRyp,EUCOM,OSD / Joint,2,no,,yes,not checked,8,9
+elem-VwGmEzHV,INDOPACOM,OSD / Joint,2,no,,yes,not checked,8,9
+elem-77MBwliC,Kobayashi Maru,OSD / Joint,2,no,,yes,not checked,8,9
+elem-HVm0j5XG,Maryland Innovation and Security Institute,OSD / Joint,2,no,,yes,not checked,8,9
+elem-yi3NdoIo,National Strategic Research Institute (UN),OSD / Joint,2,no,,yes,not checked,8,9
+elem-MiMnkzgb,SOFWERX,OSD / Joint,2,no,,yes,not checked,8,9
+elem-q9w1yLVo,SPACECOM,OSD / Joint,2,no,,yes,not checked,8,9
+elem-oHEEddNU,TRANSCOM,OSD / Joint,2,no,,yes,not checked,8,9
+elem-zWGIkW6T,Countering Weapons of Mass Destruction Consortium,OSD / Joint,2,no,,yes,not checked,7,9
+elem-A9WyN2FF,Medical CBRN Defense Consortium,OSD / Joint,2,no,,yes,not checked,8,9
+elem-jF6tKAHa,IDA Communications & Computing Center,OSD / Joint,2,no,,yes,not checked,8,9
+elem-e25w3dCg,ASN(RDA),Navy / USMC,2,no,,yes,not checked,7,9
+elem-zojKLXwa,Applied Physics Laboratory (JHU),Navy / USMC,2,no,,yes,not checked,8,9
+elem-KL5BiaNR,Applied Physics Laboratory (UW),Navy / USMC,2,no,,yes,not checked,8,9
+elem-YRVIYTA0,Applied Research Laboratories (UT),Navy / USMC,2,no,,yes,not checked,8,9
+elem-a0qGdyIu,Applied Research Laboratory (PSU),Navy / USMC,2,no,,yes,not checked,8,9
+elem-sC0Ga4q3,Applied Research Laboratory (UH),Navy / USMC,2,no,,yes,not checked,8,9
+elem-5Oe7BJZ6,Center for Naval Analysis,Navy / USMC,2,no,,yes,not checked,8,9
+elem-KnwmT4MD,Hawaii Technology Development Corporation,Navy / USMC,2,no,,yes,not checked,8,9
+elem-I4eeBdFA,Indiana Innovation Institute,Navy / USMC,2,no,,yes,not checked,8,9
+elem-3eZcmtax,Information Warfare Research Project,Navy / USMC,2,no,,yes,not checked,7,9
+elem-zcIMK3WN,Patuxent River Innovation and Modernization,Navy / USMC,2,no,,yes,not checked,8,9
+elem-yHgIKLeq,Maritime Sustainment Consortium,Navy / USMC,2,no,,yes,not checked,8,9
+elem-0KHqvLfk,Maryland Technology Development Corporation,Navy / USMC,2,no,,yes,not checked,8,9
+elem-iYXvNvn5,NAUTILUS,Navy / USMC,2,no,,yes,not checked,8,9
+elem-wVDxDdsl,NSWC Dahlgren,Navy / USMC,2,no,,yes,not checked,8,9
+elem-Ty9SfAmy,NSWC Philadelphia,Navy / USMC,2,no,,yes,not checked,8,9
+elem-YCp7NPiN,NSWC Port Hueneme,Navy / USMC,2,no,,yes,not checked,8,9
+elem-AvwZQS17,Naval Aviation Systems Consortium,Navy / USMC,2,no,,yes,not checked,8,9
+elem-s3jJskVR,Naval Energetic Systems and Technologies,Navy / USMC,2,no,,yes,not checked,8,9
+elem-tLRV7MS4,NAVFAC Expeditionary Warfare Center,Navy / USMC,2,no,,yes,not checked,8,9
+elem-9b9JbqvR,Naval Facilities Engineering Command,Navy / USMC,2,no,,yes,not checked,8,9
+elem-ge0L7zef,Naval Information Warfare Center Atlantic,Navy / USMC,2,no,,yes,not checked,8,9
+elem-gQJ7ZWsp,Naval Information Warfare Center Pacific,Navy / USMC,2,no,,yes,not checked,8,9
+elem-cVPdxbql,Naval Surface Technology Consortium,Navy / USMC,2,no,,yes,not checked,8,9
+elem-n5E2UFIV,Navy Warfare Development Command,Navy / USMC,2,no,,yes,not checked,8,9
+elem-wCEzAy4g,The Patuxent Partnership,Navy / USMC,2,no,,yes,not checked,8,9
+elem-InlVabFK,Undersea Technology Innovation Consortium,Navy / USMC,2,no,,yes,not checked,8,9
+elem-L8cVzCsC,Space Enterprise Consortium (SpEC),Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-KuVEV9PS,Space Force Rapid Capabilities Office,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-g74JXS6j,Space Systems Command,Air Force / Space Force,2,no,,yes,not checked,8,9
+elem-N4HjtuCC,Acquisition Innovation Research Center,OSD / Joint,2,no,,yes,not checked,8,9
+elem-vMSH11P9,American Metalcasting Consortium,OSD / Joint,2,no,,yes,not checked,8,9
+elem-WzTw1r2E,Commercial Technologies for Maintenance,OSD / Joint,2,no,,yes,not checked,8,9
+elem-kcKa4uCU,DASD(TRAC),OSD / Joint,2,no,,yes,not checked,7,9
+elem-Rq2C0fMy,Defense Electronics Consortium,OSD / Joint,2,no,,yes,not checked,7,9
+elem-e3JPDbjj,DoD Ordnance Technology Consortium,OSD / Joint,2,no,,yes,not checked,8,9
+elem-GHSuktjZ,Forging Defense Manufacturing Consortium,OSD / Joint,2,no,,yes,not checked,7,9
+elem-Sl8stQTc,Geophysical Detection of Nuclear Proliferation,OSD / Joint,2,no,,yes,not checked,8,9
+elem-t1bfJ5P4,IDA Systems and Analyses Center,OSD / Joint,2,no,,yes,not checked,8,9
+elem-GOVTX7iU,National Armaments Consortium,OSD / Joint,2,no,,yes,not checked,8,9
+elem-c1dnGjOW,National Defense Research Institute,OSD / Joint,2,no,,yes,not checked,8,9
+elem-qsmpRFBC,OASD(NCB),OSD / Joint,2,no,,yes,not checked,7,9
+elem-AL96dPRU,Vertical Lift Consortium (VLC),OSD / Joint,2,no,,yes,not checked,8,9
+elem-8EuCJFrk,Applied Research Laboratory for Intelligence and Security,OSD / Joint,2,no,,yes,not checked,8,9
+elem-ccPy73sX,Defense Counterintelligence and Security Agency,OSD / Joint,2,no,,yes,not checked,8,9
+elem-8dS0VbVR,National Geospatial-Intelligence Agency Consortium,OSD / Joint,2,no,,yes,not checked,8,9
+elem-uwo9jvry,National Reconnaissance Office,OSD / Joint,2,no,,yes,not checked,8,9
+elem-RpUOr9A8,DARPA,OSD / Joint,2,no,,yes,not checked,8,9
+elem-W6sdZ2yc,Joint Hypersonics Transition Office,OSD / Joint,2,no,,yes,not checked,8,9
+elem-9rfBc3fJ,Lincoln Laboratory,OSD / Joint,2,no,,yes,not checked,8,9
+elem-NuP2q6hK,Missile Defense Agency,OSD / Joint,2,no,,yes,not checked,8,9
+elem-iODoT0aa,National Spectrum Consortium (NSC),OSD / Joint,2,no,,yes,not checked,8,9
+elem-9Ggjtdxy,Space Dynamics Laboratory (USU),OSD / Joint,2,no,,yes,not checked,8,9
+elem-Pb5vsQK4,CONFERS Rendezvous & Servicing Consortium,OSD / Joint,2,no,,yes,not checked,8,9
+elem-9KmQzcij,University Consortium for Applied Hypersonics,OSD / Joint,2,no,,yes,not checked,8,9
+elem-88YqEcSr,309th Software Engineering Group,Air Force / Space Force,1,no,,yes,not checked,7,7
+elem-cLeNQZYk,402nd Software Engineering Group,Air Force / Space Force,1,no,,yes,not checked,7,7
+elem-sWF3lmGG,76th Software Engineering Group,Air Force / Space Force,1,no,,yes,not checked,7,7
+elem-fTXcEzwq,Air Force Concept Development,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-i7tw6yL5,Air Force Rapid Capabilities Office,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-gWWYN29X,Air Force Rapid Sustainment Office,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-L8Q3pzms,Basic Research Innovation Center,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-jXcTtipv,BESPIN Software Factory,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-deopXr45,CYBERWORX,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-ZAixYEGz,Technology Research & Commercialization Center,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-tmk1PTp6,Cloud One,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-0Xt1DvwA,Cyber Innovation Center,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-qwl1TaCV,DAF Digital Transformation Office,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-kqCQIAYb,DAF-MIT Accelerator,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-rDPq6fuf,Innovare Advancement Center,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-P0iaqNVB,Kessel Run,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-uCNWBbOW,Level Up,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-0CVdTeJF,New York State Technology Enterprise,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-9py0E2k0,ODIN,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-ZCjnuAj8,Platform One,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-q5GFB7id,RTI Innovation Advisors,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-NKApvtTP,STRIKEWERX,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-VlZWcNrB,Scorpion Camp,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-9Kyelx37,TRON,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-MjpOiHgQ,Tesseract,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-t0wR0AAf,Academic Partnership Engagement Experiment,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-xI9g9nmK,The Griffiss Institute,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-BHb8JS55,75th Innovation Command,Army,1,no,,yes,not checked,8,7
+elem-wTZszp6M,Army Applications Laboratory,Army,1,no,,yes,not checked,8,7
+elem-OfDk3jXT,xTech,Army,1,no,,yes,not checked,8,7
+elem-kmAfzoS8,Army Rapid Capabilities Office,Army,1,no,,yes,not checked,8,7
+elem-OsdF7YUr,Army Research Institute,Army,1,no,,yes,not checked,8,7
+elem-EKhrs313,Army SBIR/STTR Program,Army,1,no,,yes,not checked,8,7
+elem-GUynP0wf,AI Integration Center,Army,1,no,,yes,not checked,8,7
+elem-UPs3ahUi,Cornerstone Consortium,Army,1,no,,yes,not checked,8,7
+elem-peIf8PqR,DEVCOM Analysis Center,Army,1,no,,yes,not checked,8,7
+elem-J2OQm0jG,DEVCOM Armaments Center,Army,1,no,,yes,not checked,8,7
+elem-wpZA1HGn,DEVCOM Soldier Center,Army,1,no,,yes,not checked,8,7
+elem-3EDQDVOO,EAGLEWERX,Army,1,no,,yes,not checked,8,7
+elem-MadFigHG,Energetics Technology Center,Army,1,no,,yes,not checked,8,7
+elem-Dm4WMC43,FirePoint Innovations Center,Army,1,no,,yes,not checked,8,7
+elem-SoZwuEp9,Futures and Concepts Center,Army,1,no,,yes,not checked,8,7
+elem-IhtqMX8e,Marne Innovation and Technology Center,Army,1,no,,yes,not checked,8,7
+elem-B1qH49jT,National Advanced Mobility Consortium,Army,1,no,,yes,not checked,8,7
+elem-SekdvaOs,Software Factory,Army,1,no,,yes,not checked,8,7
+elem-9fAKZEiA,SMDC Technical Center,Army,1,no,,yes,not checked,8,7
+elem-5AyJ66WC,Defense Digital Service,OSD / Joint,1,no,,yes,not checked,8,7
+elem-gST2ElUz,Tradewind,OSD / Joint,1,no,,yes,not checked,8,7
+elem-DG2WFgkL,Joint Warfare Analysis Center,OSD / Joint,1,no,,yes,not checked,8,7
+elem-hyjjbtiW,SOCOM Science and Technology,OSD / Joint,1,no,,yes,not checked,8,7
+elem-249Vouqu,"SOF Acquisition, Technology & Logistics",OSD / Joint,1,no,,yes,not checked,8,7
+elem-m13VKyjj,TRANSCOM Research & Development,OSD / Joint,1,no,,yes,not checked,8,7
+elem-KIL0a9C9,MCWL Experiment Division,Navy / USMC,1,no,,yes,not checked,8,7
+elem-hky0DoJt,MCWL Rapid Capabilites Office,Navy / USMC,1,no,,yes,not checked,8,7
+elem-UbVS2nkZ,MCWL S&T Futures Directorate,Navy / USMC,1,no,,yes,not checked,8,7
+elem-23JgxcU6,MCWL S&T Office of Science and Technology Integration,Navy / USMC,1,no,,yes,not checked,8,7
+elem-VariKDeM,MCWL Wargaming,Navy / USMC,1,no,,yes,not checked,8,7
+elem-buYeSg4t,Marine Corps Software Factory,Navy / USMC,1,no,,yes,not checked,8,7
+elem-x3INfnWP,Marine Corps Systems Command,Navy / USMC,1,no,,yes,not checked,8,7
+elem-nzTrPrmR,Marine Innovation Unit,Navy / USMC,1,no,,yes,not checked,8,7
+elem-s7GF9Awl,Additive Manufacturing Tech Hub,OSD / Joint,1,no,,yes,not checked,8,7
+elem-wt2sXXsV,Army Guard Business Transformation,OSD / Joint,1,no,,yes,not checked,8,7
+elem-ZII4eiNn,Corsair Ranch,OSD / Joint,1,no,,yes,not checked,8,7
+elem-CPstaIbf,Massachusetts National Guard Innovation Team,OSD / Joint,1,no,,yes,not checked,8,7
+elem-KPMpwFLa,Kelly Johnson Innovation Center,OSD / Joint,1,no,,yes,not checked,8,7
+elem-xfN9IhpM,Texas Military Department Innovation Unit,OSD / Joint,1,no,,yes,not checked,8,7
+elem-e7Wm9msz,NPS Acquisition Research Program,Navy / USMC,1,no,,yes,not checked,8,7
+elem-9EMyW2BG,NPS Sea Land Air Military Research,Navy / USMC,1,no,,yes,not checked,8,7
+elem-lPnC5l2H,Battery Innovation Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-DuMA8Uoo,Black Pearl,Navy / USMC,1,no,,yes,not checked,8,7
+elem-x5gT3VcN,Center for Naval Metalworking,Navy / USMC,1,no,,yes,not checked,8,7
+elem-hSxpWTec,Central Florida Tech Grove,Navy / USMC,1,no,,yes,not checked,8,7
+elem-v9j0L3Z5,Composites Manufacturing Technology Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-MZWvQMFv,Electro-Optics Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-ptJoyYRu,Energetics Manufacturing Technology Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-AVJzTyd4,FATHOMWERX,Navy / USMC,1,no,,yes,not checked,8,7
+elem-EjvSsqU6,Georgia Tech Applied Research,Navy / USMC,1,no,,yes,not checked,8,7
+elem-hGZ5u8sg,Innovation Accelerator Foundation,Navy / USMC,1,no,,yes,not checked,8,7
+elem-aNznu1QW,Institute for Manufacturing & Sustainment,Navy / USMC,1,no,,yes,not checked,8,7
+elem-4wL4P6NY,Microelectronic Commons,Navy / USMC,1,no,,yes,not checked,8,7
+elem-SyvFbu9A,"Mississippi Enterprise for Technology, Inc",Navy / USMC,1,no,,yes,not checked,8,7
+elem-47qGdJR0,NSWC Carderock,Navy / USMC,1,no,,yes,not checked,8,7
+elem-2aBV8DIe,NSWC Corona,Navy / USMC,1,no,,yes,not checked,8,7
+elem-5fcfNaLG,NSWC Panama City,Navy / USMC,1,no,,yes,not checked,8,7
+elem-BuHr5ziu,NUWC Keyport,Navy / USMC,1,no,,yes,not checked,8,7
+elem-gHTxpaTp,National Shipbuilding Research Program,Navy / USMC,1,no,,yes,not checked,8,7
+elem-LxfrorwJ,Naval Air Warfare Center Weapons,Navy / USMC,1,no,,yes,not checked,8,7
+elem-uHqd4NEV,Naval Medical Research Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-Y8xqSr6p,Naval Research Laboratory,Navy / USMC,1,no,,yes,not checked,8,7
+elem-lsZL662T,Naval Surface Warfare Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-cnsM3zTz,Naval Shipbuilding & Advanced Manufacturing Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-qFqz1mz6,Naval Undersea Warfare Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-5XXuPjol,Navy SBIR/STTR,Navy / USMC,1,no,,yes,not checked,8,7
+elem-CM6xM1q1,Navy Warfare Development Center,Navy / USMC,1,no,,yes,not checked,8,7
+elem-fTopl8Lu,NineTwelve Institute,Navy / USMC,1,no,,yes,not checked,8,7
+elem-f1ZK7Eqp,Office of Naval Research - Global,Navy / USMC,1,no,,yes,not checked,8,7
+elem-4P849d4B,Ohio Aerospace Institute,Navy / USMC,1,no,,yes,not checked,8,7
+elem-1EyVe3ws,Overmatch Software Armory,Navy / USMC,1,no,,yes,not checked,8,7
+elem-rHW3cRlz,South Carolina Research Authority,Navy / USMC,1,no,,yes,not checked,8,7
+elem-RgRYTOdM,The Forge,Navy / USMC,1,no,,yes,not checked,8,7
+elem-3nYDeH3y,NPS Field Experimentation Program,Navy / USMC,1,no,,yes,not checked,8,7
+elem-F1gdCEst,Virginia Innovation Partnership,Navy / USMC,1,no,,yes,not checked,8,7
+elem-BSzG1f5f,Hyperspace Challenge,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-2ZWuZp72,Q-Station,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-zG5s38z9,Space CAMP,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-7EXLBhFU,Space Development Agency,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-eKJbza3x,SpaceWERX,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-A8hRBycG,The Catalyst Accelerator,Air Force / Space Force,1,no,,yes,not checked,8,7
+elem-GlkUjCYB,APEX Accelerators,OSD / Joint,1,no,,yes,not checked,8,7
+elem-ryO5LjRq,DLA J68 Research & Development,OSD / Joint,1,no,,yes,not checked,8,7
+elem-9vNFrJhE,Defense Microelectronics Activity,OSD / Joint,1,no,,yes,not checked,8,7
+elem-3rdD5iS3,Joint Rapid Acquisition Cell,OSD / Joint,1,no,,yes,not checked,8,7
+elem-jFWFv3Qs,Office of Acquisition Enablers,OSD / Joint,1,no,,yes,not checked,8,7
+elem-hbfMMz8x,Office of Small Business Programs,OSD / Joint,1,no,,yes,not checked,7,7
+elem-xfBkZ5ZB,NRO CASTLE,OSD / Joint,1,no,,yes,not checked,8,7
+elem-I7aBizi1,NSA Cybersecurity Directorate,OSD / Joint,1,no,,yes,not checked,8,7
+elem-wvAtHNno,Defense Intelligence Agency (DIA),OSD / Joint,1,no,,yes,not checked,8,7
+elem-zQX3x2C2,Laboratory for Analytic Sciences,OSD / Joint,1,no,,yes,not checked,8,7
+elem-nqlpMKNh,Laboratory for Physical Sciences,OSD / Joint,1,no,,yes,not checked,8,7
+elem-OfsZk37z,Laboratory for Telecommunication Sciences,OSD / Joint,1,no,,yes,not checked,8,7
+elem-ExOpN8jS,Missouri Technology Corporation,OSD / Joint,1,no,,yes,not checked,8,7
+elem-a79TwgG5,Moonshot Labs,OSD / Joint,1,no,,yes,not checked,8,7
+elem-TT6d0hTp,NSA Cybersecurity Collaboration Center,OSD / Joint,1,no,,yes,not checked,8,7
+elem-i98VhP7s,Irregular Warfare Technical Support,OSD / Joint,1,no,,yes,not checked,8,7
+elem-5lZlGg5U,Advanced Functional Fabrics of America,OSD / Joint,1,no,,yes,not checked,8,7
+elem-dIRhL7cX,Advanced Robotics for Manufacturing,OSD / Joint,1,no,,yes,not checked,8,7
+elem-ijMTdt5H,AIM Photonics,OSD / Joint,1,no,,yes,not checked,8,7
+elem-CF3f38IU,America Makes,OSD / Joint,1,no,,yes,not checked,8,7
+elem-kBUAGOkV,BioMADE,OSD / Joint,1,no,,yes,not checked,8,7
+elem-2Gupu3Tm,BioFabUSA,OSD / Joint,1,no,,yes,not checked,8,7
+elem-KVwqkcqf,Defense Innovation Board,OSD / Joint,1,no,,yes,not checked,8,7
+elem-VESoT5ft,Manufacturing Innovation Institutes,OSD / Joint,1,no,,yes,not checked,8,7
+elem-IH5UFrO7,Defense Science Board,OSD / Joint,1,no,,yes,not checked,8,7
+elem-WUG3nS8O,Developmental Test & Evaluation,OSD / Joint,1,no,,yes,not checked,8,7
+elem-sUfw5dmn,FCT,OSD / Joint,1,no,,yes,not checked,8,7
+elem-jV1Ftq7G,Howard University UARC,OSD / Joint,1,no,,yes,not checked,8,7
+elem-lKwQzwCS,Innovation Steering Group,OSD / Joint,1,no,,yes,not checked,8,7
+elem-vYCY9Dxg,Innovation and Modernization Office,OSD / Joint,1,no,,yes,not checked,8,7
+elem-k8OpTw2P,LIFT,OSD / Joint,1,no,,yes,not checked,8,7
+elem-zrIFmdHw,MxD Digital Manufacturing Institute,OSD / Joint,1,no,,yes,not checked,8,7
+elem-gt4sdnGI,National Security Engineering Center,OSD / Joint,1,no,,yes,not checked,8,7
+elem-Ru7f18nl,National Security Innovation Capital,OSD / Joint,1,no,,yes,not checked,8,7
+elem-U0ygXpH7,National Security Innovation Network,OSD / Joint,1,no,,yes,not checked,8,7
+elem-5JlpTqCK,NextFlex,OSD / Joint,1,no,,yes,not checked,8,7
+elem-VUQrZ2uV,Office of Strategic Capital (OSC),OSD / Joint,1,no,,yes,not checked,8,7
+elem-5qnERmZw,RDER,OSD / Joint,1,no,,yes,not checked,8,7
+elem-5DNOLRNc,Software Engineering Institute,OSD / Joint,1,no,,yes,not checked,8,7
+elem-mVdpDbo0,Systems Engineering Research Center,OSD / Joint,1,no,,yes,not checked,8,7
+elem-vI4tAt1H,Test Resource Management Center,OSD / Joint,1,no,,yes,not checked,8,7

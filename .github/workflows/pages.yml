@@ -22,6 +22,7 @@ jobs:
       - run: pip install networkx==3.4.2 numpy==2.1.3
       - name: Build map data
         run: |
+          python pipeline/validate.py
           python pipeline/build_site_data.py
           rm -rf site/logos && cp -r data/logos site/logos && rm -f site/logos/logo_manifest.csv
       - uses: actions/configure-pages@v5
