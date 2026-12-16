@@ -10,7 +10,7 @@ then a web search for its leader and contact info, fetching the top official res
 Fallbacks when a site blocks bots or times out (common on .mil): the Internet Archive's latest copy of the same page,
 then the search results. Search uses Google (if GOOGLE_CSE_KEY and GOOGLE_CSE_ID secrets are set), else DuckDuckGo, else Bing.
 Output: research/<YYYY-MM>/ with selection.json, one JSON file per org, connections.json and summary.md."""
-import csv, json, re, os, threading, time, html, datetime, urllib.parse as up, concurrent.futures as cf
+import sys, csv, json, re, os, threading, time, html, datetime, urllib.parse as up, concurrent.futures as cf
 from html.parser import HTMLParser
 import requests
 
