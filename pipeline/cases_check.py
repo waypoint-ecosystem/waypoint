@@ -31,9 +31,16 @@ def main():
     bad = 0
     for r in rows:
         try:
-            page = requests.get(r['source_url'], timeout=30, headers={'User-Agent': 'WayPoint-case-check (public project)'})
+            hdr = {'User-Agent': 'Mozilla/5.0 (compatible; WayPoint-case-check; public project)'}
+            page = requests.get(r['source_url'], timeout=30, headers=hdr)
+            via = ''
+            if page.status_code in (401, 403, 429):
+                # Some official sites refuse cloud servers. Fall back to the Internet Archive copy of the same page.
+                page = requests.get('https://web.archive.org/web/2/' + r['source_url'], timeout=60, headers=hdr)
+                via = ' (Internet Archive copy)'
             ok = page.status_code == 200 and norm(r['quote']) in norm(page_text(page))
-            why = '' if ok else f'HTTP {page.status_code}, quote not found'
+            why = '' if ok else f'HTTP {page.status_code}{via}, quote not found'
+            if ok and via: print('      read via the Internet Archive copy; recheck on the live page if it matters')
         except requests.RequestException as e:
             ok, why = False, f'could not load page ({type(e).__name__})'
         print(('OK    ' if ok else 'FAIL  ') + r['id'] + ' ' + r['title'] + ('' if ok else ' -> ' + why))

@@ -1,6 +1,7 @@
 # Waypoint seed data: changelog
 
 ## 2026-12-15: Learn: documented friction
+- Case study check: army.mil and afrl.af.mil refuse GitHub servers (HTTP 403), so the check falls back to the Internet Archive copy of the same page and says so.
 - Decision (owner): use real, sourced examples of where people got stuck to open the Learn tab, rather than seeding the form with made-up answers. The form results stay visibly separate underneath.
 - Decision (owner): commentary appears on the site, labeled, only when a named person or unit is speaking. Unsigned opinion, trade-association advocacy and self-published pieces are left out.
 - 12 friction entries drafted from a research pass (government, GAO, Defense Innovation Board, service lessons learned, plus labeled commentary) and held as `proposed`. Each carries its quote, source type, who is speaking, and where a fix exists, what changed.
