@@ -1,39 +1,39 @@
 # Monthly fetch · 2026-12
 
-Run date: 2026-12-15. Search engine: DuckDuckGo, Bing fallback.
+Run date: 2026-12-16. Search engine: DuckDuckGo, Bing fallback.
 
 | Org | Group | Pages saved | From archive | Emails seen | Phones seen |
 | --- | --- | --- | --- | --- | --- |
-| 3rd Infantry Division | Army | 3/3 | 0 | 0 | 0 |
-| 75th Innovation Command | Army | 1/2 | 1 | 1 | 0 |
+| Army Futures Command | Army | 1/3 | 1 | 3 | 3 |
+| Army Rapid Capabilities and Critical Technologies Office (RCCTO) | Army | 4/5 | 4 | 0 | 0 |
 | Army Research Institute for Behavioral and Social Sciences | Army | 1/1 | 1 | 1 | 1 |
-| Assistant Secretary of the Army for Acquisition, Logistics and Technology | Army | 4/4 | 0 | 4 | 0 |
-| Aviation & Missile Technology Consortium | Army | 3/3 | 0 | 0 | 0 |
-| Combat Capabilities Development Command (DEVCOM) | Army | 1/1 | 0 | 3 | 0 |
-| Consortium for Command, Control, and Communications in Cyberspace (C5) | Army | 1/1 | 0 | 2 | 1 |
-| Consortium for Energy, Environment, and Demilitarization (CEED) | Army | 1/1 | 0 | 2 | 1 |
-| Cornerstone Consortium | Army | 1/1 | 1 | 1 | 0 |
-| Cyberspace Operations Broad Responsive Agreement (COBRA) | Army | 2/2 | 0 | 1 | 1 |
-| MCWL Current Technology Office | Navy / USMC | 1/1 | 1 | 1 | 3 |
-| MCWL Experiment Division | Navy / USMC | 1/1 | 1 | 1 | 3 |
-| MCWL Office of Science and Technology | Navy / USMC | 1/1 | 1 | 1 | 3 |
-| MCWL Rapid Capabilites Office | Navy / USMC | 1/1 | 1 | 1 | 3 |
-| MCWL S&T Futures Directorate | Navy / USMC | 1/1 | 1 | 1 | 3 |
-| MCWL S&T Office of Science and Technology Integration | Navy / USMC | 1/1 | 1 | 1 | 3 |
-| MCWL Wargaming | Navy / USMC | 1/1 | 1 | 1 | 3 |
-| Marine Corps Warfighting Laboratory | Navy / USMC | 1/1 | 1 | 1 | 3 |
+| 3rd Infantry Division | Army | 3/3 | 0 | 0 | 0 |
+| DEVCOM Analysis Center | Army | 1/5 | 1 | 0 | 3 |
+| DEVCOM Armaments Center | Army | 1/6 | 1 | 0 | 0 |
+| DEVCOM Army Research Laboratory | Army | 1/1 | 0 | 0 | 0 |
+| DEVCOM Aviation and Missile Center | Army | 1/2 | 1 | 0 | 0 |
+| DEVCOM Chemical Biological Center | Army | 0/1 | 0 | 0 | 0 |
+| DEVCOM Command, Control, Computers, Communications, Cyber, Intelligence, Surveillance and Reconnaissance Center | Army | 4/4 | 0 | 1 | 0 |
+| Marine Corps Software Factory | Navy / USMC | 1/1 | 1 | 1 | 0 |
 | Marine Innovation Unit | Navy / USMC | 1/2 | 1 | 4 | 1 |
-| ASN(RDA) | Navy / USMC | 1/1 | 0 | 0 | 0 |
+| Acquisition Research Program at Naval Postgraduate School | Navy / USMC | 4/4 | 0 | 3 | 1 |
+| America's Sea Land Air Military Research Initiative - Naval Postgraduate School | Navy / USMC | 1/2 | 1 | 0 | 0 |
+| Applied Physics Laboratory (JHU) | Navy / USMC | 4/4 | 0 | 2 | 1 |
+| Applied Physics Laboratory (UW) | Navy / USMC | 1/1 | 0 | 0 | 0 |
+| Applied Research Laboratories (UT) | Navy / USMC | 1/1 | 1 | 0 | 0 |
+| Applied Research Laboratory (PSU) | Navy / USMC | 3/3 | 0 | 0 | 3 |
+| Applied Research Laboratory (UH) | Navy / USMC | 1/1 | 1 | 0 | 1 |
+| Battery Innovation Center | Navy / USMC | 3/3 | 0 | 0 | 2 |
+| 76th Software Engineering Group | Air Force / Space Force | 1/4 | 1 | 1 | 0 |
 | 309th Software Engineering Group | Air Force / Space Force | 1/1 | 1 | 0 | 0 |
 | 402nd Software Engineering Group | Air Force / Space Force | 1/1 | 1 | 0 | 0 |
-| 76th Software Engineering Group | Air Force / Space Force | 1/4 | 1 | 1 | 0 |
-| Aerospace Corporation | Air Force / Space Force | 1/3 | 1 | 0 | 1 |
-| Air Force | Air Force / Space Force | 1/5 | 1 | 0 | 0 |
 | Air Force Chief Software Office | Air Force / Space Force | 0/1 | 0 | 0 | 0 |
-| Air Force Concept Development & Management | Air Force / Space Force | 1/1 | 1 | 0 | 0 |
-| Air Force Lifecycle Management Center (AFLMC) | Air Force / Space Force | 1/3 | 1 | 0 | 0 |
-| Air Force Materiel Command | Air Force / Space Force | 1/5 | 1 | 0 | 0 |
-| Air Force Rapid Capabilities Office | Air Force / Space Force | 0/1 | 0 | 0 | 0 |
+| Air Force Rapid Capabilities Office | Air Force / Space Force | 1/5 | 1 | 0 | 0 |
+| Air Force Rapid Sustainment Office | Air Force / Space Force | 1/6 | 1 | 1 | 0 |
+| Air Force Research Laboratory | Air Force / Space Force | 1/3 | 1 | 0 | 0 |
+| Air Force Strategic Development Planning & Experimentation Office | Air Force / Space Force | 3/3 | 0 | 0 | 0 |
+| Air Force Strike Command | Air Force / Space Force | 0/1 | 0 | 0 | 0 |
+| Air Mobility Command | Air Force / Space Force | 0/1 | 0 | 0 | 0 |
 | Chief Digital and Artifical Intelligence Office (CDAO) | OSD / Joint | 0/1 | 0 | 0 | 0 |
 | Defense Digital Service | OSD / Joint | 0/1 | 0 | 0 | 0 |
 | CENTCOM | OSD / Joint | 0/1 | 0 | 0 | 0 |
@@ -52,9 +52,9 @@ Run date: 2026-12-15. Search engine: DuckDuckGo, Bing fallback.
 | Purdue Research Foundation | Academia | 3/3 | 0 | 0 | 0 |
 | Purdue University | Academia | 3/3 | 0 | 0 | 0 |
 | Radius Indiana | State & regional | 3/3 | 0 | 0 | 0 |
-| SAE Industry Technologies Consortia | Industry & consortia | 1/1 | 0 | 0 | 0 |
-| SOSSEC | Industry & consortia | 3/3 | 0 | 1 | 1 |
+| State of Indiana | State & regional | 3/3 | 0 | 0 | 0 |
+| Texas A&M Engineering Experiment Station (TEES) | Academia | 6/6 | 0 | 34 | 31 |
 
-50 research orgs, 77 connection-only orgs, 71 connections.
+50 research orgs, 0 connection-only orgs, 0 connections.
 
-**No page saved (18):** Air Force Chief Software Office, Air Force Rapid Capabilities Office, Chief Digital and Artifical Intelligence Office (CDAO), Defense Digital Service, CENTCOM, CYBERCOM, DreamPort, INDOPACOM, Joint Warfare Analysis Center, Kobayashi Maru, Innovation and Modernization Patuxent River (IMPAX), Navy, STRATCOM, USD(A&S), Wright Brothers Institute, USD(I&S), Maryland Technology Development Corporation, NAUTILUS
+**No page saved (12):** DEVCOM Chemical Biological Center, Air Force Chief Software Office, Air Force Strike Command, Air Mobility Command, Chief Digital and Artifical Intelligence Office (CDAO), Defense Digital Service, CENTCOM, CYBERCOM, DreamPort, INDOPACOM, Joint Warfare Analysis Center, Kobayashi Maru

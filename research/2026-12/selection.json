@@ -1,15 +1,15 @@
 {
  "month": "2026-12",
- "run_date": "2026-12-15",
+ "run_date": "2026-12-16",
  "orgs": [
   {
-   "id": "elem-X5vUBGVa",
-   "name": "3rd Infantry Division",
+   "id": "elem-i73fMCKH",
+   "name": "Army Futures Command",
    "branch_group": "Army"
   },
   {
-   "id": "elem-BHb8JS55",
-   "name": "75th Innovation Command",
+   "id": "elem-kmAfzoS8",
+   "name": "Army Rapid Capabilities and Critical Technologies Office (RCCTO)",
    "branch_group": "Army"
   },
   {
@@ -18,78 +18,43 @@
    "branch_group": "Army"
   },
   {
-   "id": "elem-87sZhWC1",
-   "name": "Assistant Secretary of the Army for Acquisition, Logistics and Technology",
+   "id": "elem-X5vUBGVa",
+   "name": "3rd Infantry Division",
    "branch_group": "Army"
   },
   {
-   "id": "elem-9RpNk24e",
-   "name": "Aviation & Missile Technology Consortium",
+   "id": "elem-peIf8PqR",
+   "name": "DEVCOM Analysis Center",
    "branch_group": "Army"
   },
   {
-   "id": "elem-u5zYYqQs",
-   "name": "Combat Capabilities Development Command (DEVCOM)",
+   "id": "elem-J2OQm0jG",
+   "name": "DEVCOM Armaments Center",
    "branch_group": "Army"
   },
   {
-   "id": "elem-83YVkIhI",
-   "name": "Consortium for Command, Control, and Communications in Cyberspace (C5)",
+   "id": "elem-bmS3QERt",
+   "name": "DEVCOM Army Research Laboratory",
    "branch_group": "Army"
   },
   {
-   "id": "elem-3Yir50LX",
-   "name": "Consortium for Energy, Environment, and Demilitarization (CEED)",
+   "id": "elem-gX08uq5d",
+   "name": "DEVCOM Aviation and Missile Center",
    "branch_group": "Army"
   },
   {
-   "id": "elem-UPs3ahUi",
-   "name": "Cornerstone Consortium",
+   "id": "elem-xMXumdEc",
+   "name": "DEVCOM Chemical Biological Center",
    "branch_group": "Army"
   },
   {
-   "id": "elem-ljpCcqHK",
-   "name": "Cyberspace Operations Broad Responsive Agreement (COBRA)",
+   "id": "elem-Q7xSbv8s",
+   "name": "DEVCOM Command, Control, Computers, Communications, Cyber, Intelligence, Surveillance and Reconnaissance Center",
    "branch_group": "Army"
   },
   {
-   "id": "elem-IZOetwZi",
-   "name": "MCWL Current Technology Office",
-   "branch_group": "Navy / USMC"
-  },
-  {
-   "id": "elem-KIL0a9C9",
-   "name": "MCWL Experiment Division",
-   "branch_group": "Navy / USMC"
-  },
-  {
-   "id": "elem-GbIH2NG8",
-   "name": "MCWL Office of Science and Technology",
-   "branch_group": "Navy / USMC"
-  },
-  {
-   "id": "elem-hky0DoJt",
-   "name": "MCWL Rapid Capabilites Office",
-   "branch_group": "Navy / USMC"
-  },
-  {
-   "id": "elem-UbVS2nkZ",
-   "name": "MCWL S&T Futures Directorate",
-   "branch_group": "Navy / USMC"
-  },
-  {
-   "id": "elem-23JgxcU6",
-   "name": "MCWL S&T Office of Science and Technology Integration",
-   "branch_group": "Navy / USMC"
-  },
-  {
-   "id": "elem-VariKDeM",
-   "name": "MCWL Wargaming",
-   "branch_group": "Navy / USMC"
-  },
-  {
-   "id": "elem-IxyNPOyt",
-   "name": "Marine Corps Warfighting Laboratory",
+   "id": "elem-buYeSg4t",
+   "name": "Marine Corps Software Factory",
    "branch_group": "Navy / USMC"
   },
   {
@@ -98,9 +63,49 @@
    "branch_group": "Navy / USMC"
   },
   {
-   "id": "elem-e25w3dCg",
-   "name": "ASN(RDA)",
+   "id": "elem-e7Wm9msz",
+   "name": "Acquisition Research Program at Naval Postgraduate School",
    "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-9EMyW2BG",
+   "name": "America's Sea Land Air Military Research Initiative - Naval Postgraduate School",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-zojKLXwa",
+   "name": "Applied Physics Laboratory (JHU)",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-KL5BiaNR",
+   "name": "Applied Physics Laboratory (UW)",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-YRVIYTA0",
+   "name": "Applied Research Laboratories (UT)",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-a0qGdyIu",
+   "name": "Applied Research Laboratory (PSU)",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-sC0Ga4q3",
+   "name": "Applied Research Laboratory (UH)",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-lPnC5l2H",
+   "name": "Battery Innovation Center",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-sWF3lmGG",
+   "name": "76th Software Engineering Group",
+   "branch_group": "Air Force / Space Force"
   },
   {
    "id": "elem-88YqEcSr",
@@ -113,43 +118,38 @@
    "branch_group": "Air Force / Space Force"
   },
   {
-   "id": "elem-sWF3lmGG",
-   "name": "76th Software Engineering Group",
-   "branch_group": "Air Force / Space Force"
-  },
-  {
-   "id": "elem-gAq0iGIL",
-   "name": "Aerospace Corporation",
-   "branch_group": "Air Force / Space Force"
-  },
-  {
-   "id": "elem-mjriOCXD",
-   "name": "Air Force",
-   "branch_group": "Air Force / Space Force"
-  },
-  {
    "id": "elem-q9D9K7Gt",
    "name": "Air Force Chief Software Office",
    "branch_group": "Air Force / Space Force"
   },
   {
-   "id": "elem-fTXcEzwq",
-   "name": "Air Force Concept Development & Management",
-   "branch_group": "Air Force / Space Force"
-  },
-  {
-   "id": "elem-Lku0DJPT",
-   "name": "Air Force Lifecycle Management Center (AFLMC)",
-   "branch_group": "Air Force / Space Force"
-  },
-  {
-   "id": "elem-0ThQmeBW",
-   "name": "Air Force Materiel Command",
-   "branch_group": "Air Force / Space Force"
-  },
-  {
    "id": "elem-i7tw6yL5",
    "name": "Air Force Rapid Capabilities Office",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-gWWYN29X",
+   "name": "Air Force Rapid Sustainment Office",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-kJLXLkDO",
+   "name": "Air Force Research Laboratory",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-24iYp8Rn",
+   "name": "Air Force Strategic Development Planning & Experimentation Office",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-JnKyntAb",
+   "name": "Air Force Strike Command",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-wmVdBTGC",
+   "name": "Air Mobility Command",
    "branch_group": "Air Force / Space Force"
   },
   {
@@ -243,166 +243,16 @@
    "branch_group": "State & regional"
   },
   {
-   "id": "elem-ay1VHYxv",
-   "name": "SAE Industry Technologies Consortia",
-   "branch_group": "Industry & consortia"
+   "id": "elem-Hpi3aBXk",
+   "name": "State of Indiana",
+   "branch_group": "State & regional"
   },
   {
-   "id": "elem-oxU6GVtV",
-   "name": "SOSSEC",
-   "branch_group": "Industry & consortia"
+   "id": "elem-r0AmKg51",
+   "name": "Texas A&M Engineering Experiment Station (TEES)",
+   "branch_group": "Academia"
   }
  ],
- "connections": [
-  "conn-IxYHmmsV",
-  "conn-IzykH4IX",
-  "conn-KqxYYSBq",
-  "conn-LveUVIJq",
-  "conn-MmIvwB9k",
-  "conn-Mxfll2rU",
-  "conn-NyZiLMEO",
-  "conn-PwRlOqUv",
-  "conn-QxeG8fo8",
-  "conn-REsofvyq",
-  "conn-RIYfGcMa",
-  "conn-S4fkgaEt",
-  "conn-TMbkniRV",
-  "conn-U6ewPlIT",
-  "conn-UcRfv4cj",
-  "conn-VPUURcRa",
-  "conn-VcwJ4HsK",
-  "conn-VrMNo5WQ",
-  "conn-Wae4zA0K",
-  "conn-Wc2fmgzm",
-  "conn-XiL5KqQH",
-  "conn-Xq9pxGlu",
-  "conn-YaTSq9wy",
-  "conn-ZB6ia0c8",
-  "conn-ZVq1zcHE",
-  "conn-Zi0FVgVO",
-  "conn-aCJkOLEl",
-  "conn-aqdekM2h",
-  "conn-c3vGyQIg",
-  "conn-dAKs4Z0j",
-  "conn-e3Ml9YHZ",
-  "conn-e5U7XYWG",
-  "conn-gA2a0uY3",
-  "conn-gRHJEmSq",
-  "conn-gTuzeB4V",
-  "conn-gsPhrXZ4",
-  "conn-hmLioGBw",
-  "conn-i8MiZm6r",
-  "conn-iI2SyMWl",
-  "conn-iMiR1vkx",
-  "conn-iOneMzci",
-  "conn-jHCyMTR7",
-  "conn-jggrRVxS",
-  "conn-lEdioMYn",
-  "conn-lKtoJ5VJ",
-  "conn-lqA1XFAN",
-  "conn-lv6A27oU",
-  "conn-mNUA7MD3",
-  "conn-mrud8bY7",
-  "conn-nQ3XAA5R",
-  "conn-okPHEYzP",
-  "conn-pnK52eTI",
-  "conn-qYOzweu5",
-  "conn-qoY25Eha",
-  "conn-rdAZilHC",
-  "conn-rkhUSEW4",
-  "conn-t7X16q2G",
-  "conn-tGYwDqhg",
-  "conn-tPduCaI1",
-  "conn-teX5tXph",
-  "conn-uwWmn31U",
-  "conn-vAaFdPBG",
-  "conn-wUDFkiqx",
-  "conn-wjcPGvkL",
-  "conn-wmfpP4vz",
-  "conn-wr1Ln9jn",
-  "conn-x2JIsd28",
-  "conn-xSj0nec2",
-  "conn-xdwZBk1y",
-  "conn-xrrbdGqD",
-  "conn-zF1cJwSN"
- ],
- "connection_orgs": [
-  "elem-Z9JaKLus",
-  "elem-9KmQzcij",
-  "elem-r0AmKg51",
-  "elem-ssZmynZY",
-  "elem-88urSkc0",
-  "elem-8dS0VbVR",
-  "elem-6GKgVE5A",
-  "elem-HVm0j5XG",
-  "elem-EDHWTHRp",
-  "elem-XBBFOJOw",
-  "elem-5L4v3usb",
-  "elem-hSxpWTec",
-  "elem-7GVzZV9B",
-  "elem-mVdpDbo0",
-  "elem-bPZYPUAw",
-  "elem-23EYXarb",
-  "elem-alLKsSbt",
-  "elem-zcIMK3WN",
-  "elem-DkSjhKFu",
-  "elem-GHSuktjZ",
-  "elem-5GuTKj9Z",
-  "elem-iODoT0aa",
-  "elem-tYhSon0H",
-  "elem-1F6J2inO",
-  "elem-InlVabFK",
-  "elem-IGr6ryQt",
-  "elem-zodyxQd5",
-  "elem-KS3KNUys",
-  "elem-PErCI1tK",
-  "elem-I4eeBdFA",
-  "elem-1XDQiWKs",
-  "elem-1TB0YM9D",
-  "elem-lGNogSqJ",
-  "elem-yYbpgwdm",
-  "elem-WzTw1r2E",
-  "elem-sC0Ga4q3",
-  "elem-AZMGmBtW",
-  "elem-jV1Ftq7G",
-  "elem-gTv3IdCg",
-  "elem-dwfq0DiX",
-  "elem-EV5GPi5Q",
-  "elem-vOV2o7w9",
-  "elem-yi3NdoIo",
-  "elem-T2qBYtK3",
-  "elem-cVPdxbql",
-  "elem-hbfMMz8x",
-  "elem-q5h3m6s9",
-  "elem-a0qGdyIu",
-  "elem-fiqdFeSQ",
-  "elem-fueWqnFi",
-  "elem-8EuCJFrk",
-  "elem-rnnsJToa",
-  "elem-GOVTX7iU",
-  "elem-Lgfks3Ag",
-  "elem-6hOW3eZy",
-  "elem-W6sdZ2yc",
-  "elem-N4HjtuCC",
-  "elem-t1bfJ5P4",
-  "elem-KuVEV9PS",
-  "elem-5Oe7BJZ6",
-  "elem-0KHqvLfk",
-  "elem-dqYHf490",
-  "elem-gY1MuWoW",
-  "elem-Hpi3aBXk",
-  "elem-bHtUXzfb",
-  "elem-vMSH11P9",
-  "elem-ePdgPp9T",
-  "elem-bmS3QERt",
-  "elem-Sl8stQTc",
-  "elem-kcKa4uCU",
-  "elem-yHgIKLeq",
-  "elem-wCEzAy4g",
-  "elem-rINDh2qn",
-  "elem-ccPy73sX",
-  "elem-iYXvNvn5",
-  "elem-MiMnkzgb",
-  "elem-AvwZQS17"
- ]
+ "connections": [],
+ "connection_orgs": []
 }

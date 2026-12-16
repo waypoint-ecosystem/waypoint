@@ -17,54 +17,107 @@
  ],
  "searches": [
   {
-   "query": "\"DEVCOM Army Research Laboratory\" official site",
+   "query": "\"DEVCOM Army Research Laboratory\" director OR commander OR chief OR president",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=36b5f66b57ee13a8c9d876b3801290eecef0d178367dfe02c11365f6022acb61JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly93d3cucm9zZXdvb2Rob3RlbHMuY29tL2ZyL2hvdGVsLWRlLWNyaWxsb24vZGluaW5n&ntb=1",
-     "title": "Haute gastronomie à Paris | Restaurants à Paris | Hôtel de Crillon, A ...",
-     "snippet": "Savourez la haute gastronomie parisienne à l’Hôtel de Crillon, A Rosewood Hotel, où une cuisine étoilée au guide Michelin et des …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=333492d27000592dd4b7bddbcfd36646ba7f72b43f4eb36d840c33a83d1b50efJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly9kZXZjb20uYXJteS5taWwv&ntb=1",
+     "title": "Home - DEVCOM HQ",
+     "snippet": "Drones to dozers, rockets to robots, autonomy to aviation, the U.S. Army Combat Capabilities Development Command, known as …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=56ad2a7c688bfa9eff7a9df60f5307c7fb7d182e6b39f2085844315dae0d8cf9JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly93d3cucm9zZXdvb2Rob3RlbHMuY29tL2VuL2hvdGVsLWRlLWNyaWxsb24&ntb=1",
-     "title": "Luxury Hotel in Paris | 5-Star Hotel | Hôtel de Crillon",
-     "snippet": "An illustrious landmark overlooking place de la Concorde, Hôtel de Crillon is a luxury hotel in Paris that is timeless and unabashedly …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=38f1bf905f9ad7ce44795aab2cdd4212290ef8b444ed8d3d3aea6f3e62bdb894JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly93d3cuYXJteS5taWwvZGV2Y29t&ntb=1",
+     "title": "U.S. Army Combat Capabilities Development Command | DEVCOM",
+     "snippet": "DEVCOM is the Army’s organic science, technology and engineering organization dedicated to developing combat capabilities. We …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=eabd04849a4951abbbcf16f5a3f25e73c7edc0928a84c3ce48899ed4dfd0e6f0JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly9tLnJvc2V3b29kaG90ZWxzLmNvbS9lbi9ob3RlbC1kZS1jcmlsbG9uL2RpbmluZy9sLWVjcmlu&ntb=1",
-     "title": "L'Écrin | Paris Michelin Star Restaurant | Hôtel de Crillon",
-     "snippet": "Embark on an astonishing culinary journey at our Michelin Star restaurant L'Écrin and experience one of the most renowned fine …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=30fcafd163da463fe32bad424eda62cd31e3131672b8a1728b7325829cb33ae9JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly9kZXZjb20uYXJteS5taWwvd2hvLXdlLWFyZS8&ntb=1",
+     "title": "Who We Are - DEVCOM HQ",
+     "snippet": "DEVCOM is the Army’s organic science, technology and engineering organization dedicated to developing combat capabilities.",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=80e142563b4abd3d5adfd5c1069a4e9a9d4555d58b8de9cf290d37174c24ad78JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly9zaG9wLnJvc2V3b29kaG90ZWxzLmNvbS8&ntb=1",
-     "title": "Rosewood Hotels: Online Shop & Gift Cards",
-     "snippet": "Discover our curated collection of luxury lifestyle products, exquisite experiences and gift cards. There’s plenty to discover at …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=0254fa2148c401e24d41f88fafc4cbdf36bf2767d33d7e82d58e1f7135218d16JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly93d3cuYXJteS5taWwvZGV2Y29tLWF2bWM&ntb=1",
+     "title": "DEVCOM Aviation & Missile Center",
+     "snippet": "Mar 11, 2026 · For more than sixty years, DEVCOM Aviation & Missile Center has pioneered the breakthroughs that define modern …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=3507b13cfb1e7e0ea26db13fdf319903295523f96eff1c10596075e87800b195JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly9zaG9wLnJvc2V3b29kaG90ZWxzLmNvbS9ob3RlbC1kZS1jcmlsbG9uLWZyL2hvdGVsLWRlLWNyaWxsb24vZGUtbm90cmUtYm91dGlxdWU&ntb=1",
-     "title": "De Notre Boutique - Rosewood Hotels & Resorts",
-     "snippet": "Pay in:USD GBP EURCNY THB HKD CAD Language:EnglishChineseMalaysianJapanese",
+     "url": "https://www.bing.com/ck/a?!&&p=30f3fc3c0dd328c62afa904568d49b2da562ac8be8d53fed759fe8f086f4700dJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly9hcmwuZGV2Y29tLmFybXkubWlsLw&ntb=1",
+     "title": "Home - DEVCOM Army Research Laboratory",
+     "snippet": "The U.S. Army Combat Capabilities Development Command, or DEVCOM, Army Research Laboratory, is the Army’s sole …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=8c80c3e20749a5f4981792ea3b6ed466bc650b58e98d6a934b3f98d42c7577c0JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly9tLnJvc2V3b29kaG90ZWxzLmNvbS9lbi9ob3RlbC1kZS1jcmlsbG9uL292ZXJ2aWV3L2J1dGxlcnMtYW5kLWNvbmNpZXJnZXM&ntb=1",
-     "title": "Butlers and concierges | Paris | Rosewood Hôtel de Crillon",
-     "snippet": "Our legendary car To mark the hotel's reopening in 2017, Tristan Auer, an interior designer with a passion for restoring vintage cars, …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=738a35d0f9c7c30abd7056d6cca81921d03cdbf3e42ff6cf588bfe7ec3205fd2JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvVW5pdGVkX1N0YXRlc19Bcm15X0NvbWJhdF9DYXBhYmlsaXRpZXNfRGV2ZWxvcG1lbnRfQ29tbWFuZA&ntb=1",
+     "title": "United States Army Combat Capabilities Development Command",
+     "snippet": "In 2002, the U.S. Army Research, Development and Engineering Command (RDECOM) was established, aiming to consolidate the …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=2fdcd21bb1b9e6b3c9cf7f163dcd456b9ec4ced74dd6e753fe26f14e0de9122dJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly93d3cucm9zZXdvb2Rob3RlbHMuY29tL2ZyL2hvdGVsLWRlLWNyaWxsb24vZGluaW5nL2phcmRpbi1kLWhpdmVy&ntb=1",
-     "title": "Jardin d’Hiver | Restauration et Tea time à Paris | Hôtel de Crillon, A ...",
-     "snippet": "Découvrez le Jardin d’Hiver, le salon emblématique de l’hôtel offrant une restauration en continu et savourez les meilleurs thés, …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=834dd6dacd08d62fe0d29047a8ed5535c2b3afa360f53a721e83d892899a3642JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly9kZXZjb20uY29tLw&ntb=1",
+     "title": "DevCom: Software Development Company",
+     "snippet": "We build native, hybrid, cross-platform mobile products, and enterprise mobility solutions across all major platforms – Android, iOS, …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=e130e8f318f15699a45aadae48a6c7078e6e53273c4fd61d2f54839dd69a384aJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=142c7f22-0552-6e78-172b-671204336fab&u=a1aHR0cHM6Ly93d3cucm9zZXdvb2Rob3RlbHMuY29tL2ZyL2hvdGVsLWRlLWNyaWxsb24&ntb=1",
-     "title": "Hôtel luxueux à Paris | Hôtels 5 étoiles | Hôtel de Crillon, A Rosewood ...",
-     "snippet": "Édifice emblématique surplombant la place de la Concorde, l’Hôtel de Crillon, A Rosewood Hotel est un hôtel luxueux parisien, à la …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=e14304e779854efe70674b121cc32495cb9a9160e0caed6f3acb9862bf0a5192JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=33c35bc6-0f0c-6c0a-35b3-43f70e956d08&u=a1aHR0cHM6Ly93d3cuY2JjLmRldmNvbS5hcm15Lm1pbC8&ntb=1",
+     "title": "Home - DEVCOM CBC",
+     "snippet": "WHAT WE DO. DEVCOM Chemical Biological Center is the primary Department of War technical organization for non-medical …",
+     "engine": "bing"
+    }
+   ]
+  },
+  {
+   "query": "DEVCOM Army Research Laboratory (ARL) contact email phone",
+   "results": [
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=e597ff24bbf26a4a6bf1733ee38cff8f38d7891935382a019d8721404030593dJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly9kZXZjb20uYXJteS5taWwv&ntb=1",
+     "title": "Home - DEVCOM HQ",
+     "snippet": "Drones to dozers, rockets to robots, autonomy to aviation, the U.S. Army Combat Capabilities Development Command, known as …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=d0a9d2181cffb74c69ddc39e10ca31130b2d4a4d6bdbc2dbed5ea8b98c7bba43JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly93d3cuYXJteS5taWwvZGV2Y29t&ntb=1",
+     "title": "U.S. Army Combat Capabilities Development Command | DEVCOM",
+     "snippet": "DEVCOM is the Army’s organic science, technology and engineering organization dedicated to developing combat capabilities. We …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=c917b7eda94756a13004d7bdfc4371926da024edf653099be6a8593d2c0c76e1JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly9kZXZjb20uYXJteS5taWwvd2hvLXdlLWFyZS8&ntb=1",
+     "title": "Who We Are - DEVCOM HQ",
+     "snippet": "DEVCOM is the Army’s organic science, technology and engineering organization dedicated to developing combat capabilities.",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=545f2128412753d6cf65de20cd9b57d3632708cf794962e549ab912963c4e413JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly93d3cuYXJteS5taWwvZGV2Y29tLWF2bWM&ntb=1",
+     "title": "DEVCOM Aviation & Missile Center",
+     "snippet": "Mar 11, 2026 · For more than sixty years, DEVCOM Aviation & Missile Center has pioneered the breakthroughs that define modern …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=3c6386a8429d76a69a8da304aa4b2a6e91ea1604a992b17143e3e7913a7ff8e1JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly9hcmwuZGV2Y29tLmFybXkubWlsLw&ntb=1",
+     "title": "Home - DEVCOM Army Research Laboratory",
+     "snippet": "The U.S. Army Combat Capabilities Development Command, or DEVCOM, Army Research Laboratory, is the Army’s sole …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=77838e4c1e7a755838041c4feece16d5e974d444f9b29d1c2d3622c0942df648JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvVW5pdGVkX1N0YXRlc19Bcm15X0NvbWJhdF9DYXBhYmlsaXRpZXNfRGV2ZWxvcG1lbnRfQ29tbWFuZA&ntb=1",
+     "title": "United States Army Combat Capabilities Development Command",
+     "snippet": "In 2002, the U.S. Army Research, Development and Engineering Command (RDECOM) was established, aiming to consolidate the …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=b11b2150018cb84ca341728e4f55bd1cc4ea039915f23fd4335d6bfa80e4adc2JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly9kZXZjb20uY29tLw&ntb=1",
+     "title": "DevCom: Software Development Company",
+     "snippet": "We build native, hybrid, cross-platform mobile products, and enterprise mobility solutions across all major platforms – Android, iOS, …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=ab3176405a1b2f8933139e66606df647926e18aaa66eae551e4e477da006454bJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3defc8da-8bf0-69e8-1ce3-d0eb8a13681d&u=a1aHR0cHM6Ly93d3cuY2JjLmRldmNvbS5hcm15Lm1pbC8&ntb=1",
+     "title": "Home - DEVCOM CBC",
+     "snippet": "WHAT WE DO. DEVCOM Chemical Biological Center is the primary Department of War technical organization for non-medical …",
      "engine": "bing"
     }
    ]

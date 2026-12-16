@@ -5,8 +5,8 @@
  "website": "",
  "pages": [
   {
-   "url": "https://www.bing.com/ck/a?!&&p=210a4ba5fc3c665f96ef823d959094f687c6f1141ee9c5ee2b83f38360107f20JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5kZXguaHRtbA&ntb=1",
-   "final_url": "https://www.bing.com/ck/a?!&&p=210a4ba5fc3c665f96ef823d959094f687c6f1141ee9c5ee2b83f38360107f20JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5kZXguaHRtbA&ntb=1",
+   "url": "https://www.bing.com/ck/a?!&&p=cf69bece9811cfa9dcec3eeab0932736ce14e6eb4c45d681a82fa6e5281c565cJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5kZXguaHRtbA&ntb=1",
+   "final_url": "https://www.bing.com/ck/a?!&&p=cf69bece9811cfa9dcec3eeab0932736ce14e6eb4c45d681a82fa6e5281c565cJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5kZXguaHRtbA&ntb=1",
    "status": 200,
    "via": "direct",
    "title": "",
@@ -15,8 +15,18 @@
    "text": "Please click here if the page does not redirect automatically ..."
   },
   {
-   "url": "https://www.bing.com/ck/a?!&&p=de124bab4262b9fc5aa742dd3be16349d54aa5a18a4e17386757163f7fd10640JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
-   "final_url": "https://www.bing.com/ck/a?!&&p=de124bab4262b9fc5aa742dd3be16349d54aa5a18a4e17386757163f7fd10640JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
+   "url": "https://www.bing.com/ck/a?!&&p=9c7631eb285199e70c9ef18595b6635a6ee2aa8432ec63ecbe1be69a8de08edaJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
+   "final_url": "https://www.bing.com/ck/a?!&&p=9c7631eb285199e70c9ef18595b6635a6ee2aa8432ec63ecbe1be69a8de08edaJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
+   "status": 200,
+   "via": "direct",
+   "title": "",
+   "emails": [],
+   "phones": [],
+   "text": "Please click here if the page does not redirect automatically ..."
+  },
+  {
+   "url": "https://www.bing.com/ck/a?!&&p=886fb7e95a95cb0efe92c81ae91358bcf8163402f55c48aaff05689b1d62aa55JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
+   "final_url": "https://www.bing.com/ck/a?!&&p=886fb7e95a95cb0efe92c81ae91358bcf8163402f55c48aaff05689b1d62aa55JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
    "status": 200,
    "via": "direct",
    "title": "",
@@ -30,112 +40,153 @@
    "query": "\"State of Indiana\"",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=210a4ba5fc3c665f96ef823d959094f687c6f1141ee9c5ee2b83f38360107f20JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5kZXguaHRtbA&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=cf69bece9811cfa9dcec3eeab0932736ce14e6eb4c45d681a82fa6e5281c565cJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5kZXguaHRtbA&ntb=1",
      "title": "IN.gov | The Official Website of the State of Indiana",
      "snippet": "A State that Works. IN.gov is the official website of the State of Indiana and your place to find information, services, news and events …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=219e8e99ee2d83749f9589312710b231c17a8073fe60f6bbde1dba70e9a57e38JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5mb19lbXBsb3llZXMuaHRtbA&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=7dd56eabbf993b5484bb223224cfa94247233be548b7975b42133f15ea00cebbJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9JbmRpYW5h&ntb=1",
+     "title": "Indiana - Wikipedia",
+     "snippet": "Indiana (/ ˌɪndiˈænə / ⓘ IN-dee-AN-ə) [15] is a state in the Midwestern region of the United States. It borders Lake Michigan to the …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=cb88cd4bdd2c34214c53d1e8d84130ccc849d4be927fb17539529213064e26f5JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5mb19lbXBsb3llZXMuaHRtbA&ntb=1",
      "title": "State Employee Resources - IN.gov",
      "snippet": "State Employee Site Settings: Save your preference by selecting one of these options. You can toggle between the state employee …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=759f4d0b3e27c80374ddcc37059324f97b4ee8b66efd57400303164d474035baJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly93b3JrZm9yaW5kaWFuYS5pbi5nb3Yv&ntb=1",
-     "title": "Work for Indiana - Careers at the State of Indiana",
-     "snippet": "Law Enforcement & Protective Services View all Fields Careers Near You We’re hiring across the entirety of the Hoosier State! …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=095d8e4db9918136c38923cef98e6ae997f7ef57e9a01babd5e71eb031b5c2efJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvSW5kaWFuYQ&ntb=1",
-     "title": "Indiana - Wikipedia",
-     "snippet": "Nicknamed \"the Hoosier State\", [16] Indiana is the 38th-largest by area and the 17th-most populous of the 50 states. The state's …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=be01c54332b70229ccb71dc5b731f8c733948eb6a47da56b0af9664363e96f16JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly9pbmJpei5pbi5nb3YvYnVzaW5lc3Mtc2VhcmNo&ntb=1",
-     "title": "INBiz - Business Search",
-     "snippet": "INBiz: your one-stop source for your business. Business Search",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=416307f00070182ea042d7f3fe32cf059a9b419d97a143cfc1ef6262f344a17dJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly93d3cuYnJpdGFubmljYS5jb20vcGxhY2UvSW5kaWFuYS1zdGF0ZQ&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=8142dda5909a9c82f6079b0386db0ddde7f993d7d31a97408fa491276e9ce3b4JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly93d3cuYnJpdGFubmljYS5jb20vcGxhY2UvSW5kaWFuYS1zdGF0ZQ&ntb=1",
      "title": "Indiana | Flag, Geography, History, Facts, Maps, & Points of Interest ...",
-     "snippet": "Dec 6, 2026 · With a name that is generally thought to mean “land of the Indians,” Indiana was admitted on December 11, 1816, as …Read more",
+     "snippet": "2 days ago · Geographical and historical treatment of Indiana, including maps and a survey of its people, economy, and government. …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=cef3510a5934223fc7af01f1160a6362345909f8462551cd6615bea4e3897b1dJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly93d3cudXNhLmdvdi9zdGF0ZXMvaW5kaWFuYQ&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=b6ef13ca06f7d8e8143a3009db637c22ab651852802678375c58b462daafbe11JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9Hb3Zlcm5tZW50X29mX0luZGlhbmE&ntb=1",
+     "title": "Government of Indiana - Wikipedia",
+     "snippet": "The Indiana General Assembly is the legislative branch of the state of Indiana. It is a bicameral legislature that consists of a lower …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=8f5604b1cbecf6d96779e12d7dfdf5c24c2348e67e9b78ea45d370eea92585feJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly93b3JrZm9yaW5kaWFuYS5pbi5nb3Yv&ntb=1",
+     "title": "Work for Indiana - Careers at the State of Indiana",
+     "snippet": "Find your career at the State of Indiana.",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=cb0bd07fcd6820566746b47260f5eb63dd4a9b96270d3ea2ce1c4b4224d906e3JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly9zZWNyZXRhcnlvZnN0YXRlLmNvbS9pbmRpYW5h&ntb=1",
+     "title": "Indiana Secretary of State (INBiz) | Business Entity Search",
+     "snippet": "The Indiana Secretary of State allows the public to use the InBiz business entity search page to find information about a specific …Read more",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=6edda37c53091589c906f5702e8241c9af174d0298f7c1030f63d617cf53ea50JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=2116baf5-2a71-649e-0f97-a2c42bcf65a5&u=a1aHR0cHM6Ly93d3cudXNhLmdvdi9zdGF0ZXMvaW5kaWFuYQ&ntb=1",
      "title": "Indiana - USAGov",
      "snippet": "State agencies Department of Agriculture Family and Social Services Administration Consumer Protection Division Department of …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=a6895d07649188f70101ebc73ea21307d7b1b60e772cb0738ad3ae1d03ef41c3JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=043b1d03-de69-6dac-0ae5-0533dfb76c7f&u=a1aHR0cHM6Ly9pbmJpei5pbi5nb3YvcHVibGljLXNlYXJjaA&ntb=1",
-     "title": "INBiz - Business Search",
-     "snippet": "Business Entities Search for business entities registered with the Secretary of State Explore",
      "engine": "bing"
     }
    ]
   },
   {
-   "query": "\"State of Indiana\" official site",
+   "query": "\"State of Indiana\" director OR commander OR chief OR president",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=de124bab4262b9fc5aa742dd3be16349d54aa5a18a4e17386757163f7fd10640JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=9c7631eb285199e70c9ef18595b6635a6ee2aa8432ec63ecbe1be69a8de08edaJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
      "title": "State Farm® | An Insurance Company Valued For Over 100 Years",
-     "snippet": "Discover State Farm's personalized insurance options with our innovative Personal Price Plan®. With over 100 years of experience, …Read more",
+     "snippet": "Explore the options State Farm offers with homeowners insurance from bundling 2 and home protection devices to roofing material or …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=86233fb2d3a925cac8fdfeb2ef8af63f07227993f4e08e87ac96073cda940765JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly93d3cuaW4uZ292L2NvcmUvaW5kZXguaHRtbA&ntb=1",
-     "title": "IN.gov | The Official Website of the State of Indiana",
-     "snippet": "A State that Works. IN.gov is the official website of the State of Indiana and your place to find information, services, news and events …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=47285c37cc0bc8f699013144da25487fdae7c86209b5656680e2f979587897b1JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly93d3cubnkuZ292Lw&ntb=1",
+     "title": "The Official Website of New York State",
+     "snippet": "The document has moved here.",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=74d7de40a3e44bf8ab0b7c4e071a5317ca70e5d7450e4eac875861de0cbb3e3bJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly93d3cuaW4uZ292L3Nvcy8&ntb=1",
-     "title": "Secretary of State: Home - IN.gov",
-     "snippet": "It is an honor to be the 63 rd Indiana Secretary of State. From traveling throughout Indiana, I’ve seen firsthand Hoosiers believe in …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=18e84d7ebb82c18519d296c23546e9e12a512b90c918ee2dc12e38fd5639f905JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvTmV3X1lvcmtfKHN0YXRlKQ&ntb=1",
+     "title": "New York (state) - Wikipedia",
+     "snippet": "New York, also called New York State (NYS), [b] is a state located in the Northeastern United States. Bordering New England to its …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=2b3238d449e82cf06ad0f0167fcb91779de6421bf03563ae618300da41ad084cJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly93d3cuc3RhdGUuZ292Lw&ntb=1",
-     "title": "U.S. Department of State – Home",
-     "snippet": "Dec 8, 2026 · The State Department convened Contact Group members to discuss foreign policy and law enforcement tools to …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=a4d5aed13a0f2210ea9e81731a89ebcbe9da9644c01e78f3e65f40f7e5e7a4ffJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9TdGF0ZQ&ntb=1",
+     "url": "https://www.bing.com/ck/a?!&&p=5ff64ff641db4edddf2364434de76cc4ec08c7053142d84d9cd1256ead030539JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvU3RhdGU&ntb=1",
      "title": "State - Wikipedia",
-     "snippet": "State most commonly refers to: State (polity), a centralized political organization that regulates law and society within a territory …Read more",
+     "snippet": "State may also refer to: The Estates or the States, a national assembly of the estates of the realm, an early form of legislature …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=9a2953165b1bad3ad5f188964d335ece01318a4a70cfc07905171e7b0ea434d0JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9VLlMuX3N0YXRl&ntb=1",
-     "title": "U.S. state - Wikipedia",
-     "snippet": "In the United States, a state is a constituent political entity, of which there are 50. Bound together in a political union, each state …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=d5bd5a025b7a2410bbfd8925678ef02df727c11a2f5ac21ba9a471cb090ead87JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly9kb3MubnkuZ292Lw&ntb=1",
+     "title": "Department of State | Department of State",
+     "snippet": "The Office and its network of providers assist New Americans in navigating the naturalization process, starting and growing …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=f4b11bdb6d4c43c3977a253cf2a6c5f398dfb695a40ed8d26ba6e1ab1b21e411JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly93d3cubWVycmlhbS13ZWJzdGVyLmNvbS9kaWN0aW9uYXJ5L3N0YXRl&ntb=1",
-     "title": "STATE Definition & Meaning - Merriam-Webster",
-     "snippet": "Dec 8, 2026 · The meaning of STATE is mode or condition of being. How to use state in a sentence.",
+     "url": "https://www.bing.com/ck/a?!&&p=b70a6d1e3558aa583b096d49404ac6ddeb47c4cdb9326a64d571795e517e10cdJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly9zdGF0ZWpvYnMubnkuZ292L3B1YmxpYy9pbmRleC5jZm0&ntb=1",
+     "title": "StateJobsNY - General Public: Home - Government of New York",
+     "snippet": "1 day ago · While the vast majority of state jobs typically require that an applicant take and pass an appropriate civil service …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=d81126660c990f057e122984866e8e14cf2d830cc3f571f7db1970e48a8df184JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0c6cffba-1079-655a-2500-e78a116a6431&u=a1aHR0cHM6Ly9hdXRoLnByb29maW5nLnN0YXRlZmFybS5jb20vbG9naW4tdWkvbG9naW4&ntb=1",
-     "title": "Log In - State Farm",
-     "snippet": "Third-party AI agents, bots, and other automated tools may not access, log in to, or use this site on a user’s behalf unless expressly …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=77ee63ac526370b1d49318ccb42fe329b11306c07765c15a95c3f7a2030e4e0dJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=0db59172-f9c3-6863-263d-8943f87b6961&u=a1aHR0cHM6Ly93d3cuc3RhdGUuZ292Lw&ntb=1",
+     "title": "U.S. Department of State – Home",
+     "snippet": "1 day ago · ShareAmerica informs global audiences about American people, places, and policy. Leading U.S. foreign policy to …",
+     "engine": "bing"
+    }
+   ]
+  },
+  {
+   "query": "State of Indiana contact email phone",
+   "results": [
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=886fb7e95a95cb0efe92c81ae91358bcf8163402f55c48aaff05689b1d62aa55JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly93d3cuc3RhdGVmYXJtLmNvbS8&ntb=1",
+     "title": "State Farm® | An Insurance Company Valued For Over 100 Years",
+     "snippet": "Explore the options State Farm offers with homeowners insurance from bundling 2 and home protection devices to roofing material or …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=630e7952ca79eff1d0ae51fda3a08fc3befad33d7b5e4555dff74d85248e7089JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly93d3cubnkuZ292Lw&ntb=1",
+     "title": "The Official Website of New York State",
+     "snippet": "The document has moved here.",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=f58063db2231a5a72bdd2eaf9b6ed409a7636863c77dd7ee9a14a0ad753d20cfJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvTmV3X1lvcmtfKHN0YXRlKQ&ntb=1",
+     "title": "New York (state) - Wikipedia",
+     "snippet": "New York, also called New York State (NYS), [b] is a state located in the Northeastern United States. Bordering New England to its …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=a621a5d73946c713b740a374c302a8b5a85cf5062da241631a136b297215b945JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvU3RhdGU&ntb=1",
+     "title": "State - Wikipedia",
+     "snippet": "State may also refer to: The Estates or the States, a national assembly of the estates of the realm, an early form of legislature …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=f89db187c921160b3f319bc1e7ff91c135771e96da5154c1b09ab3683e9ad5f9JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly9kb3MubnkuZ292Lw&ntb=1",
+     "title": "Department of State | Department of State",
+     "snippet": "The Office and its network of providers assist New Americans in navigating the naturalization process, starting and growing …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=7d757c0d7d335b2da7237a95c14e03599a23ed1ec680dfd6313e48f5a9233193JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly9zdGF0ZWpvYnMubnkuZ292L3B1YmxpYy9pbmRleC5jZm0&ntb=1",
+     "title": "StateJobsNY - General Public: Home - Government of New York",
+     "snippet": "1 day ago · While the vast majority of state jobs typically require that an applicant take and pass an appropriate civil service …",
+     "engine": "bing"
+    },
+    {
+     "url": "https://www.bing.com/ck/a?!&&p=03b1e52ec243d6987f1b2145b7a0985ee25b1e72f76a9210f3b2c51d41e5d46dJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=00572d55-e6dd-6137-0ee4-3564e72f6005&u=a1aHR0cHM6Ly93d3cuc3RhdGUuZ292Lw&ntb=1",
+     "title": "U.S. Department of State – Home",
+     "snippet": "1 day ago · ShareAmerica informs global audiences about American people, places, and policy. Leading U.S. foreign policy to …",
      "engine": "bing"
     }
    ]
   }
  ],
  "stats": {
-  "pages": 2,
-  "ok": 2,
+  "pages": 3,
+  "ok": 3,
   "archive": 0,
   "emails": [],
   "phones": []

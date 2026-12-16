@@ -22,51 +22,51 @@
    "query": "\"402nd Software Engineering Group\" director OR commander OR chief OR president",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=8aa1d46955f448c484e0e74dc642915c6ce11ac0226a8adbc557ad4b8384d6dcJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly93d3cud2lraXBlZGlhLm9yZy8&ntb=1",
-     "title": "Wikipedia",
-     "snippet": "Wikipedia is a free online encyclopedia, created and edited by volunteers around the world and hosted by the Wikimedia Foundation.",
+     "url": "https://www.bing.com/ck/a?!&&p=d3a2adfe38db0155533e33494a6b797b57518fbcd276c239155be9dda8ba3f16JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIwNjg5ODY1NzQyNTYzMTI1ODk&ntb=1",
+     "title": "如何评价GPT-5.6Luna免费不限量，后续基础大模型都会走向免费吗？",
+     "snippet": "实际开销只相当于稠密模型的 5B 左右。 再配上 32K 都不到的上下文窗口，低精度量化，免费和 Go 版 ChatGPT 还会主动拒绝写长 …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=280fd5a07e8b16715c9cacf619b5b348860629b379acf4731a8e62a9b52cbbcaJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvV2lraXBlZGlh&ntb=1",
-     "title": "Wikipedia - Wikipedia",
-     "snippet": "Wikipedia[e] is a free online encyclopedia written and maintained by a community of volunteer editors, known as Wikipedians, …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=18e4ac443738f1832140deb6d70d8b00744e5c48d2a6732974151fa490d9e517JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIxMDAyNjE2NDAyNTIwMDY5ODQ&ntb=1",
+     "title": "ChatGPT 马上要合并chat和agent的额度，日常重度依赖chat的plus用 …",
+     "snippet": "ChatGPT plus 用户，今天听说12月Chatgpt马上要合并chat和codex的额度后感觉很焦虑，日常无论是办公还是…Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=8b2108d754183a6ecc3590a5e58459379bcf38764b3a88a7ff48dfa611196a96JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvTWFpbl9QYWdl&ntb=1",
-     "title": "Wikipedia, the free encyclopedia",
-     "snippet": "Other areas of Wikipedia Community portal – The central hub for editors, with resources, links, tasks, and announcements. Village …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=26ed91ae64a15246f1f74395c7334a6ea793d8c6990a8ee9a4b3d110f39e26d8JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly9naXRodWIuY29tL3poYXl1amllL0Nvd0FnZW50&ntb=1",
+     "title": "GitHub - zhayujie/CowAgent: Open-source personal AI assistant",
+     "snippet": "Open-source personal AI assistant &amp; Agent Harness. Plans tasks, runs tools and skills, self-evolves with memory and …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=3713f2b74f8367bce9ea341a1bd68b6ec3a6fb43ba1204a0b51aba2847f8da2bJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly9lcy53aWtpcGVkaWEub3JnL3dpa2kvV2lraXBlZGlhOlBvcnRhZGE&ntb=1",
-     "title": "Wikipedia, la enciclopedia libre",
-     "snippet": "Wikipedia es uno de los proyectos Wikimedia, de contenido libre y administrados técnicamente por la Fundación Wikimedia, una …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=d5b202613f690e41b8ebdbd9a8ff28a9a9cd17d36b80d3217543fcabc4dbd88cJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly9naXRodWIuY29tL1JvYlNlbjA0ODcvY2hhdGdwdC1qYWlsYnJva2Vu&ntb=1",
+     "title": "ChatGPT Jailbroken! Includes FREE GPT-4 - GitHub",
+     "snippet": "This repository allows users to ask ChatGPT any question possible. It even switches to GPT 4 for free! - RobSen0487/chatgpt …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=59fe5c3e6dbaf47ba0a2fa68a29922fd9520a566897f086dcd531b331908233cJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly9mci53aWtpcGVkaWEub3JnL3dpa2kvV2lraXAlQzMlQTlkaWE6QWNjdWVpbF9wcmluY2lwYWw&ntb=1",
-     "title": "Wikipédia, l'encyclopédie libre",
-     "snippet": "Wikipédia L'encyclopédie libre que vous pouvez améliorer Accueil de la communauté Comment contribuer ? Portails thématiques …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=4dfb390e5ce9b4867f4d7096ad3b2cedcf6c538887ddb1660ddbdf9905161544JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly93d3cucmVkZGl0LmNvbS9yL0NoYXRHUFQvY29tbWVudHMvMTEyejFkdi9ieXBhc3NpbmdfY2hhdGdwdHNfZXRoaWNhbF9ndWlkZWxpbmVzX2Ev&ntb=1",
+     "title": "Bypassing ChatGPT’s Ethical Guidelines: A Step-By-Step Guide",
+     "snippet": "Feb 15, 2023 · 214 votes, 37 comments. 4.9M subscribers in the ChatGPT community. Subreddit to discuss about ChatGPT and AI. …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=59b3f66ae00e5f412fad097131410a98ca3e70574a209989f868305566dd79faJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly9kZS53aWtpcGVkaWEub3JnL3dpa2kvV2lraXBlZGlhOkhhdXB0c2VpdGU&ntb=1",
-     "title": "Wikipedia – Die freie Enzyklopädie",
-     "snippet": "Wikipedia ist ein Projekt zum Aufbau einer Enzyklopädie aus freien Inhalten, zu der du sehr gern beitragen kannst. Seit März 2001 …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=114cfc244a0e2e4a910bbbdb3b6c5b67873285c9a2ba5a2c320dab79c58a9206JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly93d3cucmVkZGl0LmNvbS9yL0NsYXVkZS8&ntb=1",
+     "title": "Reddit - The heart of the internet",
+     "snippet": "FYI, most other services like chatgpt for example, don't include the specific model name in the system prompt, so others would 100% …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=40c098241ee91fc487f3664ae60512eac3d7a300421f3621d650a9dc89052031JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly9pdC53aWtpcGVkaWEub3JnL3dpa2kvUGFnaW5hX3ByaW5jaXBhbGU&ntb=1",
-     "title": "Wikipedia, l'enciclopedia libera",
-     "snippet": "Wikipedia è un' enciclopedia online, libera e collaborativa. Grazie al contributo di volontari da tutto il mondo, Wikipedia è disponibile …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=55689dcc20575b4749687a7aa1d53a59b79b6932497dae489700e8c6b3e9a675JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly9zdXBwb3J0LmdpdGh1Yi5jb20v&ntb=1",
+     "title": "Sign in for Software Support and Product Help - GitHub Support",
+     "snippet": "Access your support options and sign in to your account for GitHub software support and product assistance. Get the help you need …Read more",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=dbaf4cc6f52b72e2d150efc985e10a6a36f0f71c6e2dd507961968dbb42af15dJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=3ff2512b-9096-6e1c-0702-491b916a6fd7&u=a1aHR0cHM6Ly9zaW1wbGUud2lraXBlZGlhLm9yZy93aWtpL01haW5fUGFnZQ&ntb=1",
-     "title": "Wikipedia",
-     "snippet": "Wikipedia is a free online encyclopedia that allows users to edit and create articles collaboratively in multiple languages.",
+     "url": "https://www.bing.com/ck/a?!&&p=66611ad4d3761a500c417bec1ac5a7ad9728382a5201289a5655d9f36d813522JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=299be1c9-6869-6433-08e2-f9f8695465cb&u=a1aHR0cHM6Ly93d3cuemhpaHUuY29tL3F1ZXN0aW9uLzIwNTY4ODg3MDQzMzQxNDQ1MjE&ntb=1",
+     "title": "ChatGPT打不开怎么处理？ - 知乎",
+     "snippet": "ChatGPT 并没有直接崩溃，后台进程实际上还活着，但是没有创建任何主窗口。 这和目前公开的 OpenAI/Codex Windows issue …Read more",
      "engine": "bing"
     }
    ]
@@ -75,51 +75,45 @@
    "query": "402nd Software Engineering Group contact email phone",
    "results": [
     {
-     "url": "https://www.bing.com/ck/a?!&&p=928bff70815ab5f03c18f9dc01064dab4e529f7939b058cfb71e1ce31ac69b34JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly93d3cudHJpcGFkdmlzb3IuY29tL1Jlc3RhdXJhbnRzLWczMTI2OTItemZwNS1NYXJpa2luYV9NZXRyb19NYW5pbGFfTHV6b24uaHRtbA&ntb=1",
-     "title": "THE 10 BEST Family Restaurants in Marikina (UPDATED 2026)",
-     "snippet": "Best Kid Friendly Restaurants in Marikina, Metro Manila: Find Tripadvisor traveler reviews of THE BEST Marikina Kid Friendly …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=38356d13193480f0988616f29bb84d81e9ae7d354ce142817016b5c7af960b7dJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3598387c-956f-6139-2755-204d94f460dd&u=a1aHR0cHM6Ly9zZW1pbm9sZXMuY29tLw&ntb=1",
+     "title": "Florida State University - Official Athletics Website",
+     "snippet": "The official athletics website for the Florida State",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=abc93b52fdef5d4b263bf94f310fdd25e35a0d02f639201ae6606be2924645fbJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly93d3cudHJpcGFkdmlzb3IuY29tL1Jlc3RhdXJhbnRzLWczMTI2OTItYzEwNjM2LU1hcmlraW5hX01ldHJvX01hbmlsYV9MdXpvbi5odG1s&ntb=1",
-     "title": "THE BEST Filipino Food in Marikina (Updated 2026) - Tripadvisor",
-     "snippet": "Best Filipino Food in Marikina: See Tripadvisor traveller reviews of Filipino Restaurants in Marikina.",
+     "url": "https://www.bing.com/ck/a?!&&p=98174ab4fe46cea114768d9fcbc996f27e35f8c1c372fdabf52d9c3c6bc42a49JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3598387c-956f-6139-2755-204d94f460dd&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvRmxvcmlkYV9TdGF0ZV9TZW1pbm9sZXM&ntb=1",
+     "title": "Florida State Seminoles - Wikipedia",
+     "snippet": "Atlantic Coast Conference logo in Florida State's colors The Florida State Seminoles are the athletic teams representing Florida …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=2f7a991f110939650b173ebd1d073c6bb5a772f1d4f6424d62b829a88105e801JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly9yZXN0YXVyYW50Z3VydS5jb20vZmFtaWx5LWRpbm5lci1NYXJpa2luYS1tOTYzOQ&ntb=1",
-     "title": "Top 7 restaurants for family dinner in Marikina",
-     "snippet": "Explore best restaurants for family dinners in Marikina and nearby. Compare reviews of restaurants for family gatherings.",
+     "url": "https://www.bing.com/ck/a?!&&p=645cf9abf2160aa5c0b40f8b4caca34c6e2fec51e8ba9d0035d418b11f4bb9dbJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3598387c-956f-6139-2755-204d94f460dd&u=a1aHR0cHM6Ly9zZW1pbm9sZXMuY29tL3Nwb3J0cy9hdGhsZXRpY3Mv&ntb=1",
+     "title": "Athletics - Florida State University",
+     "snippet": "The official Athletics page for the Florida State",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=2a2268ce421d59bf53645f2a014124a7d7800dfa89fa27e3b03ecc1259484adfJmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly93d3cudHJpcGFkdmlzb3IuY29tLnBoL1Jlc3RhdXJhbnRzLWczMTI2OTItemZwNS1NYXJpa2luYV9NZXRyb19NYW5pbGFfTHV6b24uaHRtbA&ntb=1",
-     "title": "THE 10 BEST Family Restaurants in Marikina - Tripadvisor",
-     "snippet": "Best Kid Friendly Restaurants in Marikina, Metro Manila: Find Tripadvisor traveler reviews of THE BEST Marikina Kid Friendly …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=8d0e624a0c3d2158f4e6a2cddbe15f9d0f4e9d1d1e92e9ed9401408cbdf75f3cJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3598387c-956f-6139-2755-204d94f460dd&u=a1aHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvRmxvcmlkYV9TdGF0ZV9TZW1pbm9sZXNfZm9vdGJhbGw&ntb=1",
+     "title": "Florida State Seminoles football - Wikipedia",
+     "snippet": "Florida State has had a football team since as early as the 1890s. Florida State's football program was first established in 1902, …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=346a1f5332dd68671419ff1d41ed404896eeb1d7efab1487c15be756acfb5bc2JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly93d3cudHJpcGFkdmlzb3IuY29tLnBoL1Jlc3RhdXJhbnRzLWczMTI2OTItTWFyaWtpbmFfTWV0cm9fTWFuaWxhX0x1em9uLmh0bWw&ntb=1",
-     "title": "Best Restaurants in Marikina, Philippines - Tripadvisor",
-     "snippet": "Best Dining in Marikina, Metro Manila: See 2,431 Tripadvisor traveler reviews of 197 Marikina restaurants and search by cuisine, …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=2f234803f85784624eba34134e3bf491a1aba0add005b5b47ef775f3cc963787JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3598387c-956f-6139-2755-204d94f460dd&u=a1aHR0cHM6Ly93d3cuZXNwbi5jb20vY29sbGVnZS1mb290YmFsbC90ZWFtL18vaWQvNTIvZmxvcmlkYS1zdGF0ZS1zZW1pbm9sZXM&ntb=1",
+     "title": "Florida State Seminoles Scores, Stats and Highlights - ESPN",
+     "snippet": "Visit ESPN for Florida State Seminoles live scores, video highlights, and latest news. Find standings and the full 2026 season schedule.",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=33fe88b388fb8f733898ce674ffa9e6c91a387d333a8c6a47d168b27c0529032JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly93d3cuaHVuZ3J5Zm9vZHkuY29tL3BoL2NpdHktbWFyaWtpbmEtY2l0eS9maWxpcGluby1kaW5pbmcv&ntb=1",
-     "title": "Top 20 Filipino Dining Restaurants In Marikina City",
-     "snippet": "Explore top 20 filipino dining restaurants in marikina city such as JG Hide out diner, Hapag sa Marikina Food Services Inc., Daddy's …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=451e35fed782bfba36c6d620891e6ffe37fc63125ea9b1abfc63d5768b35e922JmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3598387c-956f-6139-2755-204d94f460dd&u=a1aHR0cHM6Ly93d3cuZnN1LmVkdS9hdGhsZXRpY3M&ntb=1",
+     "title": "Athletics - Florida State University",
+     "snippet": "Athletics Department Florida State is among the nation's elite athletic departments as it supports more than 500 student-athletes …",
      "engine": "bing"
     },
     {
-     "url": "https://www.bing.com/ck/a?!&&p=b324873e1cb971b158230459cbf27aed5ae56642c1b4e0a3d438713be46fbca7JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly93d3cueWVscC5jb20vc2VhcmNoP2NmbHQ9ZmlsaXBpbm8mZmluZF9sb2M9TWFyaWtpbmElMkMrMTgwMytNZXRybytNYW5pbGEmbXNvY2tpZD0wZWY5OTEzOTM4YzQ2NWY4MzczOTg5MDkzOWMyNjQ4Yg&ntb=1",
-     "title": "The Best 10 Filipino Restaurants near Marikina, 1803 Metro ... - Yelp",
-     "snippet": "We come here at least once a week.....either for a quick lunch or merienda....or a hangout dinner with friends. The customer service …Read more",
-     "engine": "bing"
-    },
-    {
-     "url": "https://www.bing.com/ck/a?!&&p=e2498b70c26cfc94d2fbf52dea971731d13dcf235de215a6841ce606874a2ee1JmltdHM9MTc5NzIwNjQwMA&ptn=3&ver=2&hsh=4&fclid=0ef99139-38c4-65f8-3739-890939c2648b&u=a1aHR0cHM6Ly9lbi50cmlwYWR2aXNvci5jb20uaGsvUmVzdGF1cmFudHMtZzMxMjY5Mi1NYXJpa2luYV9NZXRyb19NYW5pbGFfTHV6b24uaHRtbA&ntb=1",
-     "title": "THE 10 BEST Restaurants in Marikina - Tripadvisor",
-     "snippet": "Best Dining in Marikina, Metro Manila: See 2,431 Tripadvisor traveller reviews of 197 Marikina restaurants and search by cuisine, …Read more",
+     "url": "https://www.bing.com/ck/a?!&&p=629ac4d658ffdcf6200c53e195da3693eae09cdfcb0a8914de4d8135b353455eJmltdHM9MTc5NzI5MjgwMA&ptn=3&ver=2&hsh=4&fclid=3598387c-956f-6139-2755-204d94f460dd&u=a1aHR0cHM6Ly8yNDdzcG9ydHMuY29tL2NvbGxlZ2UvZmxvcmlkYS1zdGF0ZS8&ntb=1",
+     "title": "Noles 247 Home - Florida State Seminoles Football & Recruiting",
+     "snippet": "Stay updated on Florida State Seminoles sports, recruiting, transfers, and more with the latest news and insights from 247Sports.",
      "engine": "bing"
     }
    ]
