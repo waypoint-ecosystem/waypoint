@@ -1,0 +1,20 @@
+name: Case study check
+# On demand: confirms every case-study quote in data/cases.csv is on its cited page, word for word. Report only. No Gemini, no Claude.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 7 5 * *'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.3
+      - run: python pipeline/cases_check.py

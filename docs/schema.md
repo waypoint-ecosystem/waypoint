@@ -79,7 +79,6 @@ Every value other than Unknown has its own `sources.csv` row with `record_type` 
 |---|---|---|
 | programs.csv, mechanisms.csv, opportunities.csv | standing programs; funding/contracting instruments; specific calls with status and dates | 3 |
 | pathways.csv | development stages and the roles that handle each (requirements owner, technical authority, program office, ...) | 4 |
-| case_studies.csv | publicly documented innovation journeys, every step sourced | 6 |
 
 Each value in these files gets a `sources.csv` row. "Unknown" means no authoritative public answer was found, and it is never turned into "No".
 
@@ -106,3 +105,11 @@ One Gemini pull per org returns the routes that org offers for taking work past 
 **transition_research.csv**: `org_id`, `pathways_found`, `researched`. Tracks which orgs were checked, so the daily backfill knows what is left.
 
 Every value has a `sources.csv` row (record_type `pathway`) with the page quote. No proof means blank (Unknown), never No.
+
+## Phase 6 files (Learn)
+
+**cases.csv** One row per case study, told from one public page.
+`id` (case-…) · `title` · `stage` (; separated, same stage list as pathways) · `org_ids` (; separated, only orgs the page names) · `what_happened` (plain summary of the page) · `lesson` · `quote` (verbatim from the page, 200 characters or fewer) · `source_title` · `source_url` · `published` · `source_id` · `checked` · `status` (`proposed` or `approved`) · `review_notes`.
+Only `approved` rows reach the site. The owner approves each one. `python pipeline/cases_check.py` (or the Case study check workflow) confirms every quote is on its page word for word.
+
+**stuck_summary.csv** The public result of the anonymous "where did you get stuck" form: `category, count, responses_at_least, updated`. Written only by `pipeline/stuck_summary.py`, which reads counts (never raw answers) from the form's published Summary sheet. Rules enforced in code and by `validate.py`: nothing until at least 10 responses overall; a category appears only with at least 5; the overall number is published rounded down to a multiple of 10. The form is multiple choice only, so there is no free text to publish.

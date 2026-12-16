@@ -1,0 +1,37 @@
+name: Stuck summary
+# Monthly (and on demand): reads the anonymous tally from the published Summary sheet (repo variable STUCK_SUMMARY_URL),
+# applies the privacy thresholds in code, and opens a PR with data/stuck_summary.csv. Never merges itself. No Gemini, no Claude.
+on:
+  schedule:
+    - cron: '17 6 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.3
+      - name: Build the summary (skips quietly until the link is set)
+        env:
+          STUCK_SUMMARY_URL: ${{ vars.STUCK_SUMMARY_URL }}
+        run: |
+          if [ -z "$STUCK_SUMMARY_URL" ]; then echo "STUCK_SUMMARY_URL not set yet; nothing to do."; exit 0; fi
+          python pipeline/stuck_summary.py
+      - name: Check the data
+        run: python pipeline/validate.py
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: stuck-summary
+          title: "Learn: update the 'where did you get stuck' summary"
+          commit-message: "Update stuck summary"
+          body: "Monthly tally from the anonymous form. Shown only with at least 10 responses overall; a category appears only with at least 5; the overall number is rounded down to a multiple of 10. No free text exists in the form."
+          labels: backfill
+          add-paths: data/stuck_summary.csv

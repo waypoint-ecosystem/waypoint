@@ -168,6 +168,17 @@ meta = {'built': today.isoformat(), 'orgs': len(nodes), 'connections': len(edges
 meta['researched'] = len(ENG)
 meta['facilities'] = len(facilities)
 meta['funding'] = len(FUND)
+# Phase 6: approved case studies, and the privacy-thresholded "stuck" summary
+CASES = []
+for r in rd('cases.csv'):
+    if r['status'] != 'approved': continue
+    st, ck = fsrc(r['source_id'])
+    CASES.append({k: v for k, v in {'id': r['id'], 'title': r['title'], 'stage': [x for x in r['stage'].split(';') if x], 'orgs': [x for x in r['org_ids'].split(';') if x in OIDS],
+                                    'what': r['what_happened'], 'lesson': r['lesson'], 'quote': r['quote'], 'src': r['source_title'], 'web': webonly(r['source_url']),
+                                    'published': r['published'], 'state': st, 'checked': ck}.items() if v})
+STUCK = {'items': [{'cat': r['category'], 'n': int(r['count'])} for r in rd('stuck_summary.csv')]}
+if STUCK['items']: STUCK['atleast'] = int(rd('stuck_summary.csv')[0]['responses_at_least']); STUCK['updated'] = rd('stuck_summary.csv')[0]['updated']
+
 meta['pathways'] = len(PATHS)
-json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges, 'facilities': facilities, 'funding': FUND, 'pathways': PATHS, 'handoffs': HANDOFFS}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
+json.dump({'meta': meta, 'domains': [{'id': d['id'], 'name': d['domain'], 'includes': d['includes']} for d in DOMAINS], 'nodes': nodes, 'edges': edges, 'facilities': facilities, 'funding': FUND, 'pathways': PATHS, 'handoffs': HANDOFFS, 'cases': CASES, 'stuck': STUCK}, open(OUT + 'waypoint.json', 'w'), separators=(',', ':'))
 print(meta, os.path.getsize(OUT + 'waypoint.json'))
