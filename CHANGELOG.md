@@ -1,5 +1,9 @@
 # Waypoint seed data: changelog
 
+## 2026-12-16: Checks on pull requests
+- New PR check workflow: validate, build (label overlaps must be 0) and a JavaScript syntax check run on every PR that touches data, site or pipeline. It shows a green check or red X on the PR. Decision (owner): it does not block merging, and the owner still merges every PR by hand. Not required in the ruleset because bot PRs opened with the built-in token do not trigger checks and would wait forever.
+- Settings review: wiki and Projects tabs to be turned off by hand; license, security policy, PR template, CodeQL, pip pinning and branch cleanup deferred by the owner.
+
 ## 2026-12-16: Anonymous form linked
 - The "Where did you get stuck? (WayPoint)" Google Form is live (eight multiple-choice answers, no email, no sign-in, no free text) and linked from Learn. Its responses sheet has a Summary tab with counts only, published as CSV. The responses tab stays private.
 - Still to do by the owner: set repo variable `STUCK_SUMMARY_URL` to the published Summary CSV link. Until then the monthly Stuck summary workflow skips quietly and Learn shows "not enough answers yet".
