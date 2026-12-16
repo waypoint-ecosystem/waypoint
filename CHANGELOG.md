@@ -1,5 +1,8 @@
 # Waypoint seed data: changelog
 
+## 2026-12-16: Fix monthly update crash
+- The Monthly update crashed (`TypeError: 'NoneType' object is not subscriptable`, `monthly_ai.py`) when an org had a POC answer but no usable source page. The archive-copy check added in the archive-copy POC fix assumed a page was always found. It now treats a missing page as "not an archive copy". Cause was my change, not the Gemini quota; the quota message in the same log is separate and harmless (it switches models).
+
 ## 2026-12-15: Learn: documented friction
 - Case study check: army.mil and afrl.af.mil refuse GitHub servers (HTTP 403), so the check falls back to the Internet Archive copy of the same page and says so.
 - Decision (owner): use real, sourced examples of where people got stuck to open the Learn tab, rather than seeding the form with made-up answers. The form results stay visibly separate underneath.
