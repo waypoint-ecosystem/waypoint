@@ -293,3 +293,4 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
 .stuckbars li{list-style:none;padding:6px 2px}
 .stuckbars .bar{height:8px;border-radius:4px;background:var(--accent);margin-top:4px}
 .stuckbars .lab{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-secondary)}
+.learntheme{margin-top:14px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-size:11px}

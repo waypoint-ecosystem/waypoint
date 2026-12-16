@@ -19,7 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIN_TOTAL, MIN_CAT = 10, 5
 # Keep in step with the form's answer choices and with CATEGORIES in pipeline/validate.py
 CATEGORIES = ['Finding the right organization', 'Finding a person to contact', 'Understanding funding',
-              'Finding a place to test', 'Getting from prototype to a program', 'Understanding who is eligible']
+              'Finding a place to test', 'Getting from prototype to a program', 'Understanding who is eligible',
+              'Getting approval to test, fly, connect or field it', 'Contracting and paperwork']
 
 
 def summarize(rows):

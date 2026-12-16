@@ -4,7 +4,7 @@ Fetches the source page and confirms the quote appears on it word for word (same
 research workflows: a quote that is not on the page fails). Report only; changes nothing.
 Exit 1 if any quote is missing. No Gemini, no Claude.  Usage: python pipeline/cases_check.py
 """
-import csv, html, os, re, sys
+import csv, html, io, os, re, sys
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,13 +17,22 @@ def norm(t):
     return re.sub(r'\s+', ' ', t).strip().lower()
 
 
+def page_text(resp):
+    # PDFs are read with pypdf; web pages as HTML. Hyphenated line breaks are rejoined.
+    if 'pdf' in resp.headers.get('content-type', '').lower() or resp.url.lower().split('?')[0].endswith('.pdf'):
+        from pypdf import PdfReader
+        t = ' '.join((pg.extract_text() or '') for pg in PdfReader(io.BytesIO(resp.content)).pages)
+        return re.sub(r'(\w)-\s+(\w)', r'\1\2', t)
+    return resp.text
+
+
 def main():
     rows = list(csv.DictReader(open(os.path.join(ROOT, 'data', 'cases.csv'), encoding='utf-8-sig')))
     bad = 0
     for r in rows:
         try:
             page = requests.get(r['source_url'], timeout=30, headers={'User-Agent': 'WayPoint-case-check (public project)'})
-            ok = page.status_code == 200 and norm(r['quote']) in norm(page.text)
+            ok = page.status_code == 200 and norm(r['quote']) in norm(page_text(page))
             why = '' if ok else f'HTTP {page.status_code}, quote not found'
         except requests.RequestException as e:
             ok, why = False, f'could not load page ({type(e).__name__})'
