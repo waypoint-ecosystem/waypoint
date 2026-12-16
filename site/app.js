@@ -845,33 +845,48 @@
   }
   // Phase 6: Learn (approved case studies + the thresholded "stuck" summary)
   var learnOpen = false;
+  var STYPE = { official: 'Official', research: 'Research', commentary: 'Commentary' };
+  function caseCard(c) {
+    var li = el('li', 'fcard');
+    li.appendChild(el('div', 'fname', c.title));
+    var meta = [];
+    if (c.stype) meta.push(STYPE[c.stype] || c.stype);
+    if (c.role) meta.push(c.role);
+    if (c.stage && c.stage.length) meta.push(c.stage.map(cap1).join(' → '));
+    if (meta.length) li.appendChild(el('div', 'fmeta', meta.join(' · ')));
+    li.appendChild(el('p', 'fdesc', c.what));
+    li.appendChild(el('blockquote', 'casequote', '“' + c.quote + '”'));
+    if (c.lesson) li.appendChild(el('p', 'caselesson', 'Takeaway: ' + c.lesson));
+    if (c.fix) {
+      var fx = el('p', 'caselesson', 'What has changed: ' + c.fix + ' ');
+      if (c.fixweb && safeUrl(c.fixweb)) linkTo(fx, c.fixweb, 'Source');
+      li.appendChild(fx);
+    }
+    var os = (c.orgs || []).filter(function (id) { return byId[id]; });
+    if (os.length) {
+      var row = el('div', 'fmeta', 'On the map: ');
+      os.forEach(function (id, i) {
+        var b = el('button', 'fname', byId[id].label); b.type = 'button'; b.style.display = 'inline'; b.style.fontSize = '12px';
+        b.addEventListener('click', function () { $('learnbtn').click(); select(id, true); });
+        row.appendChild(b); if (i < os.length - 1) row.appendChild(document.createTextNode(', '));
+      });
+      li.appendChild(row);
+    }
+    var fs = el('div', 'fsrc'); fs.appendChild(document.createTextNode('Source' + (c.published ? ' (' + c.published + ')' : '') + ': '));
+    if (c.web && safeUrl(c.web)) linkTo(fs, c.web, c.src); else fs.appendChild(document.createTextNode(c.src));
+    if (c.checked) fs.appendChild(document.createTextNode(' · checked ' + c.checked));
+    li.appendChild(fs); return li;
+  }
   function renderLearn() {
+    var all = DATA.cases || [], fr = all.filter(function (c) { return c.kind === 'friction'; }), cs = all.filter(function (c) { return c.kind !== 'friction'; });
+    var fl = $('frictionlist'); fl.textContent = '';
+    $('learncount').textContent = all.length ? all.length + ' entries' : '';
+    if (!fr.length) fl.appendChild(el('li', 'fcard', 'The first documented examples are being checked against their sources and will appear here.'));
+    var themes = []; fr.forEach(function (c) { if (themes.indexOf(c.theme) < 0) themes.push(c.theme); });
+    themes.forEach(function (t) { fl.appendChild(el('li', 'fmeta learntheme', t)); fr.filter(function (c) { return c.theme === t; }).forEach(function (c) { fl.appendChild(caseCard(c)); }); });
     var ul = $('caselist'); ul.textContent = '';
-    var cs = DATA.cases || [];
-    $('learncount').textContent = cs.length ? cs.length + ' case ' + (cs.length === 1 ? 'study' : 'studies') : '';
     if (!cs.length) ul.appendChild(el('li', 'fcard', 'The first case studies are being checked against their sources and will appear here.'));
-    cs.forEach(function (c) {
-      var li = el('li', 'fcard');
-      li.appendChild(el('div', 'fname', c.title));
-      if (c.stage && c.stage.length) li.appendChild(el('div', 'fmeta', c.stage.map(cap1).join(' → ')));
-      li.appendChild(el('p', 'fdesc', c.what));
-      li.appendChild(el('blockquote', 'casequote', '“' + c.quote + '”'));
-      if (c.lesson) li.appendChild(el('p', 'caselesson', 'Takeaway: ' + c.lesson));
-      var os = (c.orgs || []).filter(function (id) { return byId[id]; });
-      if (os.length) {
-        var row = el('div', 'fmeta', 'On the map: ');
-        os.forEach(function (id, i) {
-          var b = el('button', 'fname', byId[id].label); b.type = 'button'; b.style.display = 'inline'; b.style.fontSize = '12px';
-          b.addEventListener('click', function () { $('learnbtn').click(); select(id, true); });
-          row.appendChild(b); if (i < os.length - 1) row.appendChild(document.createTextNode(', '));
-        });
-        li.appendChild(row);
-      }
-      var fs = el('div', 'fsrc'); fs.appendChild(document.createTextNode('Source' + (c.published ? ' (' + c.published + ')' : '') + ': '));
-      if (c.web && safeUrl(c.web)) linkTo(fs, c.web, c.src); else fs.appendChild(document.createTextNode(c.src));
-      if (c.checked) fs.appendChild(document.createTextNode(' · checked ' + c.checked));
-      li.appendChild(fs); ul.appendChild(li);
-    });
+    cs.forEach(function (c) { ul.appendChild(caseCard(c)); });
     var st = DATA.stuck || {}, items = st.items || [], sl = $('stucklist'); sl.textContent = '';
     if (!items.length) $('stuckmsg').textContent = 'Not enough anonymous answers yet. To protect privacy, results appear only after at least 10 people have answered, and a topic shows only once at least 5 chose it.';
     else {

@@ -162,12 +162,23 @@ for r in read('funding_research.csv'):
 # Phase 6: case studies and the anonymous "stuck" summary
 CASE_STATUS = {'proposed', 'approved'}
 CATEGORIES = {'Finding the right organization', 'Finding a person to contact', 'Understanding funding',
-              'Finding a place to test', 'Getting from prototype to a program', 'Understanding who is eligible'}  # same list as pipeline/stuck_summary.py
+              'Finding a place to test', 'Getting from prototype to a program', 'Understanding who is eligible',
+              'Getting approval to test, fly, connect or field it', 'Contracting and paperwork'}
+CASE_KIND = {'journey', 'friction'}
+CASE_STYPE = {'official', 'research', 'commentary'}
+CASE_THEME = {'Finding the right organization or person', 'Funding and contracting', 'Testing access', 'Approval to test or field',
+              'Eligibility and compliance', 'Transition to a program'}  # same list as pipeline/stuck_summary.py
 for r in read('cases.csv'):
     tag = f'cases.csv {r["id"]}'
     if r['status'] not in CASE_STATUS: errors.append(f'{tag}: status {r["status"]!r} not allowed')
     for k in ('title', 'what_happened', 'quote', 'source_title'):
         if not r[k].strip(): errors.append(f'{tag}: {k} is empty')
+    if r['kind'] not in CASE_KIND: errors.append(f'{tag}: kind {r["kind"]!r} not allowed')
+    if r['source_type'] not in CASE_STYPE: errors.append(f'{tag}: source_type {r["source_type"]!r} not allowed')
+    if r['kind'] == 'friction' and r['theme'] not in CASE_THEME: errors.append(f'{tag}: theme {r["theme"]!r} not allowed')
+    if r['source_type'] == 'commentary' and not r['author_role'].strip(): errors.append(f'{tag}: commentary needs author_role (who is speaking)')
+    if r['fix'] and not r['fix_url']: errors.append(f'{tag}: a fix needs fix_url')
+    if r['fix_url'] and not WEB.match(r['fix_url']): errors.append(f'{tag}: fix_url is not a web link')
     if len(r['quote']) > 200: errors.append(f'{tag}: quote is over 200 characters')
     if not WEB.match(r['source_url']): errors.append(f'{tag}: source_url is not a web link')
     for v in filter(None, r['org_ids'].split(';')):

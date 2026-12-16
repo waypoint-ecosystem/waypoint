@@ -3,6 +3,15 @@
 ## 2026-12-16: Fix monthly update crash
 - The Monthly update crashed (`TypeError: 'NoneType' object is not subscriptable`, `monthly_ai.py`) when an org had a POC answer but no usable source page. The archive-copy check added in the archive-copy POC fix assumed a page was always found. It now treats a missing page as "not an archive copy". Cause was my change, not the Gemini quota; the quota message in the same log is separate and harmless (it switches models).
 
+## 2026-12-15: Learn: documented friction
+- Case study check: army.mil and afrl.af.mil refuse GitHub servers (HTTP 403), so the check falls back to the Internet Archive copy of the same page and says so.
+- Decision (owner): use real, sourced examples of where people got stuck to open the Learn tab, rather than seeding the form with made-up answers. The form results stay visibly separate underneath.
+- Decision (owner): commentary appears on the site, labeled, only when a named person or unit is speaking. Unsigned opinion, trade-association advocacy and self-published pieces are left out.
+- 12 friction entries drafted from a research pass (government, GAO, Defense Innovation Board, service lessons learned, plus labeled commentary) and held as `proposed`. Each carries its quote, source type, who is speaking, and where a fix exists, what changed.
+- `cases.csv` gains `kind`, `theme`, `source_type`, `author_role`, `fix`, `fix_url`. The quote checker now reads PDFs too.
+- The anonymous form grows to eight choices: the original six plus "Getting approval to test, fly, connect or field it" and "Contracting and paperwork", because approval was the most common documented friction.
+- Learn says what is not covered yet: Space Force units and enlisted Marine Corps voices.
+
 ## 2026-12-15: Phase 6 Learn (case studies + "where did you get stuck")
 - Decision (owner): case studies come from public sources. Each is checked against its page and approved by the owner before it goes live.
 - New **Learn** item in the Resources menu. It shows approved case studies (what happened, the line from the page that backs it, a takeaway, the orgs on the map, a link to the source) and the "where did you get stuck" summary.

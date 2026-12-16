@@ -175,7 +175,7 @@ for r in rd('cases.csv'):
     st, ck = fsrc(r['source_id'])
     CASES.append({k: v for k, v in {'id': r['id'], 'title': r['title'], 'stage': [x for x in r['stage'].split(';') if x], 'orgs': [x for x in r['org_ids'].split(';') if x in OIDS],
                                     'what': r['what_happened'], 'lesson': r['lesson'], 'quote': r['quote'], 'src': r['source_title'], 'web': webonly(r['source_url']),
-                                    'published': r['published'], 'state': st, 'checked': ck}.items() if v})
+                                    'published': r['published'], 'kind': r['kind'], 'theme': r['theme'], 'stype': r['source_type'], 'role': r['author_role'], 'fix': r['fix'], 'fixweb': webonly(r['fix_url']), 'state': st, 'checked': ck}.items() if v})
 STUCK = {'items': [{'cat': r['category'], 'n': int(r['count'])} for r in rd('stuck_summary.csv')]}
 if STUCK['items']: STUCK['atleast'] = int(rd('stuck_summary.csv')[0]['responses_at_least']); STUCK['updated'] = rd('stuck_summary.csv')[0]['updated']
 
