@@ -1,5 +1,11 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Phase 5 Innovation Navigator (pilot: Communications)
+- Decision (owner): print-to-PDF plus downloadable options. The strict Content Security Policy rules out a PDF library, so PDF is the browser's print dialog with a print stylesheet; downloads are Markdown and CSV.
+- New **Navigator** button. Four questions (what you have, technology area, who you are, what you need) give the top 10 orgs, a "why it matched" list for each, and next steps. It starts on Communications and says it is a pilot.
+- Scoring is plain and visible in the reasons: domain tag, stated eligibility (a mismatch lowers the rank and is shown as a heads-up), stage, soldier and unsolicited ideas, funding programs and routes, open-calls page, facilities, transition routes from your stage, intake page, recently verified. Unknown never counts for or against an org. No new libraries, all in the browser.
+- Built on top of the archive-copy POC fix so the two PRs merge in either order.
+
 ## 2026-12-15: Archive-copy POC fix
 - Decision (owner): a POC taken from an Internet Archive copy older than 6 months is "aging", never verified, and queued for a recheck on the live page. Orgs renamed or merged are flagged.
 - New `pipeline/poc_archive.py`. The build shows such an org as Aging at most (6 orgs now: Marine Corps Software Factory, RCCTO, Army Research Institute, Army Futures Command, Marine Innovation Unit, 76th Software Engineering Group). The monthly update no longer marks an org verified on an old archive POC. The weekly audit writes `reports/poc-recheck-queue.csv`, and the Monthly fetch puts those orgs first in its batch, so Gemini rechecks them against the live page first.

@@ -62,7 +62,7 @@
     $('meta').textContent = data.meta.orgs + ' orgs · ' + data.meta.connections + ' links · ' +
       (data.meta.last_pull ? 'last pull ' + data.meta.last_pull : 'updated ' + data.meta.built);
     (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
-    data.facilities = data.facilities || []; data.funding = data.funding || {}; data.pathways = data.pathways || []; data.handoffs = data.handoffs || []; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); initTest(); initFund(); initTrans();
+    data.facilities = data.facilities || []; data.funding = data.funding || {}; data.pathways = data.pathways || []; data.handoffs = data.handoffs || []; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); initTest(); initFund(); initTrans(); initNav();
     document.body.classList.add('nodrawer');
     count('/', 'WayPoint map');
     openFromHash();
@@ -598,7 +598,7 @@
     $('t-q').addEventListener('input', function () { tf.q = this.value.trim().toLowerCase(); renderTest(true); });
     $('testbtn').addEventListener('click', function () {
       testOpen = $('testview').hidden; $('testview').hidden = !testOpen; this.setAttribute('aria-pressed', testOpen ? 'true' : 'false');
-      if (testOpen) { $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false; $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; $('listview').hidden = true; $('listbtn').setAttribute('aria-pressed', 'false'); $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTest(); }
+      if (testOpen) { $('navview').hidden = true; $('navbtn').setAttribute('aria-pressed', 'false'); navOpen = false; $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false; $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; $('listview').hidden = true; $('listbtn').setAttribute('aria-pressed', 'false'); $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTest(); }
       else { if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer'); paintLayer(); }
     });
     $('testclose').addEventListener('click', function () { $('testbtn').click(); });
@@ -679,6 +679,7 @@
     $('fundbtn').addEventListener('click', function () {
       fundOpen = $('fundview').hidden; $('fundview').hidden = !fundOpen; this.setAttribute('aria-pressed', fundOpen ? 'true' : 'false');
       if (fundOpen) {
+        $('navview').hidden = true; $('navbtn').setAttribute('aria-pressed', 'false'); navOpen = false;
         $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false;
         ['testview', 'listview'].forEach(function (id) { $(id).hidden = true; }); $('testbtn').setAttribute('aria-pressed', 'false'); $('listbtn').setAttribute('aria-pressed', 'false'); testOpen = false; paintLayer();
         $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderFund();
@@ -733,12 +734,139 @@
     $('transbtn').addEventListener('click', function () {
       transOpen = $('transview').hidden; $('transview').hidden = !transOpen; this.setAttribute('aria-pressed', transOpen ? 'true' : 'false');
       if (transOpen) {
+        $('navview').hidden = true; $('navbtn').setAttribute('aria-pressed', 'false'); navOpen = false;
         ['testview', 'fundview', 'listview'].forEach(function (id) { $(id).hidden = true; });
         ['testbtn', 'fundbtn', 'listbtn'].forEach(function (id) { $(id).setAttribute('aria-pressed', 'false'); }); testOpen = false; fundOpen = false; paintLayer();
         $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderTrans();
       } else if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer');
     });
     $('transclose').addEventListener('click', function () { $('transbtn').click(); });
+  }
+
+  // ---------- Phase 5: Innovation Navigator (pilot: Communications) ----------
+  var navOpen = false, navLast = null;
+  var HAVE = { concept: 'a problem or an idea', prototype: 'a prototype', demonstration: 'a working demo', 'technical testing': 'a system ready for testing', transition: 'something ready to be adopted or fielded' };
+  var STAGE_ORDER = STAGES;
+  function navScore(n, a) {
+    var pts = 0, why = [], F = DATA.funding[n.id], eng = n.eng || {}, hasSignal = false;
+    if (a.dom && (n.domains || []).indexOf(a.dom) > -1) { pts += 4; hasSignal = true; why.push('Works in ' + DOM[a.dom].name + ' (tagged from its own pages).'); }
+    if (eng.eligible && eng.eligible.length) {
+      if (eng.eligible.indexOf(a.who) > -1) { pts += 3; why.push('Says it accepts ' + (WHO[a.who] || a.who) + '.'); }
+      else { pts -= 4; why.push('Heads up: its stated eligibility does not list ' + (WHO[a.who] || a.who) + '.'); }
+    }
+    if (eng.stages && eng.stages.indexOf(a.have) > -1) { pts += 3; why.push('Says it works with efforts at the ' + a.have + ' stage.'); }
+    if (a.who === 'military' && eng.soldier_ideas === 'Yes') { pts += 3; why.push('Takes ideas from Soldiers.'); }
+    if (eng.unsolicited === 'Yes') { pts += 1; why.push('Takes unsolicited ideas.'); }
+    if (a.fund) {
+      if (F && ((F.progs && F.progs.length) || (F.mechs && F.mechs.length))) {
+        pts += 3; hasSignal = true;
+        var ms = (F.mechs || []).map(function (m) { return m.type; }).filter(function (v, i, r) { return r.indexOf(v) === i; });
+        why.push('Funding: ' + ((F.progs || []).slice(0, 2).map(function (p) { return p.name.length > 70 ? p.name.slice(0, 67) + '...' : p.name; }).concat(ms.slice(0, 3))).join(', ') + '.');
+        if ((F.mechs || []).some(function (m) { return (m.who || []).indexOf(a.who) > -1; })) { pts += 1; why.push('A funding route lists ' + (WHO[a.who] || a.who) + ' as eligible.'); }
+        if ((F.mechs || []).some(function (m) { return (m.stage || []).indexOf(a.have) > -1; })) { pts += 1; why.push('A funding route covers the ' + a.have + ' stage.'); }
+      }
+      if (F && F.calls) { pts += 1; why.push('Has an open-calls page.'); }
+      else if (n.caps && n.caps.funding === 'Yes') { pts += 2; hasSignal = true; why.push('Says it provides funding.'); }
+    }
+    if (a.test) {
+      var fl = DATA.facilities.filter(function (f) { return f.org === n.id; });
+      if (fl.length) {
+        pts += 3; hasSignal = true;
+        var dm = fl.filter(function (f) { return a.dom && (f.doms || []).indexOf(a.dom) > -1; });
+        if (dm.length) pts += 2;
+        why.push('Runs ' + (dm.length ? dm : fl).slice(0, 2).map(function (f) { return f.name; }).join(', ') + (dm.length ? ' (tagged for this area).' : '.'));
+      }
+    }
+    if (a.trans) {
+      var ps = DATA.pathways.filter(function (p) { return p.org === n.id; });
+      var at = ps.filter(function (p) { return p.from === a.have; });
+      if (at.length) { pts += 4; hasSignal = true; why.push('Offers a route from your stage: ' + at[0].name + (at[0].to ? ' (to ' + at[0].to + ')' : '') + '.'); }
+      else if (ps.length) { pts += 2; hasSignal = true; why.push('Offers transition routes: ' + ps.slice(0, 2).map(function (p) { return p.name; }).join(', ') + '.'); }
+    }
+    if (a.talk && eng.intake) { pts += 3; hasSignal = true; why.push('Has an intake page: ' + (eng.intake[0].length > 70 ? eng.intake[0].slice(0, 67) + '...' : eng.intake[0]) + '.'); }
+    if (n.fresh === 'verified') { pts += 1; why.push('Details verified recently.'); }
+    return { pts: pts, why: why, signal: hasSignal && (!a.dom || (n.domains || []).indexOf(a.dom) > -1 || pts >= 6) };
+  }
+  function navRun() {
+    var a = { have: $('n-have').value, dom: $('n-dom').value, who: $('n-who').value, fund: $('n-fund').checked, test: $('n-test').checked, trans: $('n-trans').checked, talk: $('n-talk').checked };
+    var res = DATA.nodes.map(function (n) { var r = navScore(n, a); return { n: n, pts: r.pts, why: r.why, ok: r.signal }; })
+      .filter(function (r) { return r.ok && r.pts >= 5; })
+      .sort(function (x, y) { return y.pts - x.pts || x.n.label.localeCompare(y.n.label); }).slice(0, 10);
+    navLast = { a: a, res: res, date: new Date().toISOString().slice(0, 10) };
+    var area = a.dom ? DOM[a.dom].name : 'any area';
+    $('navsummary').textContent = res.length ? 'Top ' + res.length + ' matches for ' + HAVE[a.have] + ' in ' + area : 'No strong match yet for ' + HAVE[a.have] + ' in ' + area;
+    var ol = $('navlist'); ol.textContent = '';
+    res.forEach(function (r) {
+      var li = el('li', 'fcard navitem'), b = el('button', 'fname', r.n.label); b.type = 'button';
+      b.addEventListener('click', function () { navOpen = false; $('navview').hidden = true; $('navbtn').setAttribute('aria-pressed', 'false'); select(r.n.id, true); });
+      li.appendChild(b); li.appendChild(el('div', 'fmeta', [r.n.group, r.n.type].filter(Boolean).join(' · ')));
+      var ul = el('ul'); r.why.forEach(function (w) { ul.appendChild(el('li', null, w)); }); li.appendChild(ul);
+      var ln = el('div', 'fsrc'), any = false, add = function (u, t) { if (u && safeUrl(u)) { if (any) ln.appendChild(document.createTextNode(' · ')); linkTo(ln, u, t); any = true; } };
+      add(r.n.eng && r.n.eng.intake && r.n.eng.intake[1], 'Intake page'); add(DATA.funding[r.n.id] && DATA.funding[r.n.id].calls && DATA.funding[r.n.id].calls.url, 'Open calls page'); add(r.n.website, 'Official site');
+      if (any) li.appendChild(ln); ol.appendChild(li);
+    });
+    var st = $('navsteps'); st.textContent = '';
+    if (res.length) {
+      st.appendChild(el('h4', null, 'Next steps'));
+      var o = el('ol'), steps = navSteps(a, res); steps.forEach(function (t) { o.appendChild(el('li', null, t)); }); st.appendChild(o);
+    } else st.appendChild(el('p', null, 'Try another technology area, or tick "Someone to talk to". Orgs not researched yet are not matched.'));
+    $('navfoot').textContent = 'Built from public pages the orgs publish. Matches are leads to check, not endorsements. Independent project, not an official Army or DoW product. ' + navLast.date;
+    $('navresult').hidden = false; $('navresult').scrollIntoView({ block: 'nearest' });
+  }
+  function navSteps(a, res) {
+    var out = [], top = res[0].n, intake = res.filter(function (r) { return r.n.eng && r.n.eng.intake; })[0];
+    if (intake) out.push('Start with ' + intake.n.label + ': use its intake page (' + intake.n.eng.intake[0] + ') and describe your ' + HAVE[a.have].replace(/^an? /, '') + ' in a few plain sentences.');
+    else out.push('Start with ' + top.label + ': open its official site and find its contact or "work with us" page.');
+    var call = res.filter(function (r) { return DATA.funding[r.n.id] && DATA.funding[r.n.id].calls; })[0];
+    if (a.fund && call) out.push('Funding: check ' + call.n.label + '\'s open-calls page to see what is open now, and read the eligibility before you spend time on a proposal.');
+    var tf = res.filter(function (r) { return DATA.facilities.some(function (f) { return f.org === r.n.id; }); })[0];
+    if (a.test && tf) out.push('Testing: look at the facilities ' + tf.n.label + ' runs (Resources > Where to test) and ask about access rules and lead time.');
+    if (a.trans) out.push('Adoption: ask each org above who takes the work past ' + a.have + ', and what evidence they need (Resources > Transition).');
+    out.push('Check every contact on the org\'s own page before you reach out. WayPoint lists what orgs publish; it cannot confirm who will answer.');
+    return out;
+  }
+  function navText(md) {
+    var L = [], a = navLast.a, nl = '\n';
+    L.push((md ? '# ' : '') + 'WayPoint Innovation Navigator (pilot)'); L.push('Date: ' + navLast.date);
+    L.push('You have: ' + HAVE[a.have] + ' · Area: ' + (a.dom ? DOM[a.dom].name : 'any') + ' · You are: ' + (WHO[a.who] || a.who) + ' (' + a.who + ')'); L.push('');
+    navLast.res.forEach(function (r, i) {
+      L.push((md ? '## ' : '') + (i + 1) + '. ' + r.n.label); r.why.forEach(function (w) { L.push((md ? '- ' : '  - ') + w); });
+      var u = [r.n.eng && r.n.eng.intake && r.n.eng.intake[1], DATA.funding[r.n.id] && DATA.funding[r.n.id].calls && DATA.funding[r.n.id].calls.url, r.n.website].filter(function (x) { return x && safeUrl(x); });
+      if (u.length) L.push('  Links: ' + u.join(' ')); L.push('');
+    });
+    L.push((md ? '## ' : '') + 'Next steps'); navSteps(a, navLast.res).forEach(function (t, i) { L.push((i + 1) + '. ' + t); });
+    L.push(''); L.push('Built from public pages the orgs publish. Matches are leads to check, not endorsements. Independent project, not an official Army or DoW product.');
+    return L.join(nl);
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+  function initNav() {
+    var sel = $('n-dom'); (DATA.domains || []).forEach(function (d) { var o = el('option', null, d.name); o.value = d.id; sel.appendChild(o); });
+    var comms = (DATA.domains || []).filter(function (d) { return d.id === 'dom-comms'; })[0]; if (comms) sel.value = comms.id;
+    $('navform').addEventListener('submit', function (e) { e.preventDefault(); navRun(); });
+    $('navbtn').addEventListener('click', function () {
+      navOpen = $('navview').hidden; $('navview').hidden = !navOpen; this.setAttribute('aria-pressed', navOpen ? 'true' : 'false');
+      if (navOpen) {
+        ['testview', 'fundview', 'transview', 'listview'].forEach(function (id) { $(id).hidden = true; });
+        ['testbtn', 'fundbtn', 'transbtn', 'listbtn'].forEach(function (id) { $(id).setAttribute('aria-pressed', 'false'); }); testOpen = false; fundOpen = false; transOpen = false; paintLayer();
+        $('drawer').hidden = true; document.body.classList.remove('nodrawer');
+      } else if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer');
+    });
+    $('navclose').addEventListener('click', function () { $('navbtn').click(); });
+    $('navprint').addEventListener('click', function () { document.body.classList.add('printnav'); window.print(); });
+    window.addEventListener('afterprint', function () { document.body.classList.remove('printnav'); });
+    $('navmd').addEventListener('click', function () { if (navLast) download('waypoint-navigator.md', navText(true), 'text/markdown'); });
+    $('navcsv').addEventListener('click', function () {
+      if (!navLast) return; var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+      var rows = [['rank', 'org', 'group', 'why it matched', 'intake page', 'open calls page', 'official site'].map(q).join(',')];
+      navLast.res.forEach(function (r, i) {
+        var u = function (x) { return x && safeUrl(x) ? x : ''; };
+        rows.push([i + 1, r.n.label, r.n.group, r.why.join(' '), u(r.n.eng && r.n.eng.intake && r.n.eng.intake[1]), u(DATA.funding[r.n.id] && DATA.funding[r.n.id].calls && DATA.funding[r.n.id].calls.url), u(r.n.website)].map(q).join(','));
+      });
+      download('waypoint-navigator.csv', rows.join('\r\n') + '\r\n', 'text/csv');
+    });
   }
 
   function search(q) {
@@ -781,7 +909,7 @@
     $('zout').addEventListener('click', function () { cy.zoom({ level: cy.zoom() / 1.3, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } }); });
     $('zfit').addEventListener('click', fit);
     $('listbtn').addEventListener('click', function () {
-      var open = $('listview').hidden; if (open) { $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false; $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; }
+      var open = $('listview').hidden; if (open) { $('navview').hidden = true; $('navbtn').setAttribute('aria-pressed', 'false'); navOpen = false; $('transview').hidden = true; $('transbtn').setAttribute('aria-pressed', 'false'); transOpen = false; $('fundview').hidden = true; $('fundbtn').setAttribute('aria-pressed', 'false'); fundOpen = false; }
       $('listview').hidden = !open; this.setAttribute('aria-pressed', open ? 'true' : 'false');
       if (open) { $('drawer').hidden = true; document.body.classList.remove('nodrawer'); }
       else if (current) { $('drawer').hidden = false; } else document.body.classList.add('nodrawer');

@@ -49,6 +49,7 @@
     <details class="typefilter card" id="stagefilter"><summary>Stage: <b>Any</b></summary><div class="typelist"></div></details>
     <details class="typefilter card" id="soldierfilter"><summary>Soldier ideas: <b>Any</b></summary><div class="typelist"></div></details>
     <button type="button" class="pill" id="listbtn" aria-pressed="false">List view</button>
+    <button type="button" class="pill navpill" id="navbtn" aria-pressed="false">Navigator</button>
     <details class="typefilter card" id="resmenu"><summary>Resources <b></b></summary><div class="typelist menulist">
       <button type="button" class="menuitem" id="testbtn" aria-pressed="false"><span>Where to test</span><small>Labs, ranges and test sites</small></button>
       <button type="button" class="menuitem" id="fundbtn" aria-pressed="false"><span>Funding</span><small>Programs and open calls</small></button>
@@ -129,6 +130,34 @@
     <label class="sr" for="x-q">Search routes</label><input id="x-q" type="search" autocomplete="off" placeholder="Search routes and orgs">
   </div>
   <ul id="translist" class="testitems"></ul>
+</section>
+
+<section id="navview" class="listview testview card" aria-label="Innovation Navigator" hidden>
+  <div class="listhead"><h2 class="cardtitle">Innovation Navigator</h2>
+  <button type="button" class="iconbtn" id="navclose" aria-label="Close navigator">✕</button></div>
+  <p class="testlead"><b>Pilot, tuned on Communications.</b> Other domains work too, with less data behind them. Answer four questions and get ranked orgs, why each matched, and next steps. Matches use only what each org publishes; anything unknown is left out, not guessed.</p>
+  <form id="navform" class="navform" autocomplete="off">
+    <label for="n-have">1. What do you have?</label>
+    <select id="n-have"><option value="concept">A problem or an idea</option><option value="prototype">A prototype</option><option value="demonstration">A working demo</option><option value="technical testing">A system ready for testing</option><option value="transition">Something ready to be adopted or fielded</option></select>
+    <label for="n-dom">2. Which technology area?</label>
+    <select id="n-dom"></select>
+    <label for="n-who">3. Who are you?</label>
+    <select id="n-who"><option value="military">Soldier or military unit</option><option value="small business">Small business</option><option value="large business">Large business</option><option value="university">University or lab</option><option value="nonprofit">Nonprofit</option><option value="other government">Other government</option></select>
+    <fieldset><legend>4. What do you need? (pick any)</legend>
+      <label class="chk"><input type="checkbox" id="n-fund" checked> Funding</label>
+      <label class="chk"><input type="checkbox" id="n-test" checked> A place to test</label>
+      <label class="chk"><input type="checkbox" id="n-trans"> A way to get it adopted</label>
+      <label class="chk"><input type="checkbox" id="n-talk" checked> Someone to talk to</label>
+    </fieldset>
+    <button type="submit" class="navgo">Find matches</button>
+  </form>
+  <div id="navresult" class="navresult" hidden>
+    <div class="navactions"><button type="button" class="pill" id="navprint">Print or save as PDF</button><button type="button" class="pill" id="navmd">Download .md</button><button type="button" class="pill" id="navcsv">Download .csv</button></div>
+    <h3 id="navsummary" class="navsummary"></h3>
+    <ol id="navlist" class="navlist"></ol>
+    <div id="navsteps" class="navsteps"></div>
+    <p class="fsrc" id="navfoot"></p>
+  </div>
 </section>
 
 <div class="tray card" id="tray" hidden>
