@@ -9,7 +9,12 @@ if os.path.exists(D + 'link_status.csv'):                       # weekly pull re
     LS = {r['id']: r for r in csv.DictReader(open(D + 'link_status.csv', encoding='utf-8-sig'))}
     for o in orgs: o.update({k: v for k, v in LS.get(o['id'], {}).items() if k != 'id'})
 today = datetime.date.today()
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from poc_archive import aging_archive
 def freshness(o):
+    r = _freshness(o)
+    return 'aging' if r == 'verified' and aging_archive(o, today) else r   # POC from an old archive copy is never shown as verified
+def _freshness(o):
     if o.get('link_status') == 'dead': return 'stale'
     v = (o.get('verified_date') or '').strip()
     if not v: return 'unverified'

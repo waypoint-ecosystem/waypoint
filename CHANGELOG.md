@@ -1,5 +1,10 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Archive-copy POC fix
+- Decision (owner): a POC taken from an Internet Archive copy older than 6 months is "aging", never verified, and queued for a recheck on the live page. Orgs renamed or merged are flagged.
+- New `pipeline/poc_archive.py`. The build shows such an org as Aging at most (6 orgs now: Marine Corps Software Factory, RCCTO, Army Research Institute, Army Futures Command, Marine Innovation Unit, 76th Software Engineering Group). The monthly update no longer marks an org verified on an old archive POC. The weekly audit writes `reports/poc-recheck-queue.csv`, and the Monthly fetch puts those orgs first in its batch, so Gemini rechecks them against the live page first.
+- Army Futures Command flagged in `review_notes`: the Army announced in 2025 that Futures Command and TRADOC would merge; check the current name, parent and page.
+
 ## 2026-12-15: Backfill reports no longer overwritten by empty reruns
 - Fix: a backfill rerun that researched no orgs (for example a rebuild after a merge conflict) used to replace the report with "0 this run". It now keeps the previous report. Applies to the Phase 1 to 4 backfills.
 
