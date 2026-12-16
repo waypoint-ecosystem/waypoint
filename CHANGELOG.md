@@ -1,5 +1,8 @@
 # Waypoint seed data: changelog
 
+## 2026-12-16: Fix monthly update crash
+- The Monthly update crashed (`TypeError: 'NoneType' object is not subscriptable`, `monthly_ai.py`) when an org had a POC answer but no usable source page. The archive-copy check added in the archive-copy POC fix assumed a page was always found. It now treats a missing page as "not an archive copy". Cause was my change, not the Gemini quota; the quota message in the same log is separate and harmless (it switches models).
+
 ## 2026-12-15: Phase 6 Learn (case studies + "where did you get stuck")
 - Decision (owner): case studies come from public sources. Each is checked against its page and approved by the owner before it goes live.
 - New **Learn** item in the Resources menu. It shows approved case studies (what happened, the line from the page that backs it, a takeaway, the orgs on the map, a link to the source) and the "where did you get stuck" summary.

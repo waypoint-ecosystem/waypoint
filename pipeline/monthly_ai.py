@@ -221,7 +221,7 @@ def main():
                 rep['fixes'].append((o['name'], 'name', o['name'], v, core['url'])); rep['judge'].append((o['name'], 'Name changed to "%s" (%s). Check it is a rename, not a different org.' % (v, core['url'])))
                 o['name'] = v
             else: notes.append('Suggested name "%s" not confirmed on the source page; not changed.' % v)
-        old_archive = src['via'] == 'archive.org' and pv and (lambda d: d and (datetime.date.today() - d).days > 183)(pa.archive_date(o.get('poc_source')))
+        old_archive = bool(src and src.get('via') == 'archive.org' and pv) and (lambda d: d and (datetime.date.today() - d).days > 183)(pa.archive_date(o.get('poc_source')))
         if old_archive: notes.append('POC is from an Internet Archive copy older than 6 months: shown as aging, not verified, until rechecked on the live page.')
         if a.get('verified') and core_official and not old_archive:
             o['verified_date'], o['verified_by'] = TODAY, 'monthly-update'; rep['verified'].append(o['name'])
