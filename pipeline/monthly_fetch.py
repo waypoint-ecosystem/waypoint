@@ -166,12 +166,14 @@ def research_org(o, light=False):
     return rec
 
 def main():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import poc_archive as pa
     orgs = list(csv.DictReader(open(D + 'orgs.csv', encoding='utf-8-sig')))
     byid = {o['id']: o for o in orgs}
     sel = []
     for g in GROUPS:
         pool = [o for o in orgs if o['branch_group'] == g or (g == 'Non-DoW' and o['branch_group'] in NON_DOW)]
-        pool.sort(key=lambda o: (o['verified_date'] != '', o['verified_date']))   # blank first, then oldest; file order breaks ties
+        pool.sort(key=lambda o: (not pa.aging_archive(o, datetime.date.today()), o['verified_date'] != '', o['verified_date']))   # POCs from an old archive copy first, then blank, then oldest; file order breaks ties
         sel += pool[:PER_GROUP]
     conns = [c for c in csv.DictReader(open(D + 'connections.csv', encoding='utf-8-sig')) if c['relationship_source'].startswith('auto: default')][:N_CONN]
     sel_ids = [o['id'] for o in sel]

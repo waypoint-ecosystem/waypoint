@@ -23,7 +23,6 @@ elem-Me907mta,Dimension Mill,State & regional,1,no,website; description; parent_
 elem-6lWGCYJc,Indiana University,Academia,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-TD9SL86J,Ivy Tech Bloomington,Academia,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-VqdPTVMA,Purdue University,Academia,1,no,website; description; parent_org; location,yes,not checked,2,19
-elem-KZeh2tXJ,Radius Indiana,State & regional,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-Hpi3aBXk,State of Indiana,State & regional,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-dqYHf490,Greater Evansville Growth Alliance,State & regional,1,no,website; description; parent_org; location,yes,not checked,2,19
 elem-X5vUBGVa,3rd Infantry Division,Army,2,no,website; description; location,yes,not checked,4,18
@@ -38,6 +37,7 @@ elem-24iYp8Rn,Air Force Strategic Development Planning,Air Force / Space Force,1
 elem-i73fMCKH,Army Futures Command,Army,8,yes,,,gone,15,16
 elem-K1VF3QLD,National Center for Manufacturing Sciences,Industry & consortia,1,no,website; description; location,yes,not checked,2,16
 elem-fRcCDEWR,Purdue Research Foundation,Academia,1,no,website; description; location,yes,not checked,2,16
+elem-KZeh2tXJ,Radius Indiana,State & regional,1,no,website; description; location,yes,not checked,2,16
 elem-Ydl0a8Wo,SOCOM,OSD / Joint,5,no,,yes,ok,9,15
 elem-cFw8cPhL,Marine Corps,Navy / USMC,5,yes,location,yes,blocked-403,7,15
 elem-1etp19Up,Defense Logistics Agency,OSD / Joint,5,no,,yes,blocked-403,9,15
@@ -314,7 +314,6 @@ elem-ay1VHYxv,SAE Industry Technologies Consortia,Industry & consortia,1,yes,par
 elem-R1aSGzrR,Propulsion Consortium Initiative,Air Force / Space Force,2,yes,,yes,ok,9,6
 elem-vcNmU7Em,AFWERX,Air Force / Space Force,3,yes,,,ok,10,6
 elem-gAq0iGIL,Aerospace Corporation,Air Force / Space Force,2,yes,,yes,blocked-403,9,6
-elem-9RpNk24e,Aviation & Missile Technology Consortium,Army,2,yes,,yes,ok,10,6
 elem-ssZmynZY,Cyber Fusion Innovation Center,OSD / Joint,2,yes,,yes,ok,9,6
 elem-QRP0hRyp,U.S. European Command,OSD / Joint,2,yes,,yes,blocked-403,9,6
 elem-7rormn0X,NATO DIANA,Allies,0,yes,parent_org,yes,ok,8,5
@@ -326,9 +325,9 @@ elem-fTXcEzwq,Air Force Concept Development,Air Force / Space Force,1,yes,,yes,b
 elem-OfDk3jXT,xTech,Army,1,yes,,yes,ok,9,4
 elem-EKhrs313,Army SBIR/STTR,Army,1,yes,,yes,ok,9,4
 elem-GUynP0wf,AI Integration Center,Army,1,yes,,yes,gone,14,4
+elem-9RpNk24e,Aviation & Missile Technology Consortium,Army,2,yes,,,ok,10,4
 elem-83YVkIhI,C5 Consortium,Army,2,yes,,,ok,16,4
 elem-3Yir50LX,"Energy, Environment & Demilitarization Consortium",Army,2,yes,,,ok,14,4
-elem-UPs3ahUi,Cornerstone Consortium,Army,1,yes,,yes,unreachable,13,4
 elem-ljpCcqHK,Cyberspace Operations Agreement,Army,2,yes,,,ok,10,4
 elem-gST2ElUz,Tradewind,OSD / Joint,1,yes,,yes,ok,9,4
 elem-IZOetwZi,Current Technology Office,Navy / USMC,1,yes,,yes,blocked-403,7,4
@@ -336,7 +335,6 @@ elem-KIL0a9C9,MCWL Experiment Division,Navy / USMC,1,yes,,yes,blocked-403,9,4
 elem-hky0DoJt,MCWL Rapid Capabilities Office,Navy / USMC,1,yes,,yes,blocked-403,9,4
 elem-UbVS2nkZ,MCWL Futures Directorate,Navy / USMC,1,yes,,yes,blocked-403,8,4
 elem-23JgxcU6,MCWL Science & Technology Integration,Navy / USMC,1,yes,,yes,blocked-403,8,4
-elem-VariKDeM,MCWL Wargaming,Navy / USMC,1,yes,,yes,blocked-403,9,4
 elem-x3INfnWP,Marine Corps Systems Command,Navy / USMC,1,yes,,yes,blocked-403,11,4
 elem-e25w3dCg,ASN(RDA),Navy / USMC,2,yes,,,ok,8,4
 elem-sWF3lmGG,76th Software Engineering Group,Air Force / Space Force,1,yes,,,unreachable,12,2
@@ -344,5 +342,7 @@ elem-BHb8JS55,75th Innovation Command,Army,1,yes,,,blocked-403,8,2
 elem-wTZszp6M,Army Applications Laboratory,Army,1,yes,,,ok,9,2
 elem-kmAfzoS8,Army Rapid Capabilities Office,Army,1,yes,,,gone,20,2
 elem-OsdF7YUr,Army Research Institute,Army,1,yes,,,gone,9,2
+elem-UPs3ahUi,Cornerstone Consortium,Army,1,yes,,,unreachable,13,2
+elem-VariKDeM,MCWL Wargaming,Navy / USMC,1,yes,,,blocked-403,9,2
 elem-buYeSg4t,Marine Corps Software Factory,Navy / USMC,1,yes,,,blocked-403,9,2
 elem-nzTrPrmR,Marine Innovation Unit,Navy / USMC,1,yes,,,blocked-403,8,2

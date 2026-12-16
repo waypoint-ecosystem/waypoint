@@ -9,6 +9,8 @@ Writes data/*.csv in one pass, appends CHANGELOG.md, and writes reports/monthly-
 Needs GEMINI_API_KEY. Optional GEMINI_MODEL; otherwise the newest Flash model the key can use is picked automatically."""
 import csv, json, os, re, sys, time, datetime, urllib.parse as up
 import requests
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import poc_archive as pa
 
 D = 'data/'
 MONTH = os.environ.get('MONTH') or datetime.date.today().strftime('%Y-%m')
@@ -219,7 +221,9 @@ def main():
                 rep['fixes'].append((o['name'], 'name', o['name'], v, core['url'])); rep['judge'].append((o['name'], 'Name changed to "%s" (%s). Check it is a rename, not a different org.' % (v, core['url'])))
                 o['name'] = v
             else: notes.append('Suggested name "%s" not confirmed on the source page; not changed.' % v)
-        if a.get('verified') and core_official:
+        old_archive = src['via'] == 'archive.org' and pv and (lambda d: d and (datetime.date.today() - d).days > 183)(pa.archive_date(o.get('poc_source')))
+        if old_archive: notes.append('POC is from an Internet Archive copy older than 6 months: shown as aging, not verified, until rechecked on the live page.')
+        if a.get('verified') and core_official and not old_archive:
             o['verified_date'], o['verified_by'] = TODAY, 'monthly-update'; rep['verified'].append(o['name'])
         else:
             why = 'no official page in the saved batch confirmed the core details' if not core_official else 'the AI step could not confirm all core details'

@@ -3,7 +3,7 @@
 The queue is the work list for the monthly review: one row per org, with what
 is missing or unproven and a priority (well-connected orgs with gaps go first).
 """
-import csv, collections, datetime, os, re
+import csv, collections, datetime, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda p: os.path.join(ROOT, 'data', p)
 R = lambda p: os.path.join(ROOT, 'reports', p)
@@ -90,5 +90,17 @@ L += ['', f'## Orgs sharing one website ({sum(len(v) for v in shared.values())} 
       'Usually means the org has no page of its own and Kumu used the parent\'s. Each needs its own page, or a note that none exists.', '']
 for k, v in sorted(shared.items(), key=lambda kv: -len(kv[1])):
     L.append(f'- `{k}`: ' + ', '.join(label(o) for o in v))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import poc_archive as pa
+_today = datetime.date.today()
+recheck = [(o, pa.archive_date(o.get('poc_source'))) for o in orgs if pa.aging_archive(o, _today)]
+recheck.sort(key=lambda t: t[1])
+with open(R('poc-recheck-queue.csv'), 'w', encoding='utf-8', newline='') as _f:
+    _w = csv.writer(_f); _w.writerow(['id', 'org', 'poc', 'archive_copy_date', 'days_old', 'archive_url', 'live_page_to_check'])
+    for o, d in recheck:
+        _w.writerow([o['id'], o['name'], o.get('poc_name') or o.get('poc_title') or o.get('poc_email') or o.get('poc_phone'), d.isoformat(), (_today - d).days,
+                     o['poc_source'], re.sub(r'^https?://web\.archive\.org/web/\d+(?:[a-z_]{2,3})?/', '', o['poc_source'])])
+L += ['', f'## POCs from an old archive copy ({len(recheck)})', '', 'Taken from an Internet Archive copy older than 6 months, so shown as aging, not verified. Each needs a recheck on the live page (`reports/poc-recheck-queue.csv`).', '']
+L += [f'- {label(o)}: copy from {d} ({(_today - d).days} days old)' for o, d in recheck] or ['- None']
 open(R('audit-latest.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('\n'.join(L[:16]))
