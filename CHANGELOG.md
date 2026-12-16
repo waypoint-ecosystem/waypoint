@@ -1,5 +1,8 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Backfill reports no longer overwritten by empty reruns
+- Fix: a backfill rerun that researched no orgs (for example a rebuild after a merge conflict) used to replace the report with "0 this run". It now keeps the previous report. Applies to the Phase 1 to 4 backfills.
+
 ## 2026-12-15: Full legend
 - Decision (owner): the legend now explains the map, on phone and desktop: group colors, dot size, connection lines, the gold facility ring (only while the rings are on the map), what Verified / Aging / Stale / Unverified mean, and the counts.
 - Decision (owner): unconnected orgs stay drawn at hub size. The legend says they have none yet.

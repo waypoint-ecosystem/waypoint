@@ -392,7 +392,9 @@ def main():
          '- Orgs still to research: **%d**%s' % (left, ' (backfill complete, it stops running now)' if left == 0 else ''), '']
     L += ['## Notes', ''] + ['- ' + n for n in notes] if notes else []
     os.makedirs(os.path.join(ROOT, 'reports'), exist_ok=True)
-    open(os.path.join(ROOT, 'reports', 'backfill-latest.md'), 'w').write('\n'.join(L) + '\n')
+    # a pass that researched nothing (for example a rebuild after a merge conflict) must not overwrite the real run's report
+    if stats['orgs'] or not os.path.exists(os.path.join(ROOT, 'reports', 'backfill-latest.md')):
+        open(os.path.join(ROOT, 'reports', 'backfill-latest.md'), 'w').write('\n'.join(L) + '\n')
     open(os.path.join(ROOT, 'reports', '.backfill-left'), 'w').write(str(left))
     print('\n'.join(L))
 
