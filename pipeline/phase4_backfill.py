@@ -162,7 +162,9 @@ def main():
          '- Answers kept with proof: **%d** (%d on official sites, marked verified) · dropped: **%d**' % (stats['kept'], stats['verified'], stats['dropped']),
          '- Orgs still to check: **%d**%s' % (left, ' (backfill complete, it stops running now)' if left == 0 else ''), '']
     if notes: L += ['## Notes', ''] + ['- ' + n for n in notes]
-    open(os.path.join(ROOT, 'reports', 'backfill4-latest.md'), 'w').write('\n'.join(L) + '\n')
+    # a pass that researched nothing (for example a rebuild after a merge conflict) must not overwrite the real run's report
+    if stats['orgs'] or not os.path.exists(os.path.join(ROOT, 'reports', 'backfill4-latest.md')):
+        open(os.path.join(ROOT, 'reports', 'backfill4-latest.md'), 'w').write('\n'.join(L) + '\n')
     print('\n'.join(L))
 
 
