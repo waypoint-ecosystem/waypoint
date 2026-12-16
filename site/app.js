@@ -3,6 +3,7 @@
   'use strict';
   var CONFIG = {
     repo: 'https://github.com/waypoint-ecosystem/waypoint',
+    stuckForm: '', // anonymous "where did you get stuck" Google Form (set when the owner creates it)
     googleForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeY2B34UiSTSNofHdKAoMF0EGXqBSnXF1rICU6DTNqK1G4u9Q/viewform', // project Gmail's suggestion form
     // Visitor counts (GoatCounter, free, no cookies, no personal data). Counts page loads and which org cards get opened.
     counter: 'https://waypoint-eco.goatcounter.com/count'
@@ -62,7 +63,7 @@
     $('meta').textContent = data.meta.orgs + ' orgs · ' + data.meta.connections + ' links · ' +
       (data.meta.last_pull ? 'last pull ' + data.meta.last_pull : 'updated ' + data.meta.built);
     (data.domains || []).forEach(function (d) { DOM[d.id] = d; });
-    data.facilities = data.facilities || []; data.funding = data.funding || {}; data.pathways = data.pathways || []; data.handoffs = data.handoffs || []; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); initTest(); initFund(); initTrans(); initNav();
+    data.facilities = data.facilities || []; data.funding = data.funding || {}; data.pathways = data.pathways || []; data.handoffs = data.handoffs || []; buildChips(); buildTypes(); buildPhase1Filters(); buildList(); buildGraph(); wireUi(); wireSheet(); initTest(); initFund(); initTrans(); initNav(); initLearn();
     document.body.classList.add('nodrawer');
     count('/', 'WayPoint map');
     openFromHash();
@@ -842,6 +843,63 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
+  // Phase 6: Learn (approved case studies + the thresholded "stuck" summary)
+  var learnOpen = false;
+  function renderLearn() {
+    var ul = $('caselist'); ul.textContent = '';
+    var cs = DATA.cases || [];
+    $('learncount').textContent = cs.length ? cs.length + ' case ' + (cs.length === 1 ? 'study' : 'studies') : '';
+    if (!cs.length) ul.appendChild(el('li', 'fcard', 'The first case studies are being checked against their sources and will appear here.'));
+    cs.forEach(function (c) {
+      var li = el('li', 'fcard');
+      li.appendChild(el('div', 'fname', c.title));
+      if (c.stage && c.stage.length) li.appendChild(el('div', 'fmeta', c.stage.map(cap1).join(' → ')));
+      li.appendChild(el('p', 'fdesc', c.what));
+      li.appendChild(el('blockquote', 'casequote', '“' + c.quote + '”'));
+      if (c.lesson) li.appendChild(el('p', 'caselesson', 'Takeaway: ' + c.lesson));
+      var os = (c.orgs || []).filter(function (id) { return byId[id]; });
+      if (os.length) {
+        var row = el('div', 'fmeta', 'On the map: ');
+        os.forEach(function (id, i) {
+          var b = el('button', 'fname', byId[id].label); b.type = 'button'; b.style.display = 'inline'; b.style.fontSize = '12px';
+          b.addEventListener('click', function () { $('learnbtn').click(); select(id, true); });
+          row.appendChild(b); if (i < os.length - 1) row.appendChild(document.createTextNode(', '));
+        });
+        li.appendChild(row);
+      }
+      var fs = el('div', 'fsrc'); fs.appendChild(document.createTextNode('Source' + (c.published ? ' (' + c.published + ')' : '') + ': '));
+      if (c.web && safeUrl(c.web)) linkTo(fs, c.web, c.src); else fs.appendChild(document.createTextNode(c.src));
+      if (c.checked) fs.appendChild(document.createTextNode(' · checked ' + c.checked));
+      li.appendChild(fs); ul.appendChild(li);
+    });
+    var st = DATA.stuck || {}, items = st.items || [], sl = $('stucklist'); sl.textContent = '';
+    if (!items.length) $('stuckmsg').textContent = 'Not enough anonymous answers yet. To protect privacy, results appear only after at least 10 people have answered, and a topic shows only once at least 5 chose it.';
+    else {
+      $('stuckmsg').textContent = 'At least ' + st.atleast + ' anonymous answers (updated ' + st.updated + '). Topics chosen by fewer than 5 people are not shown.';
+      var mx = Math.max.apply(null, items.map(function (i) { return i.n; }));
+      items.slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (i) {
+        var li = el('li'), lab = el('div', 'lab'); lab.appendChild(el('span', null, i.cat)); lab.appendChild(el('span', null, String(i.n))); li.appendChild(lab);
+        var bar = el('div', 'bar'); bar.style.width = Math.round(100 * i.n / mx) + '%'; li.appendChild(bar); sl.appendChild(li);
+      });
+    }
+    var f = safeUrl(CONFIG.stuckForm); $('stuckform').hidden = !f; $('stuckmissing').hidden = !!f; if (f) $('stuckform').href = f;
+  }
+  function initLearn() {
+    $('learnbtn').addEventListener('click', function () {
+      learnOpen = $('learnview').hidden; $('learnview').hidden = !learnOpen; this.setAttribute('aria-pressed', learnOpen ? 'true' : 'false');
+      if (learnOpen) {
+        ['testview', 'fundview', 'transview', 'navview', 'listview'].forEach(function (id) { $(id).hidden = true; });
+        ['testbtn', 'fundbtn', 'transbtn', 'navbtn', 'listbtn'].forEach(function (id) { $(id).setAttribute('aria-pressed', 'false'); }); testOpen = false; fundOpen = false; transOpen = false; navOpen = false; paintLayer();
+        $('drawer').hidden = true; document.body.classList.remove('nodrawer'); renderLearn();
+      } else if (current) $('drawer').hidden = false; else document.body.classList.add('nodrawer');
+    });
+    $('learnclose').addEventListener('click', function () { $('learnbtn').click(); });
+    // any other panel button closes Learn first (capture phase, so it runs before their own handlers)
+    ['testbtn', 'fundbtn', 'transbtn', 'navbtn', 'listbtn'].forEach(function (id) {
+      $(id).addEventListener('click', function () { if (learnOpen) { learnOpen = false; $('learnview').hidden = true; $('learnbtn').setAttribute('aria-pressed', 'false'); } }, true);
+    });
+  }
+
   function initNav() {
     var sel = $('n-dom'); (DATA.domains || []).forEach(function (d) { var o = el('option', null, d.name); o.value = d.id; sel.appendChild(o); });
     var comms = (DATA.domains || []).filter(function (d) { return d.id === 'dom-comms'; })[0]; if (comms) sel.value = comms.id;
@@ -919,7 +977,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.activeElement !== q) clearSelection(); });
     var drops = ['typefilter', 'domainfilter', 'stagefilter', 'soldierfilter', 'resmenu'].map($);
     // Resources menu: shows what is on in its own label, and closes after a pick
-    var resItems = ['testbtn', 'fundbtn', 'transbtn', 'facbtn'].map($);
+    var resItems = ['testbtn', 'fundbtn', 'transbtn', 'learnbtn', 'facbtn'].map($);
     var resLabel = function () {
       var on = resItems.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
       setSummary('resmenu', !on.length ? '' : on.length === 1 ? on[0].querySelector('span').textContent : on.length + ' on');

@@ -22,7 +22,7 @@ facs = read('facilities.csv')
 progs, mechs, opps = read('programs.csv'), read('mechanisms.csv'), read('opportunities.csv')
 paths = read('pathways.csv')
 records = {'org': {o['id'] for o in orgs}, 'connection': {c['id'] for c in conns}, 'facility': {f['id'] for f in facs},
-           'program': {r['id'] for r in progs}, 'mechanism': {r['id'] for r in mechs}, 'opportunity': {r['id'] for r in opps}, 'pathway': {r['id'] for r in paths}}
+           'program': {r['id'] for r in progs}, 'mechanism': {r['id'] for r in mechs}, 'opportunity': {r['id'] for r in opps}, 'pathway': {r['id'] for r in paths}, 'case': {r['id'] for r in read('cases.csv')}}
 
 allids = {}
 for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('sources.csv', srcs), ('facilities.csv', facs), ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps), ('pathways.csv', paths)]:
@@ -159,13 +159,38 @@ for r in read('transition_research.csv'):
 for r in read('funding_research.csv'):
     if r['org_id'] not in records['org']: errors.append(f'funding_research.csv: org {r["org_id"]} does not exist')
 
+# Phase 6: case studies and the anonymous "stuck" summary
+CASE_STATUS = {'proposed', 'approved'}
+CATEGORIES = {'Finding the right organization', 'Finding a person to contact', 'Understanding funding',
+              'Finding a place to test', 'Getting from prototype to a program', 'Understanding who is eligible'}  # same list as pipeline/stuck_summary.py
+for r in read('cases.csv'):
+    tag = f'cases.csv {r["id"]}'
+    if r['status'] not in CASE_STATUS: errors.append(f'{tag}: status {r["status"]!r} not allowed')
+    for k in ('title', 'what_happened', 'quote', 'source_title'):
+        if not r[k].strip(): errors.append(f'{tag}: {k} is empty')
+    if len(r['quote']) > 200: errors.append(f'{tag}: quote is over 200 characters')
+    if not WEB.match(r['source_url']): errors.append(f'{tag}: source_url is not a web link')
+    for v in filter(None, r['org_ids'].split(';')):
+        if v not in records['org']: errors.append(f'{tag}: org {v} does not exist')
+    for v in filter(None, r['stage'].split(';')):
+        if v not in STAGES3: errors.append(f'{tag}: stage value {v!r} not allowed')
+    if r['source_id'] not in srcids: errors.append(f'{tag}: source {r["source_id"]} missing')
+sr = read('stuck_summary.csv')
+for r in sr:
+    tag = f'stuck_summary.csv {r["category"]!r}'
+    if r['category'] not in CATEGORIES: errors.append(f'{tag}: category not allowed')
+    try: n, tot = int(r['count']), int(r['responses_at_least'])
+    except ValueError: errors.append(f'{tag}: count and responses_at_least must be whole numbers'); continue
+    if n < 5: errors.append(f'{tag}: count {n} is under 5, which must never be published')
+    if tot < 10 or tot % 10: errors.append(f'{tag}: responses_at_least must be a multiple of 10 and at least 10')
+
 # Safety: no hidden code or script links anywhere in the published text
 TAG = re.compile(r'</?[a-zA-Z!]|javascript:|vbscript:|data:text/html|\bon[a-z]+\s*=', re.I)
 EMAIL = re.compile(r'^[^\s@<>"\'()]+@[^\s@<>"\'()]+\.[a-z]{2,}$', re.I)
 for fname, rows in [('orgs.csv', orgs), ('connections.csv', conns), ('display_names.csv', read('display_names.csv')),
                     ('engagement.csv', read('engagement.csv')), ('domains.csv', read('domains.csv')),
                     ('facilities.csv', facs), ('facility_tests.csv', read('facility_tests.csv')),
-                    ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps), ('pathways.csv', paths)]:
+                    ('programs.csv', progs), ('mechanisms.csv', mechs), ('opportunities.csv', opps), ('pathways.csv', paths), ('cases.csv', read('cases.csv')), ('stuck_summary.csv', read('stuck_summary.csv'))]:
     for r in rows:
         for k, v in r.items():
             if v and TAG.search(v): errors.append(f'{fname} {r.get("id") or r.get("org_id") or r.get("facility_id")}: {k} contains code or a script link')

@@ -22,7 +22,7 @@
 | **3 Funding** | programs, mechanisms, individual opportunities with status and deadlines, one Gemini pull per org, an open-calls link per org (not individual calls), Funding tab (built 2026-12-15; data fills in through the daily backfill) | open calls are separate from standing programs |
 | **4 Transition** | transition relationship types, pathways by stage, Transition tab (built 2026-12-15; data fills in through the daily backfill) | a user can see who takes it past prototype |
 | **5 Navigator** | guided intake, transparent ranked matching, next steps, PDF export; piloted on one domain first | the pilot domain gives sensible paths |
-| **6 Learn** | case studies, anonymous "where did you get stuck" form, aggregate trends | the first sourced case studies are live |
+| **6 Learn** | case studies, anonymous "where did you get stuck" form, aggregate trends | the first sourced case studies are live | (built; four cases await approval, form awaits owner)
 
 ## Defaults in use until the owner says otherwise (2026-12-14)
 

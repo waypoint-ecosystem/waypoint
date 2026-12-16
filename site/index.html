@@ -54,6 +54,7 @@
       <button type="button" class="menuitem" id="testbtn" aria-pressed="false"><span>Where to test</span><small>Labs, ranges and test sites</small></button>
       <button type="button" class="menuitem" id="fundbtn" aria-pressed="false"><span>Funding</span><small>Programs and open calls</small></button>
       <button type="button" class="menuitem" id="transbtn" aria-pressed="false"><span>Transition</span><small>Routes and hand-offs by stage</small></button>
+      <button type="button" class="menuitem" id="learnbtn" aria-pressed="false"><span>Learn</span><small>Case studies and where people get stuck</small></button>
       <button type="button" class="menuitem" id="facbtn" aria-pressed="false"><span>Facilities layer</span><small>Ring the orgs that run a lab, range, test site or makerspace</small></button>
     </div></details>
   </div>
@@ -130,6 +131,17 @@
     <label class="sr" for="x-q">Search routes</label><input id="x-q" type="search" autocomplete="off" placeholder="Search routes and orgs">
   </div>
   <ul id="translist" class="testitems"></ul>
+</section>
+
+<section id="learnview" class="listview testview card" aria-label="Learn" hidden>
+  <div class="listhead"><h2 class="cardtitle">Learn <span class="count" id="learncount"></span></h2>
+  <button type="button" class="iconbtn" id="learnclose" aria-label="Close learn">✕</button></div>
+  <p class="testlead">Real innovation journeys told from public pages, each with the line that backs it and a link to read it yourself. WayPoint is independent and not an official Army or DoW product.</p>
+  <ul id="caselist" class="testitems"></ul>
+  <h3 class="learnh">Where did people get stuck?</h3>
+  <p class="testlead" id="stuckmsg"></p>
+  <ul id="stucklist" class="testitems stuckbars"></ul>
+  <p class="testlead"><a id="stuckform" href="#" target="_blank" rel="noopener" hidden>Add your answer (anonymous, multiple choice, no free text)</a><span id="stuckmissing" hidden>The anonymous form opens soon.</span></p>
 </section>
 
 <section id="navview" class="listview testview card" aria-label="Innovation Navigator" hidden>

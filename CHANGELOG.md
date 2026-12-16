@@ -1,5 +1,12 @@
 # Waypoint seed data: changelog
 
+## 2026-12-15: Phase 6 Learn (case studies + "where did you get stuck")
+- Decision (owner): case studies come from public sources. Each is checked against its page and approved by the owner before it goes live.
+- New **Learn** item in the Resources menu. It shows approved case studies (what happened, the line from the page that backs it, a takeaway, the orgs on the map, a link to the source) and the "where did you get stuck" summary.
+- Four case studies are drafted as `proposed` in `data/cases.csv` and stay off the site until the owner sets each to `approved`. Quotes are verified by `pipeline/cases_check.py` (Case study check workflow, on demand and monthly).
+- Anonymous form (owner creates it, multiple choice only, no free text). Results are published only with at least 10 responses overall, a topic only with at least 5, and the overall number rounded down to a multiple of 10 so hidden topics cannot be worked out. Advice given to the owner; he left the threshold to my judgment ("unsure, give best advice"). Applied in code in `pipeline/stuck_summary.py` and rechecked by `validate.py`.
+- The form's tally reaches the site through a published Summary sheet (counts only). Once the owner sets repo variable `STUCK_SUMMARY_URL` and `CONFIG.stuckForm` in `site/app.js`, the monthly Stuck summary workflow opens a PR with the numbers.
+
 ## 2026-12-15: Phase 5 Innovation Navigator (pilot: Communications)
 - Decision (owner): print-to-PDF plus downloadable options. The strict Content Security Policy rules out a PDF library, so PDF is the browser's print dialog with a print stylesheet; downloads are Markdown and CSV.
 - New **Navigator** button. Four questions (what you have, technology area, who you are, what you need) give the top 10 orgs, a "why it matched" list for each, and next steps. It starts on Communications and says it is a pilot.

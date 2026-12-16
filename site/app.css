@@ -283,3 +283,13 @@ body.nodrawer .topleft{max-width:calc(100vw - 48px)}
   .zoom .iconbtn{width:30px}
   .zoom .iconbtn.txt{width:auto;padding:0 7px}
 }
+
+/* Phase 6: Learn */
+#learnview{overflow-y:auto}
+#learnview .testitems{overflow:visible;flex:none}
+.learnh{margin:18px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
+.casequote{margin:8px 0 0;padding:6px 10px;border-left:2px solid var(--accent);font-size:12.5px;color:var(--ink-secondary);font-style:italic}
+.caselesson{margin:8px 0 0;font-size:13px;color:var(--ink)}
+.stuckbars li{list-style:none;padding:6px 2px}
+.stuckbars .bar{height:8px;border-radius:4px;background:var(--accent);margin-top:4px}
+.stuckbars .lab{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-secondary)}
