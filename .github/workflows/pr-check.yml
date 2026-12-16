@@ -1,0 +1,28 @@
+name: PR check
+# Runs on every pull request that touches the data, site or pipeline. It does not block merging; it shows a green check or a red X
+# on the PR so problems are visible before you merge. Same guards the deploy uses, plus a JavaScript syntax check.
+on:
+  pull_request:
+    paths: ['data/**', 'site/**', 'pipeline/**', '.github/workflows/pr-check.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pr-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install networkx==3.4.2 numpy==2.1.3
+      - name: Validate the data
+        run: python pipeline/validate.py
+      - name: Build the map and confirm no label overlaps
+        run: |
+          python pipeline/build_site_data.py | tee build.log
+          grep -q "label overlaps left: 0" build.log
+      - name: Check the site script parses
+        run: node --check site/app.js
