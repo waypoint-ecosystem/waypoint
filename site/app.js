@@ -3,7 +3,7 @@
   'use strict';
   var CONFIG = {
     repo: 'https://github.com/waypoint-ecosystem/waypoint',
-    stuckForm: '', // anonymous "where did you get stuck" Google Form (set when the owner creates it)
+    stuckForm: 'https://forms.gle/bZz83JEeMeaqAc787', // anonymous "where did you get stuck" Google Form (multiple choice, no email, no sign-in)
     googleForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeY2B34UiSTSNofHdKAoMF0EGXqBSnXF1rICU6DTNqK1G4u9Q/viewform', // project Gmail's suggestion form
     // Visitor counts (GoatCounter, free, no cookies, no personal data). Counts page loads and which org cards get opened.
     counter: 'https://waypoint-eco.goatcounter.com/count'

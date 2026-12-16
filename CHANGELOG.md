@@ -1,5 +1,9 @@
 # Waypoint seed data: changelog
 
+## 2026-12-16: Anonymous form linked
+- The "Where did you get stuck? (WayPoint)" Google Form is live (eight multiple-choice answers, no email, no sign-in, no free text) and linked from Learn. Its responses sheet has a Summary tab with counts only, published as CSV. The responses tab stays private.
+- Still to do by the owner: set repo variable `STUCK_SUMMARY_URL` to the published Summary CSV link. Until then the monthly Stuck summary workflow skips quietly and Learn shows "not enough answers yet".
+
 ## 2026-12-16: Learn goes live: 16 entries approved
 - Decision (owner): no per-entry review; approve every entry that passes the quote check.
 - Case study check on `main`: 15 of 16 quotes found on their pages. The 16th (Modular Drone Case) was confirmed by hand because the Internet Archive has no copy and army.mil refuses cloud servers.
