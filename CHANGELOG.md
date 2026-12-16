@@ -1,5 +1,10 @@
 # Waypoint seed data: changelog
 
+## 2026-12-16: Learn goes live: 16 entries approved
+- Decision (owner): no per-entry review; approve every entry that passes the quote check.
+- Case study check on `main`: 15 of 16 quotes found on their pages. The 16th (Modular Drone Case) was confirmed by hand because the Internet Archive has no copy and army.mil refuses cloud servers.
+- All 12 friction entries and 4 journeys set to `approved`; their `sources.csv` rows are now `verified` with the check date.
+
 ## 2026-12-16: Case quote fixes after the first check
 - First Case study check: 11 of 16 quotes found. Two failed only on a trailing period (the page continues the sentence), so the quotes now stop before it. The STRATFI case text is trimmed to what the page states ($3 million to $15 million per project); the TACFI range, the March 2025 date detail and the count of selected companies could not be confirmed and were removed. The Modular Drone Case quote was confirmed on the live page by hand (the Internet Archive has no copy). Two others (a Proceedings article, a GAO PDF) got HTTP 503 from the archive fallback and are to be rechecked.
 
