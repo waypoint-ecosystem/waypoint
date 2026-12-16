@@ -1,5 +1,8 @@
 # Waypoint seed data: changelog
 
+## 2026-12-16: Case quote fixes after the first check
+- First Case study check: 11 of 16 quotes found. Two failed only on a trailing period (the page continues the sentence), so the quotes now stop before it. The STRATFI case text is trimmed to what the page states ($3 million to $15 million per project); the TACFI range, the March 2025 date detail and the count of selected companies could not be confirmed and were removed. The Modular Drone Case quote was confirmed on the live page by hand (the Internet Archive has no copy). Two others (a Proceedings article, a GAO PDF) got HTTP 503 from the archive fallback and are to be rechecked.
+
 ## 2026-12-16: Fix monthly update crash
 - The Monthly update crashed (`TypeError: 'NoneType' object is not subscriptable`, `monthly_ai.py`) when an org had a POC answer but no usable source page. The archive-copy check added in the archive-copy POC fix assumed a page was always found. It now treats a missing page as "not an archive copy". Cause was my change, not the Gemini quota; the quota message in the same log is separate and harmless (it switches models).
 
