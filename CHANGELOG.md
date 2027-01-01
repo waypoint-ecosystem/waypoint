@@ -300,3 +300,15 @@
 - POC values dropped (not on page): 0
 - Orgs not verified: 35
 - Done by Gemini (`gemini-3.1-flash-lite`) in GitHub Actions from the saved batch; details in `reports/monthly-2026-12.md`.
+
+## 2027-01-01: Monthly update
+- Orgs researched: 50
+- Orgs verified: 9
+- POCs added: 12
+- Data corrections: 20
+- Connections typed: 0
+- Questionable connections: 0
+- Display names added: 7
+- POC values dropped (not on page): 0
+- Orgs not verified: 41
+- Done by Gemini (`gemini-3.5-flash-lite`) in GitHub Actions from the saved batch; details in `reports/monthly-2027-01.md`.
