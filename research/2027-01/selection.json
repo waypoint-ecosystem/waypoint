@@ -1,0 +1,258 @@
+{
+ "month": "2027-01",
+ "run_date": "2027-01-01",
+ "orgs": [
+  {
+   "id": "elem-peIf8PqR",
+   "name": "DEVCOM Analysis Center",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-i73fMCKH",
+   "name": "Army Futures Command",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-OsdF7YUr",
+   "name": "Army Research Institute for Behavioral and Social Sciences",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-kmAfzoS8",
+   "name": "Army Rapid Capabilities and Critical Technologies Office (RCCTO)",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-X5vUBGVa",
+   "name": "3rd Infantry Division",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-bmS3QERt",
+   "name": "DEVCOM Army Research Laboratory",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-xMXumdEc",
+   "name": "DEVCOM Chemical Biological Center",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-E56tQLiv",
+   "name": "DEVCOM Ground Vehicle Systems Center",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-wpZA1HGn",
+   "name": "DEVCOM Soldier Center",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-n8CSKWWh",
+   "name": "Defense Automotive Technologies Consortium (DATC)",
+   "branch_group": "Army"
+  },
+  {
+   "id": "elem-buYeSg4t",
+   "name": "Marine Corps Software Factory",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-nzTrPrmR",
+   "name": "Marine Innovation Unit",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-DuMA8Uoo",
+   "name": "Black Pearl",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-5Oe7BJZ6",
+   "name": "Center for Naval Analysis",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-x5gT3VcN",
+   "name": "Center for Naval Metalworking",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-hSxpWTec",
+   "name": "Central Florida Tech Grove",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-v9j0L3Z5",
+   "name": "Composities Manufacturing Technology Center",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-MZWvQMFv",
+   "name": "Electro-Optics Center",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-ptJoyYRu",
+   "name": "Energetics Manufacturing Technology Center",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-AVJzTyd4",
+   "name": "FATHOMWERX",
+   "branch_group": "Navy / USMC"
+  },
+  {
+   "id": "elem-gWWYN29X",
+   "name": "Air Force Rapid Sustainment Office",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-sWF3lmGG",
+   "name": "76th Software Engineering Group",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-88YqEcSr",
+   "name": "309th Software Engineering Group",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-cLeNQZYk",
+   "name": "402nd Software Engineering Group",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-q9D9K7Gt",
+   "name": "Air Force Chief Software Office",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-24iYp8Rn",
+   "name": "Air Force Strategic Development Planning & Experimentation Office",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-JnKyntAb",
+   "name": "Air Force Strike Command",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-wmVdBTGC",
+   "name": "Air Mobility Command",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-L8Q3pzms",
+   "name": "Basic Research Innovation Collaboration Center (BRICC)",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-dwfq0DiX",
+   "name": "Black Label",
+   "branch_group": "Air Force / Space Force"
+  },
+  {
+   "id": "elem-9nKZQXY0",
+   "name": "Chief Digital and Artifical Intelligence Office (CDAO)",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-5AyJ66WC",
+   "name": "Defense Digital Service",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-CAT8v1Hq",
+   "name": "CENTCOM",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-29Z5N7A9",
+   "name": "CENTCOM Command Science Advisor/Innovation Cell",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-21ny1L71",
+   "name": "CYBERCOM",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-msAZ5deH",
+   "name": "DreamPort",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-VwGmEzHV",
+   "name": "INDOPACOM",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-Fa2dR4yK",
+   "name": "INDOPACOM J8 Requirements and Resources Directorate Mission (J81, J82, J85)",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-DG2WFgkL",
+   "name": "Joint Warfare Analysis Center",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-77MBwliC",
+   "name": "Kobayashi Maru",
+   "branch_group": "OSD / Joint"
+  },
+  {
+   "id": "elem-Me907mta",
+   "name": "Dimension Mill, Inc. (DMI)",
+   "branch_group": "State & regional"
+  },
+  {
+   "id": "elem-6lWGCYJc",
+   "name": "Indiana University",
+   "branch_group": "Academia"
+  },
+  {
+   "id": "elem-TD9SL86J",
+   "name": "Ivy Tech Community College-Bloomington, IN",
+   "branch_group": "Academia"
+  },
+  {
+   "id": "elem-K1VF3QLD",
+   "name": "National Center for Manufacturing Sciences",
+   "branch_group": "Industry & consortia"
+  },
+  {
+   "id": "elem-K27GjfXG",
+   "name": "OrthoWorx, LLC.",
+   "branch_group": "State & regional"
+  },
+  {
+   "id": "elem-fRcCDEWR",
+   "name": "Purdue Research Foundation",
+   "branch_group": "Academia"
+  },
+  {
+   "id": "elem-VqdPTVMA",
+   "name": "Purdue University",
+   "branch_group": "Academia"
+  },
+  {
+   "id": "elem-KZeh2tXJ",
+   "name": "Radius Indiana",
+   "branch_group": "State & regional"
+  },
+  {
+   "id": "elem-Hpi3aBXk",
+   "name": "State of Indiana",
+   "branch_group": "State & regional"
+  },
+  {
+   "id": "elem-dqYHf490",
+   "name": "The Growth Alliance For Greater Evansville (GAGE)",
+   "branch_group": "State & regional"
+  }
+ ],
+ "connections": [],
+ "connection_orgs": []
+}
